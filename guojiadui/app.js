@@ -14,14 +14,14 @@
 
 
   // 份额口径统一：近3日净申赎/规模（board.json上交所披露），不用浏览器本地快照。
-  // 份额兜底快照（board.json拉不到才用并标注旧快照）（份额日期2026-12-14，2026-12-15 08:54刷新）：近1/3/20日净申赎亿元、规模亿元
-  var FALLBACK_BOARD={shareDate:"2026-12-14",verdict:"国家队在买",flow1d:0,flow3d:73.3,flow20d:1835.6,etfs:{
-    "510300":{flow1d:1.43,flow3d:18.91,flow20d:521.35,scaleYi:2434.3},
-    "510310":{flow1d:0.53,flow3d:1.36,flow20d:297.37,scaleYi:1329.2},
-    "510050":{flow1d:-1.96,flow3d:4.46,flow20d:242.89,scaleYi:716.2},
-    "510500":{flow1d:-13.37,flow3d:7.68,flow20d:350.23,scaleYi:945.8},
-    "512100":{flow1d:-9.01,flow3d:-7.6,flow20d:389.17,scaleYi:821.9},
-    "588000":{flow1d:22.35,flow3d:48.5,flow20d:34.58,scaleYi:1494.5}}};
+  // 份额兜底快照（board.json拉不到才用并标注旧快照）（份额日期2026-12-15，2026-12-16 06:31刷新）：近1/3/20日净申赎亿元、规模亿元
+  var FALLBACK_BOARD={shareDate:"2026-12-15",verdict:"国家队在买",flow1d:14.7,flow3d:55.7,flow20d:1735.0,etfs:{
+    "510300":{flow1d:4.94,flow3d:19.72,flow20d:471.11,scaleYi:2436.3,sharesYi:599.32},
+    "510310":{flow1d:0.64,flow3d:1.46,flow20d:278.0,scaleYi:1327.5,sharesYi:335.99},
+    "510050":{flow1d:-0.03,flow3d:-1.23,flow20d:243.28,scaleYi:711.7,sharesYi:250.06},
+    "510500":{flow1d:10.24,flow3d:11.38,flow20d:336.89,scaleYi:961.1,sharesYi:145.63},
+    "512100":{flow1d:0.76,flow3d:-7.99,flow20d:373.94,scaleYi:826.9,sharesYi:326.95},
+    "588000":{flow1d:-1.87,flow3d:32.33,flow20d:31.78,scaleYi:1502.2,sharesYi:1057.89}}};
   var BOARD=FALLBACK_BOARD, boardLive=false;
   function render(quotes) {
     var byCode = {};
@@ -178,7 +178,7 @@
     cv.onmousemove = onMove; cv.ontouchmove = onMove; cv.onclick = onMove;
   }
   function refreshHistory() {
-    fetch(CFG.historyJsonUrl || "history.json", { cache: "no-store" })
+    fetch((CFG.historyJsonUrl || "history.json") + "?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (h) { HISTORY = h; renderLights60(); drawHistChart(); })
       .catch(function (e) {
@@ -249,7 +249,7 @@
   }
 
   function refreshStrategy() {
-    fetch(CFG.strategyJsonUrl || "strategy.json", { cache: "no-store" })
+    fetch((CFG.strategyJsonUrl || "strategy.json") + "?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(renderStrategy)
       .catch(function (e) {
@@ -336,7 +336,7 @@
   }
 
   function refreshBoard() {
-    return fetch(CFG.boardJsonUrl || "board.json", { cache: "no-store" })
+    return fetch((CFG.boardJsonUrl || "board.json") + "?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (b) { if (b && b.etfs && b.shareDate) { BOARD = b; boardLive = true; } })
       .catch(function () { boardLive = false; });
@@ -373,7 +373,7 @@
     }).join("");
   }
   function refreshFeed() {
-    fetch(CFG.feedJsonUrl || "feed.json", { cache: "no-store" })
+    fetch((CFG.feedJsonUrl || "feed.json") + "?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(renderFeed)
       .catch(function (e) {
@@ -417,8 +417,8 @@
   $("autoChk").addEventListener("change", startAuto);
 
   // 点开直接看：先显示最近快照，再拉实时。
-  var FALLBACK_AT="2026-12-15 09:28";
-  var FALLBACK=[{code:"510300",price:4.057,pct:-0.32,amount:0},{code:"510310",price:3.956,pct:-0.05,amount:0},{code:"510050",price:2.862,pct:-0.07,amount:0},{code:"510500",price:6.502,pct:-0.96,amount:0},{code:"512100",price:2.501,pct:-0.6,amount:0},{code:"588000",price:1.405,pct:-0.43,amount:0},{code:"SPY",price:697.43,pct:-1.11},{code:"QQQ",price:631.8,pct:-1.37},{code:"IWM",price:260.92,pct:-0.89},{code:"SOXX",price:129.36,pct:-3.28}];
+  var FALLBACK_AT="2026-12-15 收盘";
+  var FALLBACK=[{code:"510300",price:4.065,pct:null,amount:0},{code:"510310",price:3.951,pct:null,amount:0},{code:"510050",price:2.846,pct:null,amount:0},{code:"510500",price:6.6,pct:null,amount:0},{code:"512100",price:2.529,pct:null,amount:0},{code:"588000",price:1.42,pct:null,amount:0},{code:"SPY",price:688.57,pct:-1.27},{code:"QQQ",price:626.53,pct:-0.83},{code:"IWM",price:null,pct:null},{code:"SOXX",price:null,pct:null}];
   render(FALLBACK);
   $("modeBanner").hidden=false;
   $("modeBanner").textContent="⚠️ 下面是旧快照（"+FALLBACK_AT+"），非实时，正在拉最新数据…";

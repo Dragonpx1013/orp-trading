@@ -1,25 +1,62 @@
 {
- "date": "2026-12-14",
- "updatedAt": "2026-12-15T09:12:00Z",
- "source": "ORP盯盘 watch_1m.py（2026-12-14美股时段）+ Livernomore 2026-12-15最新更新",
- "delayNote": "ORP数据源Yahoo 1分钟K线，可能延迟约1分钟，以TradingView SPY图为准。PPI 2026-12-15 21:30北京时间。",
+ "date": "2026-12-15",
+ "updatedAt": "2026-12-15T22:31:55.788152+00:00",
+ "source": "ORP盯盘 watch_1m.py（2026-12-15美股时段）+ Livernomore 2026-12-15盘中更新摘要",
+ "delayNote": "ORP数据源Yahoo 1分钟K线，可能延迟约1分钟，以TradingView SPY图为准。美股已收盘，SPY收688.57、QQQ收626.53。",
  "orp": {
-  "frozen": 3,
+  "frozen": -5,
   "live": -5,
-  "fhATR": 0.34,
-  "orHighSpy": 711.24,
-  "orLowSpy": 706.32,
-  "rSpy": 4.92,
+  "fhATR": 0.52,
+  "orHighSpy": 701.11,
+  "orLowSpy": 696.9,
+  "rSpy": 4.21,
   "lastBarET": "15:59"
  },
- "signals": [],
+ "signals": [
+  {
+   "timeET": "11:14",
+   "signal": "T probe 共振",
+   "direction": "做空",
+   "entrySpy": 695.15,
+   "rSpy": 4.21,
+   "frozen": -5,
+   "live": -4
+  },
+  {
+   "timeET": "13:09",
+   "signal": "T probe 共振",
+   "direction": "做空",
+   "entrySpy": 694.5,
+   "rSpy": 4.21,
+   "frozen": -5,
+   "live": -4
+  },
+  {
+   "timeET": "14:14",
+   "signal": "T probe 共振",
+   "direction": "做空",
+   "entrySpy": 692.92,
+   "rSpy": 4.22,
+   "frozen": -5,
+   "live": -5
+  },
+  {
+   "timeET": "15:07",
+   "signal": "T probe 共振",
+   "direction": "做空",
+   "entrySpy": 693.55,
+   "rSpy": 4.21,
+   "frozen": -5,
+   "live": -4
+  }
+ ],
  "liver": {
   "date": "2026-12-15",
-  "axis": "705.09–706.09",
-  "pressure": "710.58–711.08",
-  "support": "700.60–701.60",
-  "middle": "703.59–708.08",
-  "note": "最新（截至12-15 17:12暂无周二新点位）：周一跌太多，周二做空判断减弱、不好判断；PPI偏不好；破整数位可能是骗，SPY盘前已收回700；周三起等反弹。原点位轴心705.09–706.09、压力710.58–711.08、支撑700.60–701.60，中段跳过。剧本环节错则作废，不追单。"
+  "axis": "701.60",
+  "pressure": "704.09–705.09",
+  "support": "693.11–692.12（收盘已跌破）",
+  "middle": "696.61–697.11上方才转强",
+  "note": "12月15日计划已过期：SPY收688.57跌破关键支撑，QQQ收626.53跌破630。Liver盘中框架为QQQ破630才利于下行加速；新计划待发布，不要用旧点位。"
  },
  "discipline": [
   "定版分绝对值 <3 = 震荡日，休息不做 0DTE",

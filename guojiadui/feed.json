@@ -1,7 +1,45 @@
 {
- "updatedAt": "2026-12-15T09:14:31.992149+00:00",
+ "updatedAt": "2026-12-15T22:31:55.745898+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "狗狗队收盘",
+   "source": "美股收盘复盘",
+   "timeCST": "2026-12-16 06:31",
+   "stance": "偏空",
+   "tickers": [
+    "SPY",
+    "QQQ"
+   ],
+   "summary": "美股尾盘走弱：SPY收688.57、-1.27%，QQQ收626.53并跌破630，VIX约25.4。核心PPI环比+0.4%高于预期。",
+   "levelsSpy": "SPY收688.57 QQQ收626.53",
+   "id": "013478b9d4e0"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部·镜像",
+   "timeCST": "2026-12-16 01:13",
+   "stance": "观望偏空",
+   "tickers": [
+    "SPY",
+    "QQQ"
+   ],
+   "summary": "盘中框架未变：QQQ跌破630才利于下行加速，未破前不好下；提醒联储Williams讲话。收盘QQQ已跌破630。",
+   "levelsSpy": "QQQ关键630 SPY支撑693.11–692.12已跌破",
+   "id": "110592939387"
+  },
+  {
+   "author": "ORP定版",
+   "source": "ORP 1分钟盯盘",
+   "timeCST": "2026-12-15 23:30",
+   "stance": "偏空",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "12月15日ORP定版-5、Live-5，方向偏空；盘中多次出现顺定版共振信号，尾盘SPY收688.57。",
+   "levelsSpy": "OR高701.11 OR低696.90 R约4.21",
+   "id": "299d4e8219d3"
+  },
   {
    "author": "狗狗队盘前",
    "source": "盘前检查·17:12",
