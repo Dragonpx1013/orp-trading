@@ -65,10 +65,7 @@
     }).join("");
   }
     renderBuying(etfs);
-    $("lights").innerHTML = L.fiveLights({ etfs: etfs, us: us }).map(function (x) {
-      return "<div class='light " + x.state + "'><div class='dot'></div><div>" + x.label + "</div>"
-        + "<div class='val'>" + x.value + "</div><div class='note'>" + x.note + "</div></div>";
-    }).join("");
+    if (!HISTORY) renderLightsFallback(etfs, us);
 
     $("usTable").querySelector("tbody").innerHTML = us.map(function (e) {
       return "<tr><td>" + e.code + " " + e.name + "</td><td>" + fmtNum(e.price, 2) + "</td><td>" + fmtPct(e.pct) + "</td></tr>";
@@ -78,6 +75,100 @@
     $("resonanceScore").textContent = score ? (score.total > 0 ? "+" : "") + score.total + " 分" : "—";
     $("resonanceText").textContent = L.resonanceText(score)
       + (score ? "（国内 " + score.domestic + " / 美股 " + score.us + "）" : "");
+  }
+
+
+  var HISTORY = null;
+  function renderLightsFallback(etfs, us) {
+    $("lights").innerHTML = L.fiveLights({ etfs: etfs, us: us }).map(function (x) {
+      return "<div class='light " + x.state + "'><div class='dot'></div><div>" + x.label + "</div>"
+        + "<div class='val'>" + x.value + "</div><div class='note'>" + x.note + "</div></div>";
+    }).join("");
+    var ls = $("lightsSummary"); if (ls) ls.textContent = "60日历史还没拉到，下面是简化灯（红偏强/绿偏弱），拉到后自动换60日分位口径。";
+  }
+  function renderLights60() {
+    var r = L.fiveLights60(HISTORY);
+    if (!r) return;
+    var grays = 5 - r.reds - r.greens;
+    $("lightsSummary").innerHTML = r.reds + "红 " + r.greens + "绿 " + grays + "灰 · <b>" + r.resonance.text + "</b>"
+      + " <span class='muted small'>（份额/收盘截至 " + r.asOf + "，T+1）</span>";
+    $("lights").innerHTML = r.lights.map(function (x, i) {
+      return "<button type='button' class='light " + x.state + "' data-i='" + i + "'><div class='dot'></div><div>" + x.label + "</div>"
+        + "<div class='val'>" + x.value + "</div><div class='note'>" + x.note + "</div><div class='note'>点开看依据</div></button>";
+    }).join("");
+    var box = $("lightDetail");
+    function show(i) {
+      var x = r.lights[i], d = x.detail;
+      box.hidden = false;
+      box.innerHTML = "<b>" + x.label + "：" + x.value + "（" + (x.state === "red" ? "红·风险" : x.state === "green" ? "绿·机会" : "灰·中性") + "）</b><br>"
+        + "算法：" + d.formula + "<br>原始数据：" + d.raw + "<br>理由：" + d.reason
+        + "<br><span class='muted small'>数据截至 " + d.asOf + "（份额T+1）；阈值见灯下小字，未回测。</span>";
+    }
+    Array.prototype.forEach.call($("lights").querySelectorAll(".light"), function (el) {
+      el.addEventListener("click", function () { show(Number(el.dataset.i)); });
+    });
+    show(0);
+  }
+  function drawHistChart() {
+    var cv = $("histChart"); if (!cv || !HISTORY) return;
+    var dates = HISTORY.dates.slice(-60), flows = HISTORY.flowYi.slice(-60);
+    var closes = ((HISTORY.etfs["510300"] || {}).close || []).slice(-60);
+    var ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
+    var padL = 56, padR = 56, padT = 18, padB = 34, iw = W - padL - padR, ih = H - padT - padB;
+    ctx.clearRect(0, 0, W, H);
+    var fVals = flows.filter(function (v) { return typeof v === "number"; });
+    var cVals = closes.filter(function (v) { return typeof v === "number"; });
+    if (!fVals.length || !cVals.length) { $("histTip").textContent = "历史数据不足，画不出图。"; return; }
+    var fMax = Math.max.apply(null, fVals.concat([0])), fMin = Math.min.apply(null, fVals.concat([0]));
+    var cMax = Math.max.apply(null, cVals), cMin = Math.min.apply(null, cVals);
+    if (fMax === fMin) fMax = fMin + 1; if (cMax === cMin) cMax = cMin + 0.01;
+    var n = dates.length, bw = iw / n;
+    var y0 = padT + ih * fMax / (fMax - fMin);
+    ctx.strokeStyle = "rgba(160,185,220,.45)"; ctx.beginPath(); ctx.moveTo(padL, y0); ctx.lineTo(W - padR, y0); ctx.stroke();
+    flows.forEach(function (v, i) {
+      if (typeof v !== "number") return;
+      var h = ih * Math.abs(v) / (fMax - fMin);
+      ctx.fillStyle = v >= 0 ? "rgba(255,107,107,.85)" : "rgba(46,204,113,.85)";
+      ctx.fillRect(padL + i * bw + 1, v >= 0 ? y0 - h : y0, Math.max(2, bw - 2), Math.max(1, h));
+    });
+    ctx.strokeStyle = "#ffd97a"; ctx.lineWidth = 2.5; ctx.beginPath();
+    var started = false;
+    closes.forEach(function (v, i) {
+      if (typeof v !== "number") return;
+      var x = padL + i * bw + bw / 2, y = padT + ih * (1 - (v - cMin) / (cMax - cMin));
+      if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+    });
+    ctx.stroke(); ctx.lineWidth = 1;
+    ctx.fillStyle = "#a9bad0"; ctx.font = "15px sans-serif";
+    ctx.fillText("+" + fMax.toFixed(0) + "亿", 2, padT + 6);
+    ctx.fillText(fMin.toFixed(0) + "亿", 2, H - padB);
+    ctx.fillText(cMax.toFixed(2), W - padR + 6, padT + 6);
+    ctx.fillText(cMin.toFixed(2), W - padR + 6, H - padB);
+    ctx.fillText(dates[0], padL, H - 10);
+    var last = dates[n - 1];
+    ctx.fillText(last, W - padR - ctx.measureText(last).width, H - 10);
+    function tip(i) {
+      if (i < 0 || i >= n) return;
+      $("histTip").textContent = dates[i] + "：日净申赎 " + (typeof flows[i] === "number" ? (flows[i] > 0 ? "+" : "") + flows[i].toFixed(1) + "亿" : "—")
+        + "，510300收盘 " + (typeof closes[i] === "number" ? closes[i].toFixed(3) : "—");
+    }
+    tip(n - 1);
+    function onMove(ev) {
+      var rect = cv.getBoundingClientRect();
+      var clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+      var x = (clientX - rect.left) / rect.width * W;
+      tip(Math.floor((x - padL) / bw));
+    }
+    cv.onmousemove = onMove; cv.ontouchmove = onMove; cv.onclick = onMove;
+  }
+  function refreshHistory() {
+    fetch(CFG.historyJsonUrl || "history.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (h) { HISTORY = h; renderLights60(); drawHistChart(); })
+      .catch(function (e) {
+        var ls = $("lightsSummary");
+        if (ls && !HISTORY) ls.textContent = "60日历史拉取失败：" + e.message + "，先看简化灯。";
+      });
   }
 
   function todayET() {
@@ -279,6 +370,7 @@
     refreshStrategy();
     refreshBoard();
     refreshFeed();
+    refreshHistory();
     var btn = $("refreshBtn");
     btn.disabled = true; btn.textContent = "刷新中…";
     fetchQuotesDirect()

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>狗狗队</title>
-<link rel="stylesheet" href="styles.css?v=20261215i">
+<link rel="stylesheet" href="styles.css?v=20261215j">
 </head>
 <body>
 <main class="wrap">
@@ -45,9 +45,18 @@
     </section>
 
     <section class="card">
-      <h2>五盏灯</h2>
+      <h2>五盏灯（60日分位）</h2>
+      <p id="lightsSummary" class="buyingSummary">正在算60日分位…</p>
       <div id="lights" class="lights"></div>
-      <p class="muted small">红=偏强，绿=偏弱，灰=中性或数据不足。简化规则，未回测，规则写在 logic.js?v=20261215i。</p>
+      <div id="lightDetail" class="lightDetail" hidden></div>
+      <p class="muted small">红=过热/高位风险，绿=冷清/低位机会，灰=中性或样本不足（与朋友站同语义）。点任意一盏灯看判定依据（算法·算式·原始数据·理由）。同色≥3盏才算共振。未回测。</p>
+    </section>
+
+    <section class="card">
+      <h2>历史走势（近60日）</h2>
+      <p class="muted small" id="histNote">柱=核心6只日净申赎（亿，红净申购/绿净赎回）；线=沪深300ETF 510300 收盘价。份额上交所披露T+1，点/摸图看某日数值。</p>
+      <canvas id="histChart" width="820" height="340" style="width:100%;height:auto;display:block"></canvas>
+      <p id="histTip" class="muted small">—</p>
     </section>
 
     <section class="card">
@@ -102,7 +111,7 @@
     <section class="card">
       <h2>判定依据与口径</h2>
       <p class="muted small">份额=交易所披露（T+1），净申赎=份额变化×价格，是真实锚定；盘中价格/成交额是腾讯行情实时刷新，量价方向只是估算，不等于申赎。估算与真实份额背离时结论降一级、只降不升；数据不可信时不出方向（BLOCKED）。单日份额流异常偏离（3σ）只标注、可能是事件驱动，不当趋势。份额变化不能证明买卖方就是国家队。</p>
-      <p class="muted small">五灯参考朋友站阈值：价格位置60日≥70高位/≤40低位、成交额与融资60日分位≥80过热/≤20冷清、同色灯≥3才算共振；历史攒够前对应灯保持灰色不编造。本页红=偏强、绿=偏弱，与朋友站红=过热、绿=冷清语义不同，看标注别看颜色猜。</p>
+      <p class="muted small">五灯参考朋友站阈值：价格位置60日≥70高位/≤40低位、成交额与融资60日分位≥80过热/≤20冷清、同色灯≥3才算共振；历史攒够前对应灯保持灰色不编造。五灯已升级为60日分位口径并与朋友站统一语义：红=过热/高位风险、绿=冷清/低位机会；综合分为本站简化（份额分位与价格位置各半），非朋友站四层门控。</p>
     </section>
 
     <footer class="muted small">
@@ -112,8 +121,8 @@
   </div>
 
 </main>
-<script src="config.js?v=20261215i"></script>
-<script src="logic.js?v=20261215i"></script>
-<script src="app.js?v=20261215i"></script>
+<script src="config.js?v=20261215j"></script>
+<script src="logic.js?v=20261215j"></script>
+<script src="app.js?v=20261215j"></script>
 </body>
 </html>

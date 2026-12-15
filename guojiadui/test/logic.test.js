@@ -56,3 +56,19 @@ assert.strictEqual(L.downgrade("medium","same"),"medium");
 assert.strictEqual(L.anomalyMAD([0,0,0,0,0],10).anomaly,true);
 assert.strictEqual(L.anomalyMAD([0,1,2,3,4],3).anomaly,false);
 console.log("friend-site assertions passed");
+
+// 五灯60日分位断言（合成历史：价格低位+持续流入+冷清量能/融资 => 绿灯共振）
+(function(){
+  var dates=[], close=[], high=[], low=[], amt=[], shares=[], flow=[], margin=[];
+  for(var i=0;i<70;i++){ dates.push("2026-01-"+String(i+1).padStart(2,"0"));
+    var c=10-i*0.05; close.push(c); high.push(10.5); low.push(6); amt.push(100-i); shares.push(100+i); flow.push(i); margin.push({date:dates[i],rzyeYi:20000-i*10}); }
+  var etfs={}; L.CORE_ETFS.forEach(function(m){etfs[m.code]={close:close,high:high,low:low,amountYi:amt,sharesYi:shares};});
+  var r=L.fiveLights60({shareDate:dates[69],dates:dates,etfs:etfs,flowYi:flow,margin:margin});
+  assert.strictEqual(r.lights.length,5);
+  assert.ok(r.lights.every(function(x){return x.detail&&x.detail.formula&&x.detail.raw&&x.detail.reason;}));
+  assert.strictEqual(r.lights[0].state,"green"); // 价格低位
+  assert.strictEqual(r.lights[1].state,"green"); // 流入分位高
+  assert.ok(r.greens>=3 && r.resonance.state==="opportunity");
+  assert.strictEqual(L.fiveLights60(null),null);
+  console.log("fiveLights60 assertions passed");
+})();

@@ -7,5 +7,7 @@ window.APP_CONFIG = {
   // 份额数据（上交所披露，每日自动更新生成的 board.json）
   boardJsonUrl: "board.json",
   // Discord 大佬信息源摘要（tools/update_feed.py 生成，只存摘要不存原文）
-  feedJsonUrl: "feed.json"
+  feedJsonUrl: "feed.json",
+  // 60日历史序列（五灯分位+历史图，tools/update_board.py 每日生成）
+  historyJsonUrl: "history.json"
 };

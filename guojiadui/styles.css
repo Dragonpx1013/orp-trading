@@ -53,3 +53,8 @@ footer { margin-top:24px; }
 .buyFill{height:100%;border-radius:999px;background:linear-gradient(90deg,#ff9d0a,#ff6b6b)}
 .buyFill.neg{background:linear-gradient(90deg,#2ecc71,#1abc9c)}
 .buyNums{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:19px}
+
+.light{cursor:pointer;text-align:center;font:inherit;color:inherit;width:100%}
+.light:active{transform:translateY(1px)}
+.lightDetail{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:rgba(140,165,200,.08);font-size:18px;line-height:1.75}
+.lightDetail b{font-size:21px}
