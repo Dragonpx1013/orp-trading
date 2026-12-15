@@ -44,3 +44,12 @@ footer { margin-top:24px; }
 .feedTime { margin-left:auto; }
 .chip { border:1px solid rgba(160,185,220,.45); background:rgba(140,165,200,.10); border-radius:999px; padding:1px 13px; font-size:15px; font-weight:700; }
 @media (max-width:560px){ h1{font-size:44px} .big{font-size:36px} body{font-size:19px} .card{padding:19px} }
+
+.buyingSummary{font-size:23px;line-height:1.7;margin:4px 0 14px}
+.buyRow{padding:14px 0;border-bottom:1px solid var(--line)}
+.buyRow:last-child{border-bottom:0}
+.buyHead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:22px}
+.buyBar{height:14px;border-radius:999px;background:rgba(140,165,200,.16);overflow:hidden;margin:9px 0}
+.buyFill{height:100%;border-radius:999px;background:linear-gradient(90deg,#ff9d0a,#ff6b6b)}
+.buyFill.neg{background:linear-gradient(90deg,#2ecc71,#1abc9c)}
+.buyNums{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:19px}

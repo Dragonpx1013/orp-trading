@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>狗狗队</title>
-<link rel="stylesheet" href="styles.css?v=20261215h">
+<link rel="stylesheet" href="styles.css?v=20261215i">
 </head>
 <body>
 <main class="wrap">
@@ -29,6 +29,13 @@
     </section>
 
     <section class="card">
+      <h2>国家队在买什么（核心 6 只明细）</h2>
+      <p id="buyingSummary" class="buyingSummary">正在算…</p>
+      <div id="buyingBox"></div>
+      <p class="muted small">按近3日净申赎从多到少排；正数=净申购（有人买入份额），负数=净赎回（有人卖出份额）。份额上交所披露、T+1，不能证明买卖方就是国家队。</p>
+    </section>
+
+    <section class="card">
       <h2>核心 6 只宽基 ETF</h2>
       <div class="tableWrap"><table id="etfTable">
         <thead><tr><th>ETF</th><th>现价</th><th>涨跌</th><th>成交额</th><th>总份额</th><th>份额变化*</th></tr></thead>
@@ -40,7 +47,7 @@
     <section class="card">
       <h2>五盏灯</h2>
       <div id="lights" class="lights"></div>
-      <p class="muted small">红=偏强，绿=偏弱，灰=中性或数据不足。简化规则，未回测，规则写在 logic.js?v=20261215h。</p>
+      <p class="muted small">红=偏强，绿=偏弱，灰=中性或数据不足。简化规则，未回测，规则写在 logic.js?v=20261215i。</p>
     </section>
 
     <section class="card">
@@ -105,8 +112,8 @@
   </div>
 
 </main>
-<script src="config.js?v=20261215h"></script>
-<script src="logic.js?v=20261215h"></script>
-<script src="app.js?v=20261215h"></script>
+<script src="config.js?v=20261215i"></script>
+<script src="logic.js?v=20261215i"></script>
+<script src="app.js?v=20261215i"></script>
 </body>
 </html>

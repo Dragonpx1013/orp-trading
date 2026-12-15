@@ -42,6 +42,29 @@
         + "<td>" + (typeof e.flow3d === "number" ? ((e.flow3d>0?"+":"")+e.flow3d.toFixed(1)+"亿/3日") : "—") + "</td></tr>";
     }).join("");
 
+
+  function fmtFlow(v){ return typeof v==="number" ? '<span class="'+(v>0?"up":v<0?"down":"")+'">'+(v>0?"+":"")+v.toFixed(1)+"亿</span>" : "—"; }
+  function renderBuying(etfs){
+    var box=$("buyingBox"), sum=$("buyingSummary"); if(!box||!sum) return;
+    var rows=etfs.slice().sort(function(a,b){return (b.flow3d||0)-(a.flow3d||0);});
+    var pos=rows.filter(function(e){return e.flow3d>0;}), neg=rows.filter(function(e){return e.flow3d<0;});
+    var posSum=pos.reduce(function(t,e){return t+e.flow3d;},0);
+    var max=Math.max.apply(null, rows.map(function(e){return Math.abs(e.flow3d||0);}).concat([1]));
+    var top=pos.slice(0,2).map(function(e){return e.name.replace("ETF","")+" "+e.code+"（+"+e.flow3d.toFixed(1)+"亿）";}).join("、");
+    sum.innerHTML="近3日主要在买：<b>"+top+"</b>"+(neg.length?"；在卖/赎回：<b>"+neg.map(function(e){return e.name.replace("ETF","")+" "+e.code+"（"+e.flow3d.toFixed(1)+"亿）";}).join("、")+"</b>":"；6只全部净申购")+"。份额日期 "+BOARD.shareDate+"。";
+    box.innerHTML=rows.map(function(e,i){
+      var share=e.flow3d>0&&posSum>0?Math.round(e.flow3d/posSum*100):0;
+      var w=Math.max(3,Math.round(Math.abs(e.flow3d||0)/max*100));
+      var tag=e.flow3d>0?"在买":e.flow3d<0?"在卖":"没动静";
+      return "<div class='buyRow'><div class='buyHead'><b>"+(i+1)+". "+e.name+" <span class='muted small'>"+e.code+"</span></b>"
+        +"<span class='chip "+(e.flow3d>0?"up":e.flow3d<0?"down":"")+"'>"+tag+"</span>"
+        +(share?"<span class='muted small'>占净申购 "+share+"%</span>":"")+"</div>"
+        +"<div class='buyBar'><div class='buyFill "+(e.flow3d<0?"neg":"")+"' style='width:"+w+"%'></div></div>"
+        +"<div class='buyNums'><span>近1日 "+fmtFlow(e.flow1d)+"</span><span>近3日 "+fmtFlow(e.flow3d)+"</span><span>近20日 "+fmtFlow(e.flow20d)+"</span>"
+        +"<span class='muted'>规模 "+(typeof e.scaleYi==="number"?Math.round(e.scaleYi)+"亿":"—")+"</span></div></div>";
+    }).join("");
+  }
+    renderBuying(etfs);
     $("lights").innerHTML = L.fiveLights({ etfs: etfs, us: us }).map(function (x) {
       return "<div class='light " + x.state + "'><div class='dot'></div><div>" + x.label + "</div>"
         + "<div class='val'>" + x.value + "</div><div class='note'>" + x.note + "</div></div>";
