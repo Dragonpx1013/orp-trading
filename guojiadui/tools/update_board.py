@@ -108,7 +108,7 @@ def main():
     verdict = "国家队在买" if f3 >= 20 else "份额在减少：净赎回" if f3 <= -20 else "没什么动静"
     board = {
         "shareDate": latest, "prevShareDate": prev, "verdict": verdict,
-        "flow1d": round(flow[1], 1), "flow3d": f3, "flow20d": round(flow[20], 1),
+        "flow1d": round(flow[1], 1) or 0.0, "flow3d": f3, "flow20d": round(flow[20], 1),
         "etfs": etfs,
         "source": "上交所官方ETF份额披露（T+1）+ 腾讯/东方财富日K收盘价换算",
         "rule": "近3日净申赎>=+20亿=在买，<=-20亿=净赎回，其余=没什么动静（简化规则，未回测）",
