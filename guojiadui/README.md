@@ -82,3 +82,9 @@ python3 ~/workspace/guojiadui-web/tools/publish_strategy.py /tmp/orp.json \
 - 仓库 `.github/workflows/update-board.yml` 工作日北京时间 09:00 与 16:35 自动跑并提交 `board.json`，页面每次刷新读 `board.json`，不再硬编码、不再用浏览器本地快照。
 - 总份额为上交所披露份额；五盏灯份额灯统一为近3日净申赎/规模。
 - 打开先显示的旧价格快照已标注时间并置灰，刷新失败也明确标「旧快照，非实时」。
+
+## Discord 大佬信息源（2026-12-15 新增）
+
+- 页面新增「大佬信息源（Discord 摘要）」区：立场计数 + 最近20条摘要（作者/立场/标的/北京时间/SPY点位），12小时未更新自动标 stale。
+- 数据 `feed.json` 由 `tools/update_feed.py` 生成：只接受 <=140 字结构化摘要，拒绝原文，自动去重倒序留50条。种子为 2026-12-15 上午 Livernomore/PeloSwing/顺哥/enrich/华尔街聚合共识真实摘要。
+- 定时抓取复用已有 `discord-trader-watch` cron（RTH每5分钟）：设计与待并入的指令块见 `tools/discord_feed_cron.md`。公开页只放摘要不放原文/截图；非盘中不抓、电脑关机停更，页面会明说。

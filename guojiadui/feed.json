@@ -1,0 +1,66 @@
+{
+ "updatedAt": "2026-12-15T01:37:53.696600+00:00",
+ "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
+ "items": [
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部·镜像",
+   "timeCST": "2026-12-15 08:23",
+   "stance": "观望偏空",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "周一跌幅已大，周二再空的判断减弱、不好判断；PPI分析偏不好，破整数位可能是假破；周三起等流动性改善反弹。",
+   "levelsSpy": "轴心705.09–706.09 压力710.58–711.08 支撑700.60–701.60",
+   "id": "3e2fe94c8312"
+  },
+  {
+   "author": "华尔街聚合共识",
+   "source": "华尔街聚合·多频道",
+   "timeCST": "2026-12-15 06:24",
+   "stance": "观望偏空",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "主流谨慎不追单、等PPI；温和PPI可能挤空是主要反向情景。yekoi框架：先判状态再定仓位，震荡小仓。",
+   "id": "050694313990"
+  },
+  {
+   "author": "enrich",
+   "source": "华尔街聚合·enrich期权",
+   "timeCST": "2026-12-15 05:00",
+   "stance": "观望",
+   "tickers": [
+    "SPY",
+    "QQQ"
+   ],
+   "summary": "近乎空仓等PPI；SPY守住701.79/收复711.43才偏反弹，跌破11月低点则更高低点逻辑失效。",
+   "id": "b620c720601c"
+  },
+  {
+   "author": "PeloSwing",
+   "source": "PeloSwing·alerts",
+   "timeCST": "2026-12-15 04:55",
+   "stance": "观望偏空",
+   "tickers": [
+    "SPY",
+    "GOOGL"
+   ],
+   "summary": "归因OPEX周抛压，之后看空头回补反弹；提醒隔夜持仓自担风险。GOOGL计划仍为站上270看1/15 290C。",
+   "id": "e84937710df8"
+  },
+  {
+   "author": "顺哥",
+   "source": "华尔街聚合·顺哥禁言区",
+   "timeCST": "2026-12-15 00:42",
+   "stance": "观望偏多",
+   "tickers": [
+    "QQQ",
+    "GOOGL",
+    "TSLA"
+   ],
+   "summary": "QQQ到压力区慢慢套现、仍是震荡；优质股回支撑分批加：GOOG约264、TSLA 345–350一带。",
+   "id": "65b6d680b4d9"
+  }
+ ]
+}

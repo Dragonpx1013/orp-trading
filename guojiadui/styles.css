@@ -31,3 +31,8 @@ footer { margin-top:24px; }
 .check input { width:26px; height:26px; margin-top:4px; flex:none; }
 .levels { font-size:21px; line-height:1.8; }
 .stale { opacity:.55; filter:grayscale(.6); }
+.feedItem { padding:14px 0; border-bottom:1px solid rgba(128,144,168,.25); }
+.feedItem:last-child { border-bottom:0; }
+.feedHead { display:flex; flex-wrap:wrap; gap:8px; align-items:baseline; margin-bottom:4px; }
+.feedTime { margin-left:auto; }
+.chip { border:1px solid rgba(128,144,168,.5); border-radius:999px; padding:1px 12px; font-size:15px; font-weight:700; }

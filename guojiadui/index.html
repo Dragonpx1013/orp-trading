@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>狗狗队</title>
-<link rel="stylesheet" href="styles.css?v=20261215f">
+<link rel="stylesheet" href="styles.css?v=20261215g">
 </head>
 <body>
 <main class="wrap">
@@ -40,7 +40,7 @@
     <section class="card">
       <h2>五盏灯</h2>
       <div id="lights" class="lights"></div>
-      <p class="muted small">红=偏强，绿=偏弱，灰=中性或数据不足。简化规则，未回测，规则写在 logic.js?v=20261215f。</p>
+      <p class="muted small">红=偏强，绿=偏弱，灰=中性或数据不足。简化规则，未回测，规则写在 logic.js?v=20261215g。</p>
     </section>
 
     <section class="card">
@@ -85,6 +85,14 @@
     </section>
 
     <section class="card">
+      <h2>大佬信息源（Discord 摘要）</h2>
+      <p id="feedStale" class="banner" hidden></p>
+      <p id="feedConsensus" class="muted"></p>
+      <div id="feedBox"><p class="muted">正在拉摘要…</p></div>
+      <p class="muted small" id="feedNote">美股盘中每5分钟抓取更新（Livernomore / PeloSwing / 华尔街聚合顺哥·Frank·enrich·yekoi 等）。这里是 AI 摘要、不是原文，有延迟，以原频道和 TradingView SPY 图为准；点位一律 SPY 口径。不构成投资建议，不跟单。</p>
+    </section>
+
+    <section class="card">
       <h2>判定依据与口径</h2>
       <p class="muted small">份额=交易所披露（T+1），净申赎=份额变化×价格，是真实锚定；盘中价格/成交额是腾讯行情实时刷新，量价方向只是估算，不等于申赎。估算与真实份额背离时结论降一级、只降不升；数据不可信时不出方向（BLOCKED）。单日份额流异常偏离（3σ）只标注、可能是事件驱动，不当趋势。份额变化不能证明买卖方就是国家队。</p>
       <p class="muted small">五灯参考朋友站阈值：价格位置60日≥70高位/≤40低位、成交额与融资60日分位≥80过热/≤20冷清、同色灯≥3才算共振；历史攒够前对应灯保持灰色不编造。本页红=偏强、绿=偏弱，与朋友站红=过热、绿=冷清语义不同，看标注别看颜色猜。</p>
@@ -97,8 +105,8 @@
   </div>
 
 </main>
-<script src="config.js?v=20261215f"></script>
-<script src="logic.js?v=20261215f"></script>
-<script src="app.js?v=20261215f"></script>
+<script src="config.js?v=20261215g"></script>
+<script src="logic.js?v=20261215g"></script>
+<script src="app.js?v=20261215g"></script>
 </body>
 </html>

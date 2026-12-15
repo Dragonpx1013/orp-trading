@@ -211,9 +211,51 @@
       .then(function (b) { if (b && b.etfs && b.shareDate) { BOARD = b; boardLive = true; } })
       .catch(function () { boardLive = false; });
   }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function stanceCls(s) {
+    if (/偏多/.test(s)) return "up";
+    if (/偏空/.test(s)) return "down";
+    return "";
+  }
+  function renderFeed(f) {
+    var items = (f && f.items) || [];
+    var stale = $("feedStale");
+    var ageH = f && f.updatedAt ? (Date.now() - new Date(f.updatedAt).getTime()) / 36e5 : 999;
+    stale.hidden = ageH <= 12;
+    if (ageH > 12) stale.textContent = "⚠️ 大佬摘要已 " + Math.floor(ageH) + " 小时没更新（盘中每5分钟抓，非盘中/电脑关机时会停），别当最新观点。";
+    if (!items.length) { $("feedBox").innerHTML = "<p class='muted'>暂无摘要。</p>"; $("feedConsensus").textContent = ""; return; }
+    var counts = {};
+    items.slice(0, 12).forEach(function (x) { counts[x.stance] = (counts[x.stance] || 0) + 1; });
+    $("feedConsensus").textContent = "最近12条立场：" + Object.keys(counts).map(function (k) { return k + " " + counts[k]; }).join(" · ")
+      + (f.updatedAt ? "｜摘要更新于 " + new Date(f.updatedAt).toLocaleString("zh-CN", { hour12: false }) : "");
+    $("feedBox").innerHTML = items.slice(0, 20).map(function (x) {
+      return "<div class='feedItem'><div class='feedHead'><b>" + esc(x.author) + "</b>"
+        + " <span class='chip " + stanceCls(x.stance) + "'>" + esc(x.stance) + "</span>"
+        + (x.tickers && x.tickers.length ? " <span class='muted small'>" + esc(x.tickers.join(" ")) + "</span>" : "")
+        + "<span class='muted small feedTime'>" + esc(x.timeCST) + " 北京时间 · " + esc(x.source) + "</span></div>"
+        + "<div>" + esc(x.summary) + "</div>"
+        + (x.levelsSpy ? "<div class='muted small'>SPY点位：" + esc(x.levelsSpy) + "</div>" : "")
+        + "</div>";
+    }).join("");
+  }
+  function refreshFeed() {
+    fetch(CFG.feedJsonUrl || "feed.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(renderFeed)
+      .catch(function (e) {
+        $("feedStale").hidden = false;
+        $("feedStale").textContent = "⚠️ 大佬摘要拉取失败：" + e.message;
+      });
+  }
+
   function refresh() {
     refreshStrategy();
     refreshBoard();
+    refreshFeed();
     var btn = $("refreshBtn");
     btn.disabled = true; btn.textContent = "刷新中…";
     fetchQuotesDirect()

@@ -5,5 +5,7 @@ window.APP_CONFIG = {
   // 这样更新策略数据不用重新部署网站。
   strategyJsonUrl: "strategy.json",
   // 份额数据（上交所披露，每日自动更新生成的 board.json）
-  boardJsonUrl: "board.json"
+  boardJsonUrl: "board.json",
+  // Discord 大佬信息源摘要（tools/update_feed.py 生成，只存摘要不存原文）
+  feedJsonUrl: "feed.json"
 };
