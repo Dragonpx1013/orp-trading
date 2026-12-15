@@ -145,7 +145,7 @@
   // GitHub Pages 纯静态：前端直连东方财富公开接口（支持跨域），多域名容错。
   function fetchQuotesDirect() {
     var secids = "1.510300,1.510310,1.510050,1.510500,1.512100,1.588000,107.SPY,105.QQQ,107.IWM,105.SOXX";
-    var hosts = ["82.push2.eastmoney.com", "push2his.eastmoney.com", "push2.eastmoney.com", "push2delay.eastmoney.com"];
+    var hosts = ["push2his.eastmoney.com", "push2delay.eastmoney.com", "82.push2.eastmoney.com", "push2.eastmoney.com"];
     function num(v) { return typeof v === "number" ? v : null; }
     function attempt(i) {
       if (i >= hosts.length) return Promise.reject(new Error("公开行情接口暂时无响应"));
@@ -200,7 +200,9 @@
   $("refreshBtn").addEventListener("click", refresh);
   $("autoChk").addEventListener("change", startAuto);
 
-  // 点开直接看：打开页面就拉数据并启动自动刷新。
+  // 点开直接看：先显示最近快照，再拉实时。
+  var FALLBACK=[{code:"510300",price:4.06,pct:-0.25},{code:"510310",price:3.956,pct:-0.05},{code:"510050",price:2.863,pct:-0.03},{code:"510500",price:6.501,pct:-0.97},{code:"512100",price:2.488,pct:-1.11},{code:"588000",price:1.41,pct:-0.07},{code:"SPY",price:697.43,pct:-1.11},{code:"QQQ",price:631.8,pct:-1.37},{code:"IWM",price:260.92,pct:-0.89},{code:"SOXX",price:129.36,pct:-3.28}];
+  render(FALLBACK);
   refresh();
   startAuto();
 })();
