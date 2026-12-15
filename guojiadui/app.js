@@ -1,0 +1,203 @@
+(function () {
+  var L = window.GJD_LOGIC, CFG = window.APP_CONFIG || {};
+  var $ = function (id) { return document.getElementById(id); };
+  var timer = null;
+
+  function fmtPct(v) {
+    if (typeof v !== "number") return "—";
+    var cls = v > 0 ? "up" : v < 0 ? "down" : "";
+    return '<span class="' + cls + '">' + (v > 0 ? "+" : "") + v.toFixed(2) + "%</span>";
+  }
+  function fmtNum(v, digits) { return typeof v === "number" ? v.toFixed(digits) : "—"; }
+  function fmtYi(v) { return typeof v === "number" ? (v / 1e8).toFixed(1) + "亿" : "—"; }
+  function fmtShares(v) { return typeof v === "number" ? (v / 1e8).toFixed(2) + "亿份" : "—"; }
+
+  // 份额快照存 localStorage：每天存一份，份额变化 = 今天 vs 上一个不同日期的快照。
+  function loadSnapshots() {
+    try { return JSON.parse(localStorage.getItem("gjd_share_snapshots") || "{}"); } catch (e) { return {}; }
+  }
+  function saveSnapshot(etfs) {
+    var today = new Date().toISOString().slice(0, 10);
+    var snaps = loadSnapshots();
+    snaps[today] = {};
+    etfs.forEach(function (e) { if (typeof e.totalShares === "number") snaps[today][e.code] = e.totalShares; });
+    var days = Object.keys(snaps).sort();
+    while (days.length > 40) delete snaps[days.shift()];
+    try { localStorage.setItem("gjd_share_snapshots", JSON.stringify(snaps)); } catch (e) {}
+    return snaps;
+  }
+  function attachShareChange(etfs, snaps) {
+    var today = new Date().toISOString().slice(0, 10);
+    var prevDays = Object.keys(snaps).filter(function (d) { return d < today; }).sort();
+    var prev = prevDays.length ? snaps[prevDays[prevDays.length - 1]] : null;
+    etfs.forEach(function (e) {
+      e.shareChangePct = (prev && typeof prev[e.code] === "number" && prev[e.code] > 0 && typeof e.totalShares === "number")
+        ? (e.totalShares - prev[e.code]) / prev[e.code] * 100 : null;
+      e.sharePrevDay = prev ? prevDays[prevDays.length - 1] : null;
+    });
+  }
+
+  function render(quotes) {
+    var byCode = {};
+    quotes.forEach(function (q) { byCode[q.code] = q; });
+    var etfs = L.CORE_ETFS.map(function (m) { return Object.assign({}, m, byCode[m.code] || {}); });
+    var us = L.US_TICKERS.map(function (m) { return Object.assign({}, m, byCode[m.code] || {}); });
+    attachShareChange(etfs, loadSnapshots());
+    saveSnapshot(etfs);
+
+    var v = L.verdict(etfs);
+    $("verdictTitle").textContent = v.title;
+    $("verdictDetail").textContent = v.detail;
+
+    $("etfTable").querySelector("tbody").innerHTML = etfs.map(function (e) {
+      return "<tr><td>" + e.name + "<br><span class='muted small'>" + e.code + "</span></td>"
+        + "<td>" + fmtNum(e.price, 3) + "</td><td>" + fmtPct(e.pct) + "</td>"
+        + "<td>" + fmtYi(e.amount) + "</td><td>" + fmtShares(e.totalShares) + "</td>"
+        + "<td>" + (typeof e.shareChangePct === "number" ? fmtPct(e.shareChangePct) : "暂无历史") + "</td></tr>";
+    }).join("");
+
+    $("lights").innerHTML = L.fiveLights({ etfs: etfs, us: us }).map(function (x) {
+      return "<div class='light " + x.state + "'><div class='dot'></div><div>" + x.label + "</div>"
+        + "<div class='val'>" + x.value + "</div><div class='note'>" + x.note + "</div></div>";
+    }).join("");
+
+    $("usTable").querySelector("tbody").innerHTML = us.map(function (e) {
+      return "<tr><td>" + e.code + " " + e.name + "</td><td>" + fmtNum(e.price, 2) + "</td><td>" + fmtPct(e.pct) + "</td></tr>";
+    }).join("");
+
+    var score = L.resonanceScore(etfs.map(function (e) { return e.pct; }), us.map(function (e) { return e.pct; }));
+    $("resonanceScore").textContent = score ? (score.total > 0 ? "+" : "") + score.total + " 分" : "—";
+    $("resonanceText").textContent = L.resonanceText(score)
+      + (score ? "（国内 " + score.domestic + " / 美股 " + score.us + "）" : "");
+  }
+
+  function todayET() {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  }
+
+  function renderStrategy(s) {
+    var stale = L.strategyStale(s.date, todayET());
+    var banner = $("strategyStale");
+    banner.hidden = !stale;
+    if (stale) banner.textContent = s.date
+      ? "⚠️ 策略数据是 " + s.date + " 的，已过期，不要当今日信号。等今日数据更新。"
+      : "⚠️ 还没有策略数据（strategy.json 未生成），下面只显示纪律清单。";
+
+    var o = s.orp || {};
+    var v = L.orpVerdict(stale ? null : o.frozen, o.fhATR);
+    $("orpTitle").textContent = stale && s.date ? "数据已过期" : v.title;
+    $("orpDetail").textContent = stale ? "过期数据仅供复盘，不作今日方向判断。" : v.detail;
+    $("orpTable").querySelector("tbody").innerHTML = "<tr>"
+      + "<td>" + fmtNum(o.frozen, 0) + "</td><td>" + fmtNum(o.live, 0) + "</td>"
+      + "<td>" + fmtNum(o.fhATR, 2) + (typeof o.fhATR === "number" && o.fhATR >= 0.8 ? " EXHAUST" : "") + "</td>"
+      + "<td>" + fmtNum(o.orHighSpy, 2) + "</td><td>" + fmtNum(o.orLowSpy, 2) + "</td>"
+      + "<td>" + fmtNum(o.rSpy, 2) + "</td><td>" + (o.lastBarET || "—") + "</td></tr>";
+
+    var sigs = s.signals || [];
+    $("signalTable").querySelector("tbody").innerHTML = sigs.length ? sigs.map(function (x) {
+      return "<tr><td>" + (x.timeET || "—") + "</td><td>" + (x.signal || "—") + "</td><td>" + (x.direction || "—") + "</td>"
+        + "<td>" + fmtNum(x.entrySpy, 2) + "</td><td>" + fmtNum(x.rSpy, 2) + "</td>"
+        + "<td>" + fmtNum(x.frozen, 0) + " / " + fmtNum(x.live, 0) + "</td></tr>";
+    }).join("") : "<tr><td colspan='6'>暂无信号" + (stale ? "（或数据已过期）" : "，等共振/F") + "</td></tr>";
+
+    var lv = s.liver;
+    if (lv && (lv.axis || lv.pressure || lv.support || lv.note)) {
+      $("liverBox").innerHTML = "<div class='levels'>"
+        + (lv.axis ? "轴心：" + lv.axis + "<br>" : "")
+        + (lv.pressure ? "上方压力：" + lv.pressure + "<br>" : "")
+        + (lv.support ? "下方支撑：" + lv.support + "<br>" : "")
+        + (lv.middle ? "中段跳过：" + lv.middle + "<br>" : "")
+        + (lv.note ? "剧本：" + lv.note + "<br>" : "")
+        + "</div><span class='small'>点位日期：" + (lv.date || "未标注") + "，以 Livernomore 最新发布为准。</span>";
+    } else {
+      $("liverBox").textContent = "暂无点位数据（人工录入，见 README 的 liver.json 格式）。";
+    }
+
+    // 纪律清单：勾选状态按天存 localStorage，第二天自动清空。
+    var day = todayET();
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem("gjd_discipline") || "{}"); } catch (e) {}
+    var checked = saved.day === day ? (saved.checked || []) : [];
+    $("disciplineBox").innerHTML = (s.discipline || []).map(function (d, i) {
+      return "<label class='check'><input type='checkbox' data-i='" + i + "'" + (checked.indexOf(i) >= 0 ? " checked" : "") + "><span>" + d + "</span></label>";
+    }).join("");
+    Array.prototype.forEach.call($("disciplineBox").querySelectorAll("input"), function (box) {
+      box.addEventListener("change", function () {
+        var now = Array.prototype.map.call($("disciplineBox").querySelectorAll("input:checked"), function (b) { return Number(b.dataset.i); });
+        try { localStorage.setItem("gjd_discipline", JSON.stringify({ day: day, checked: now })); } catch (e) {}
+      });
+    });
+
+    $("strategySource").textContent = "来源：" + (s.source || "未标注") + "。" + (s.delayNote || "")
+      + (s.updatedAt ? " 数据生成于 " + new Date(s.updatedAt).toLocaleString("zh-CN", { hour12: false }) + "。" : "");
+  }
+
+  function refreshStrategy() {
+    fetch(CFG.strategyJsonUrl || "strategy.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(renderStrategy)
+      .catch(function (e) {
+        $("strategyStale").hidden = false;
+        $("strategyStale").textContent = "⚠️ 策略数据拉取失败：" + e.message;
+      });
+  }
+
+  // GitHub Pages 纯静态：前端直连东方财富公开接口（支持跨域），多域名容错。
+  function fetchQuotesDirect() {
+    var secids = "1.510300,1.510310,1.510050,1.510500,1.512100,1.588000,107.SPY,105.QQQ,107.IWM,105.SOXX";
+    var hosts = ["push2delay.eastmoney.com", "82.push2.eastmoney.com", "push2his.eastmoney.com", "push2.eastmoney.com"];
+    function num(v) { return typeof v === "number" ? v : null; }
+    function attempt(i) {
+      if (i >= hosts.length) return Promise.reject(new Error("公开行情接口暂时无响应"));
+      var url = "https://" + hosts[i] + "/api/qt/ulist.np/get?fltt=2&invt=2&fields=f2,f3,f6,f12,f14,f84,f124&secids=" + secids + "&_=" + Date.now();
+      return fetch(url, { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (j) {
+          var diff = j && j.data && j.data.diff;
+          if (!Array.isArray(diff) || !diff.length) throw new Error("无数据");
+          return {
+            ok: true,
+            source: "东方财富公开行情接口",
+            delayNote: "公开接口可能延迟；ETF份额为披露口径，可能 T+1，以交易所披露为准。开盘前价格可能为空。",
+            fetchedAt: new Date().toISOString(),
+            quotes: diff.map(function (d) {
+              return { code: String(d.f12), name: d.f14 || "", price: num(d.f2), pct: num(d.f3),
+                amount: num(d.f6), totalShares: num(d.f84), quoteTs: num(d.f124) ? d.f124 * 1000 : null };
+            })
+          };
+        })
+        .catch(function () { return attempt(i + 1); });
+    }
+    return attempt(0);
+  }
+
+  function refresh() {
+    refreshStrategy();
+    var btn = $("refreshBtn");
+    btn.disabled = true; btn.textContent = "刷新中…";
+    fetchQuotesDirect()
+      .then(function (j) { return j; })
+      .then(function (j) {
+        $("errorBox").hidden = true;
+        render(j.quotes);
+        $("updatedAt").textContent = "更新于 " + new Date(j.fetchedAt).toLocaleString("zh-CN", { hour12: false });
+        $("sourceLine").textContent = "数据源：" + j.source + "。" + j.delayNote;
+      })
+      .catch(function (e) {
+        $("errorBox").hidden = false;
+        $("errorBox").textContent = "拉数据失败：" + e.message + "。稍后再点刷新。";
+      })
+      .finally(function () { btn.disabled = false; btn.textContent = "⟳ 刷新数据"; });
+  }
+
+  function startAuto() {
+    clearInterval(timer);
+    if ($("autoChk").checked) timer = setInterval(refresh, (CFG.autoRefreshSeconds || 60) * 1000);
+  }
+  $("refreshBtn").addEventListener("click", refresh);
+  $("autoChk").addEventListener("change", startAuto);
+
+  // 点开直接看：打开页面就拉数据并启动自动刷新。
+  refresh();
+  startAuto();
+})();

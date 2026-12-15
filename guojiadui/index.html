@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国家队在不在场</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>国家队在不在场</h1>
+    <p class="sub">核心宽基 ETF 份额 + 五盏灯 + 美股联动 + 中美共振</p>
+    <div class="bar">
+      <button id="refreshBtn" type="button">⟳ 刷新数据</button>
+      <label class="auto"><input type="checkbox" id="autoChk" checked> 自动刷新</label>
+      <span id="updatedAt" class="muted">还没拉数据</span>
+    </div>
+    <p id="modeBanner" class="banner" hidden></p>
+    <p id="errorBox" class="error" hidden></p>
+  </header>
+
+
+  <div id="content">
+    <section class="card verdict">
+      <div class="label">第一结论</div>
+      <div id="verdictTitle" class="big">—</div>
+      <p id="verdictDetail" class="muted"></p>
+    </section>
+
+    <section class="card">
+      <h2>核心 6 只宽基 ETF</h2>
+      <div class="tableWrap"><table id="etfTable">
+        <thead><tr><th>ETF</th><th>现价</th><th>涨跌</th><th>成交额</th><th>总份额</th><th>份额变化*</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="muted small">*份额变化与本机上次保存的快照比（存在浏览器 localStorage）；第一次打开没有历史，会显示「暂无历史」，不编造。份额为披露口径，可能 T+1。</p>
+    </section>
+
+    <section class="card">
+      <h2>五盏灯</h2>
+      <div id="lights" class="lights"></div>
+      <p class="muted small">红=偏强，绿=偏弱，灰=中性或数据不足。简化规则，未回测，规则写在 logic.js。</p>
+    </section>
+
+    <section class="card">
+      <h2>美股联动</h2>
+      <div class="tableWrap"><table id="usTable">
+        <thead><tr><th>标的</th><th>现价</th><th>涨跌</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+
+    <section class="card verdict">
+      <div class="label">中美共振（-100 到 +100）</div>
+      <div id="resonanceScore" class="big">—</div>
+      <p id="resonanceText"></p>
+      <p class="muted small">国内 50 分 + 美股 50 分，未回测，不是买卖信号。</p>
+    </section>
+
+    <section class="card">
+      <h2>期权策略（SPY ORP + Livernomore 点位）</h2>
+      <p id="strategyStale" class="banner" hidden></p>
+      <div class="label muted">ORP 定版</div>
+      <div id="orpTitle" class="big">—</div>
+      <p id="orpDetail" class="muted"></p>
+      <div class="tableWrap"><table id="orpTable">
+        <thead><tr><th>定版分</th><th>Live 分</th><th>续航 fhATR</th><th>OR 高（SPY）</th><th>OR 低（SPY）</th><th>R（SPY）</th><th>最后一根K（美东）</th></tr></thead>
+        <tbody><tr><td colspan="7">暂无数据</td></tr></tbody>
+      </table></div>
+
+      <h2 style="margin-top:26px">今日信号（共振 / F）</h2>
+      <div class="tableWrap"><table id="signalTable">
+        <thead><tr><th>时间（美东）</th><th>信号</th><th>方向</th><th>入场参考（SPY）</th><th>R</th><th>定版/Live</th></tr></thead>
+        <tbody><tr><td colspan="6">暂无信号</td></tr></tbody>
+      </table></div>
+      <p class="muted small">信号只是提醒，下单前瞄一眼 TradingView SPY 图确认；+0.5R 先减半。本站不下单。</p>
+
+      <h2 style="margin-top:26px">Livernomore 点位（SPY）</h2>
+      <div id="liverBox" class="muted">暂无点位数据。</div>
+
+      <h2 style="margin-top:26px">纪律清单（今天勾完再开仓）</h2>
+      <div id="disciplineBox"></div>
+      <p id="strategySource" class="muted small"></p>
+    </section>
+
+    <footer class="muted small">
+      <p id="sourceLine">数据源：东方财富公开行情接口，可能延迟，以交易所披露为准。</p>
+      <p>本页只是把公开数据摆出来看，不构成投资建议；份额变化不能证明买卖方就是国家队。</p>
+    </footer>
+  </div>
+
+</main>
+<script src="config.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
