@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>狗狗队</title>
-<link rel="stylesheet" href="styles.css?v=20261215j">
+<link rel="stylesheet" href="styles.css?v=20261215k">
 </head>
 <body>
 <main class="wrap">
   <header>
     <h1>狗狗队</h1>
-    <p class="sub">在不在场 · 核心宽基 ETF 份额 + 五盏灯 + 美股联动 + 中美共振</p>
+    <p class="sub">在不在场 · 核心宽基 ETF 份额 + 五盏灯 + 美股联动 + 市场温度计</p>
     <div class="bar">
       <button id="refreshBtn" type="button">⟳ 刷新数据</button>
       <label class="auto"><input type="checkbox" id="autoChk" checked> 自动刷新</label>
@@ -68,10 +68,25 @@
     </section>
 
     <section class="card verdict">
-      <div class="label">中美共振（-100 到 +100）</div>
-      <div id="resonanceScore" class="big">—</div>
+      <div class="label">市场温度计（中美共振）</div>
+      <div class="tempHead">
+        <div>
+          <div id="tempLabel" class="big">—</div>
+          <p id="tempDesc" class="muted"></p>
+        </div>
+        <div class="tempNum"><span id="tempValue">—</span><small>° / 100</small></div>
+      </div>
+      <div class="tempGauge" role="img" aria-label="市场温度计刻度，左冷右热">
+        <div id="tempMarker" class="tempMarker" hidden></div>
+      </div>
+      <div class="tempScale"><span>冰点<br>-40</span><span>偏冷<br>-15</span><span>温和<br>0</span><span>偏热<br>+15</span><span>火热<br>+40</span></div>
+      <div class="tempSub">
+        <div class="tempSubRow"><span>国内温度</span><div class="tempSubBar"><div id="tempDomesticFill" class="tempSubFill"></div></div><b id="tempDomestic">—</b></div>
+        <div class="tempSubRow"><span>美股温度</span><div class="tempSubBar"><div id="tempUsFill" class="tempSubFill"></div></div><b id="tempUs">—</b></div>
+      </div>
       <p id="resonanceText"></p>
-      <p class="muted small">国内 50 分 + 美股 50 分，未回测，不是买卖信号。</p>
+      <p class="muted small">温度 =（中美共振分 + 100）÷ 2，共振分 -100 到 +100（国内 50 分 + 美股 50 分，价格实时刷新）。2020–2026 年回测无预测力，只看两边同步/情绪，<b>不是买卖信号</b>，不要据此开仓。</p>
+      <div id="resonanceScore" class="muted small">共振分 —</div>
     </section>
 
     <section class="card">
@@ -121,8 +136,8 @@
   </div>
 
 </main>
-<script src="config.js?v=20261215j"></script>
-<script src="logic.js?v=20261215j"></script>
-<script src="app.js?v=20261215j"></script>
+<script src="config.js?v=20261215k"></script>
+<script src="logic.js?v=20261215k"></script>
+<script src="app.js?v=20261215k"></script>
 </body>
 </html>

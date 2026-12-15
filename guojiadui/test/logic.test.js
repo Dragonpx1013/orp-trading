@@ -72,3 +72,23 @@ console.log("friend-site assertions passed");
   assert.strictEqual(L.fiveLights60(null),null);
   console.log("fiveLights60 assertions passed");
 })();
+
+// 市场温度计断言（共振分 -> 温度0..100，档位与回测分档一致）
+assert.strictEqual(L.marketTemperature(null), null);
+assert.strictEqual(L.marketTemperature({total:100,domestic:50,us:50}).temp, 100);
+assert.strictEqual(L.marketTemperature({total:100,domestic:50,us:50}).label, "火热");
+assert.strictEqual(L.marketTemperature({total:-100,domestic:-50,us:-50}).temp, 0);
+assert.strictEqual(L.marketTemperature({total:-100,domestic:-50,us:-50}).label, "冰点");
+assert.strictEqual(L.marketTemperature({total:0,domestic:0,us:0}).temp, 50);
+assert.strictEqual(L.marketTemperature({total:0,domestic:0,us:0}).label, "温和");
+assert.strictEqual(L.marketTemperature({total:40,domestic:20,us:20}).label, "火热");
+assert.strictEqual(L.marketTemperature({total:15,domestic:0,us:15}).label, "偏热");
+assert.strictEqual(L.marketTemperature({total:-14,domestic:0,us:-14}).label, "温和");
+assert.strictEqual(L.marketTemperature({total:-15,domestic:0,us:-15}).label, "偏冷");
+assert.strictEqual(L.marketTemperature({total:-16,domestic:0,us:-16}).label, "偏冷");
+assert.strictEqual(L.marketTemperature({total:-39,domestic:-20,us:-19}).label, "偏冷");
+assert.strictEqual(L.marketTemperature({total:-40,domestic:-20,us:-20}).label, "冰点");
+var mt = L.marketTemperature({total:-57,domestic:-15,us:-42});
+assert.strictEqual(mt.temp, 22); assert.strictEqual(mt.domesticTemp, 35); assert.strictEqual(mt.usTemp, 8);
+assert.strictEqual(L.marketTemperature({total:999,domestic:99,us:99}).temp, 100); // 封顶
+console.log("marketTemperature assertions passed");

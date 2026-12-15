@@ -25,13 +25,31 @@
   }
 
   // 中美共振分 -100..+100：国内 50 分（核心ETF平均涨跌 ±2% 封顶）+ 美股 50 分（SPY/QQQ/IWM/SOXX 平均涨跌 ±2% 封顶）。
-  // 未回测，只是把两边方向压成一个数，不是买卖信号。
+  // 2026-12-15 回测（2020-11-16至2026-12-15，1475个A股交易日）：无可验证预测力，
+  // 只是把两边方向压成一个数看同步/情绪，不是买卖信号。
   function resonanceScore(domesticPcts, usPcts) {
     var d = avg(domesticPcts), u = avg(usPcts);
     if (d === null && u === null) return null;
     var dScore = d === null ? 0 : clamp(d / 2, -1, 1) * 50;
     var uScore = u === null ? 0 : clamp(u / 2, -1, 1) * 50;
     return { total: Math.round(dScore + uScore), domestic: Math.round(dScore), us: Math.round(uScore), domesticAvgPct: d, usAvgPct: u };
+  }
+
+  // 市场温度计：共振分 -100..+100 线性映射到温度 0..100（温度=(共振分+100)/2）。
+  // 档位与回测分档一致：>=40火热 / 15~40偏热 / -15~15温和 / -40~-15偏冷 / <=-40冰点。
+  // 只是当日两边涨跌同步程度的温度展示，回测无预测力，不是买卖信号。
+  function marketTemperature(score) {
+    if (!score || typeof score.total !== "number" || !isFinite(score.total)) return null;
+    var total = clamp(score.total, -100, 100);
+    var temp = Math.round((total + 100) / 2);
+    var band = total >= 40 ? { level: "hot", label: "火热", desc: "中美一起涨，情绪热" }
+      : total >= 15 ? { level: "warm", label: "偏热", desc: "两边偏强，还没到强共振" }
+      : total > -15 ? { level: "mild", label: "温和", desc: "方向不齐或幅度太小" }
+      : total > -40 ? { level: "cool", label: "偏冷", desc: "两边一起承压" }
+      : { level: "cold", label: "冰点", desc: "中美一起跌，情绪冷" };
+    function sub(v) { return typeof v === "number" && isFinite(v) ? Math.round(clamp(v, -50, 50) + 50) : null; }
+    return { temp: temp, position: temp, total: total, level: band.level, label: band.label, desc: band.desc,
+             domesticTemp: sub(score.domestic), usTemp: sub(score.us) };
   }
 
   function resonanceText(score) {
@@ -246,5 +264,5 @@
              greens: lights.filter(function (x) { return x.state === "green"; }).length };
   }
 
-  return { fiveLights60: fiveLights60, percentileRank:percentileRank, pricePosition:pricePosition, heatLight:heatLight, lightsResonance:lightsResonance, directionGate:directionGate, divergence:divergence, downgrade:downgrade, anomalyMAD:anomalyMAD, CORE_ETFS: CORE_ETFS, US_TICKERS: US_TICKERS, clamp: clamp, avg: avg, resonanceScore: resonanceScore, resonanceText: resonanceText, fiveLights: fiveLights, verdict: verdict, orpVerdict: orpVerdict, strategyStale: strategyStale };
+  return { fiveLights60: fiveLights60, percentileRank:percentileRank, pricePosition:pricePosition, heatLight:heatLight, lightsResonance:lightsResonance, directionGate:directionGate, divergence:divergence, downgrade:downgrade, anomalyMAD:anomalyMAD, CORE_ETFS: CORE_ETFS, US_TICKERS: US_TICKERS, clamp: clamp, avg: avg, resonanceScore: resonanceScore, resonanceText: resonanceText, marketTemperature: marketTemperature, fiveLights: fiveLights, verdict: verdict, orpVerdict: orpVerdict, strategyStale: strategyStale };
 });

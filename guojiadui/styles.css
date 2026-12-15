@@ -58,3 +58,23 @@ footer { margin-top:24px; }
 .light:active{transform:translateY(1px)}
 .lightDetail{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:rgba(140,165,200,.08);font-size:18px;line-height:1.75}
 .lightDetail b{font-size:21px}
+
+/* 市场温度计（中美共振）：左冷(绿) -> 温和(黄) -> 右热(红)，与A股红涨绿跌同向 */
+.tempHead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.tempNum{font-size:64px;font-weight:900;line-height:1}
+.tempNum small{font-size:20px;color:var(--muted);font-weight:700}
+.temp-hot{color:#ff6b6b}.temp-warm{color:#ffb020}.temp-mild{color:#ffd97a}.temp-cool{color:#7ed6a5}.temp-cold{color:#2ecc71}
+.tempGauge{position:relative;height:26px;border-radius:999px;margin:18px 0 8px;
+  background:linear-gradient(90deg,#1abc9c 0%,#2ecc71 30%,#ffd97a 50%,#ffb020 70%,#ff6b6b 100%);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
+.tempMarker{position:absolute;top:-7px;width:6px;height:40px;border-radius:3px;background:#fff;
+  transform:translateX(-50%);box-shadow:0 0 0 2px rgba(0,0,0,.45),0 4px 14px rgba(0,0,0,.5);transition:left .5s ease}
+.tempScale{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;text-align:center;line-height:1.35}
+.tempScale span{flex:1}.tempScale span:first-child{text-align:left}.tempScale span:last-child{text-align:right}
+.tempSub{margin:16px 0 4px;display:grid;gap:10px}
+.tempSubRow{display:flex;align-items:center;gap:12px;font-size:18px}
+.tempSubRow span{flex:none;width:90px}.tempSubRow b{flex:none;width:56px;text-align:right}
+.tempSubBar{flex:1;height:14px;border-radius:999px;background:rgba(140,165,200,.16);overflow:hidden}
+.tempSubFill{height:100%;width:0;border-radius:999px;transition:width .5s ease;
+  background:linear-gradient(90deg,#1abc9c,#ffd97a,#ff6b6b)}
+@media (max-width:560px){.tempNum{font-size:50px}}

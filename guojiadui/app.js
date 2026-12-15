@@ -72,9 +72,23 @@
     }).join("");
 
     var score = L.resonanceScore(etfs.map(function (e) { return e.pct; }), us.map(function (e) { return e.pct; }));
-    $("resonanceScore").textContent = score ? (score.total > 0 ? "+" : "") + score.total + " 分" : "—";
+    var temp = L.marketTemperature(score);
+    $("resonanceScore").textContent = score ? "共振分 " + (score.total > 0 ? "+" : "") + score.total + " 分" : "共振分 —";
     $("resonanceText").textContent = L.resonanceText(score)
       + (score ? "（国内 " + score.domestic + " / 美股 " + score.us + "）" : "");
+    $("tempLabel").textContent = temp ? temp.label : "—";
+    $("tempLabel").className = "big temp-" + (temp ? temp.level : "mild");
+    $("tempDesc").textContent = temp ? temp.desc : "数据不足，算不出温度";
+    $("tempValue").textContent = temp ? temp.temp : "—";
+    var marker = $("tempMarker");
+    marker.hidden = !temp;
+    if (temp) marker.style.left = temp.position + "%";
+    function subTemp(fillId, valId, v) {
+      $(fillId).style.width = (v === null ? 0 : v) + "%";
+      $(valId).textContent = v === null ? "—" : v + "°";
+    }
+    subTemp("tempDomesticFill", "tempDomestic", temp ? temp.domesticTemp : null);
+    subTemp("tempUsFill", "tempUs", temp ? temp.usTemp : null);
   }
 
 
