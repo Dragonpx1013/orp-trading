@@ -149,7 +149,7 @@
     function num(v) { return typeof v === "number" ? v : null; }
     function attempt(i) {
       if (i >= hosts.length) return Promise.reject(new Error("公开行情接口暂时无响应"));
-      var url = "https://" + hosts[i] + "/api/qt/ulist.np/get?fltt=2&invt=2&fields=f2,f3,f6,f12,f14,f84,f124&secids=" + secids + "&_=" + Date.now();
+      var url = "https://" + hosts[i] + "/api/qt/ulist.np/get?fltt=2&invt=2&fields=f2,f3,f6,f12,f14,f18,f84,f124&secids=" + secids + "&_=" + Date.now();
       return fetch(url, { cache: "no-store" })
         .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then(function (j) {
@@ -161,7 +161,7 @@
             delayNote: "公开接口可能延迟；ETF份额为披露口径，可能 T+1，以交易所披露为准。开盘前价格可能为空。",
             fetchedAt: new Date().toISOString(),
             quotes: diff.map(function (d) {
-              return { code: String(d.f12), name: d.f14 || "", price: num(d.f2), pct: num(d.f3),
+              return { code: String(d.f12), name: d.f14 || "", price: num(d.f2) !== null ? num(d.f2) : num(d.f18), pct: num(d.f3),
                 amount: num(d.f6), totalShares: num(d.f84), quoteTs: num(d.f124) ? d.f124 * 1000 : null };
             })
           };
