@@ -33,6 +33,8 @@
     var v = {title:BOARD.verdict,detail:"核心6只近1日净申赎 "+sgn(BOARD.flow1d)+"亿，近3日 "+sgn(BOARD.flow3d)+"亿，近20日 "+sgn(BOARD.flow20d)+"亿（份额日期 "+BOARD.shareDate+"，上交所披露，T+1"+(boardLive?"，每日自动更新":"，⚠️旧快照，board.json未拉到")+"）。份额变化不能证明买卖方就是国家队。"};
     var sn=$("shareNote"); if(sn) sn.textContent="份额变化=近3日净申赎（份额日期 "+BOARD.shareDate+"，上交所官方披露，T+1，每日自动更新）；总份额为披露份额。成交额开盘后实时刷新。";
     $("verdictTitle").textContent = v.title;
+    var al=L.exitAlert(BOARD), ab=$("alertBox");
+    if(ab){ ab.hidden=!al; if(al){ab.className="alertBox "+al.level; ab.innerHTML="<b>"+al.title+"</b><br>"+al.detail;} }
     $("verdictDetail").textContent = v.detail;
 
     $("etfTable").querySelector("tbody").innerHTML = etfs.map(function (e) {

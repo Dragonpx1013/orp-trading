@@ -264,5 +264,11 @@
              greens: lights.filter(function (x) { return x.state === "green"; }).length };
   }
 
-  return { fiveLights60: fiveLights60, percentileRank:percentileRank, pricePosition:pricePosition, heatLight:heatLight, lightsResonance:lightsResonance, directionGate:directionGate, divergence:divergence, downgrade:downgrade, anomalyMAD:anomalyMAD, CORE_ETFS: CORE_ETFS, US_TICKERS: US_TICKERS, clamp: clamp, avg: avg, resonanceScore: resonanceScore, resonanceText: resonanceText, marketTemperature: marketTemperature, fiveLights: fiveLights, verdict: verdict, orpVerdict: orpVerdict, strategyStale: strategyStale };
+  function exitAlert(board){ if(!board||typeof board.flow3d!=="number") return null;
+    var prev=board.prevVerdict||null, cur=board.verdict||"";
+    if(board.flow3d<=-20) return {level:"exit",title:"🚨 离场警报：份额净赎回",detail:"核心6只近3日净赎回 "+Math.abs(board.flow3d).toFixed(1)+"亿（份额日期 "+board.shareDate+"）。判定已转净赎回，不能证明就是国家队卖出，但护盘资金在撤的信号要警惕。"};
+    if(prev==="国家队在买"&&cur!=="国家队在买") return {level:"warn",title:"⚠️ 判定变化：不在买了",detail:"判定由「国家队在买」变为「"+cur+"」，近3日净申赎 "+board.flow3d.toFixed(1)+"亿（份额日期 "+board.shareDate+"）。停手和离场是两回事，先别追高。"};
+    if(typeof board.flow1d==="number"&&board.flow1d<=-30) return {level:"warn",title:"⚠️ 单日大额净赎回",detail:"核心6只近1日净赎回 "+Math.abs(board.flow1d).toFixed(1)+"亿（份额日期 "+board.shareDate+"），近3日仍 "+board.flow3d.toFixed(1)+"亿。盯下一日份额确认。"};
+    return null; }
+  return { exitAlert:exitAlert, fiveLights60: fiveLights60, percentileRank:percentileRank, pricePosition:pricePosition, heatLight:heatLight, lightsResonance:lightsResonance, directionGate:directionGate, divergence:divergence, downgrade:downgrade, anomalyMAD:anomalyMAD, CORE_ETFS: CORE_ETFS, US_TICKERS: US_TICKERS, clamp: clamp, avg: avg, resonanceScore: resonanceScore, resonanceText: resonanceText, marketTemperature: marketTemperature, fiveLights: fiveLights, verdict: verdict, orpVerdict: orpVerdict, strategyStale: strategyStale };
 });

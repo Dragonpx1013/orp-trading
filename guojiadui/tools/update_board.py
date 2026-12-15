@@ -125,9 +125,13 @@ def main():
             flow[n] += e[f"flow{n}d"]
         etfs[c] = e
     f3 = round(flow[3], 1)
+    prev_verdict = None
+    try:
+        with open(a.out) as f: prev_verdict = json.load(f).get("verdict")
+    except Exception: pass
     verdict = "国家队在买" if f3 >= 20 else "份额在减少：净赎回" if f3 <= -20 else "没什么动静"
     board = {"shareDate": latest, "prevShareDate": prev, "verdict": verdict,
-             "flow1d": round(flow[1], 1) or 0.0, "flow3d": f3, "flow20d": round(flow[20], 1),
+             "prevVerdict": prev_verdict, "flow1d": round(flow[1], 1) or 0.0, "flow3d": f3, "flow20d": round(flow[20], 1),
              "etfs": etfs,
              "source": "上交所官方ETF份额披露（T+1）+ 东方财富/腾讯日K收盘价换算",
              "rule": "近3日净申赎>=+20亿=在买，<=-20亿=净赎回，其余=没什么动静（简化规则，未回测）",
@@ -158,7 +162,7 @@ def main():
                "updatedAt": datetime.now(timezone.utc).isoformat()}
     with open(a.hist_out, "w") as f:
         json.dump(history, f, ensure_ascii=False)
-    print(json.dumps({"shareDate": latest, "verdict": verdict, "flow3d": f3,
+    print(json.dumps({"shareDate": latest, "verdict": verdict, "prevVerdict": prev_verdict, "alert": ("exit" if f3<=-20 else "warn" if prev_verdict=="国家队在买" and verdict!="国家队在买" else None), "flow3d": f3,
                       "historyDays": len(days), "marginDays": len(history["margin"]),
                       "flowLast": flow_series[-1]}, ensure_ascii=False))
     return 0

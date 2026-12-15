@@ -92,3 +92,10 @@ var mt = L.marketTemperature({total:-57,domestic:-15,us:-42});
 assert.strictEqual(mt.temp, 22); assert.strictEqual(mt.domesticTemp, 35); assert.strictEqual(mt.usTemp, 8);
 assert.strictEqual(L.marketTemperature({total:999,domestic:99,us:99}).temp, 100); // 封顶
 console.log("marketTemperature assertions passed");
+
+// exitAlert
+const assert2=require('assert');
+assert2.strictEqual(L.exitAlert({verdict:'份额在减少：净赎回',flow3d:-50,flow1d:-10,shareDate:'2026-12-15'}).level,'exit');
+assert2.strictEqual(L.exitAlert({verdict:'没什么动静',prevVerdict:'国家队在买',flow3d:0,flow1d:0,shareDate:'2026-12-15'}).level,'warn');
+assert2.strictEqual(L.exitAlert({verdict:'国家队在买',flow3d:72.6,flow1d:0,shareDate:'2026-12-14'}),null);
+console.log('exitAlert ok');

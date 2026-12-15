@@ -78,3 +78,7 @@ footer { margin-top:24px; }
 .tempSubFill{height:100%;width:0;border-radius:999px;transition:width .5s ease;
   background:linear-gradient(90deg,#1abc9c,#ffd97a,#ff6b6b)}
 @media (max-width:560px){.tempNum{font-size:50px}}
+
+.alertBox{border-radius:14px;padding:14px 16px;font-size:19px;line-height:1.5;margin:12px 0}
+.alertBox.exit{background:rgba(220,38,38,.22);border:2px solid #ef4444;color:#fecaca}
+.alertBox.warn{background:rgba(245,158,11,.18);border:2px solid #f59e0b;color:#fde68a}
