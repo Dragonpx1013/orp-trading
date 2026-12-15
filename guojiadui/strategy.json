@@ -1,1 +1,34 @@
-{"date":null,"delayNote":"ORP 数据源为 Yahoo 1分钟K线，可能延迟约1分钟，以 TradingView SPY 图为准。","discipline":["定版分绝对值 <3 = 震荡日，休息不做 0DTE","争夺区中间不开仓，只在边界 + 确认进场，不追单","ORP 定版方向同侧、VWAP 同侧，等回踩/反抽确认","单笔固定小仓位（≤5% 思路），进场即设止损与减仓点","盈利先减半、止损移成本线；卖飞不追回","连亏 2 笔停手；不报复加仓；不 FOMO 跟单","剧本任一环节错，整个剧本作废","收盘逐笔记录：方向/信号/是否追单/是否守止损"],"liver":null,"orp":{"fhATR":null,"frozen":null,"lastBarET":null,"live":null,"orHighSpy":null,"orLowSpy":null,"rSpy":null},"signals":[],"source":"暂无数据：由 tools/publish_strategy.py 从 ORP 盯盘输出生成","updatedAt":null}
+{
+ "date": "2026-12-14",
+ "updatedAt": "2026-12-15T00:54:00Z",
+ "source": "ORP盯盘 watch_1m.py（2026-12-14美股时段）+ Livernomore 2026-12-14 20:26点位/20:30剧本",
+ "delayNote": "ORP数据源Yahoo 1分钟K线，可能延迟约1分钟，以TradingView SPY图为准。PPI 2026-12-15 21:30北京时间。",
+ "orp": {
+  "frozen": 3,
+  "live": -5,
+  "fhATR": 0.34,
+  "orHighSpy": 711.24,
+  "orLowSpy": 706.32,
+  "rSpy": 4.92,
+  "lastBarET": "15:59"
+ },
+ "signals": [],
+ "liver": {
+  "date": "2026-12-14",
+  "axis": "705.09–706.09",
+  "pressure": "710.58–711.08",
+  "support": "700.60–701.60",
+  "middle": "703.59–708.08",
+  "note": "当日观望跳过，只有涨到极限方便止损才尝试提前空；周二PPI前后尝试往下并带止损，不亏钱比赚钱重要。ORP定版+3只做多但Live转-5、SPY收697.43，冲突时不追多。"
+ },
+ "discipline": [
+  "定版分绝对值 <3 = 震荡日，休息不做 0DTE",
+  "争夺区中间不开仓，只在边界 + 确认进场，不追单",
+  "ORP 定版方向同侧、VWAP 同侧，等回踩/反抽确认",
+  "单笔固定小仓位（≤5% 思路），进场即设止损与减仓点",
+  "盈利先减半、止损移成本线；卖飞不追回",
+  "连亏 2 笔停手；不报复加仓；不 FOMO 跟单",
+  "剧本任一环节错，整个剧本作废",
+  "收盘逐笔记录：方向/信号/是否追单/是否守止损"
+ ]
+}

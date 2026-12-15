@@ -37,15 +37,24 @@
     });
   }
 
+
+  // 国家队监测份额快照（份额日期2026-12-14，2026-12-15 08:54刷新）：近1/3/20日净申赎亿元、规模亿元
+  var BOARD={shareDate:"2026-12-14",verdict:"国家队在买",flow3d:73.3,flow20d:1835.6,etfs:{
+    "510300":{flow1d:1.43,flow3d:18.91,flow20d:521.35,scaleYi:2434.3},
+    "510310":{flow1d:0.53,flow3d:1.36,flow20d:297.37,scaleYi:1329.2},
+    "510050":{flow1d:-1.96,flow3d:4.46,flow20d:242.89,scaleYi:716.2},
+    "510500":{flow1d:-13.37,flow3d:7.68,flow20d:350.23,scaleYi:945.8},
+    "512100":{flow1d:-9.01,flow3d:-7.6,flow20d:389.17,scaleYi:821.9},
+    "588000":{flow1d:22.35,flow3d:48.5,flow20d:34.58,scaleYi:1494.5}}};
   function render(quotes) {
     var byCode = {};
     quotes.forEach(function (q) { byCode[q.code] = q; });
-    var etfs = L.CORE_ETFS.map(function (m) { return Object.assign({}, m, byCode[m.code] || {}); });
+    var etfs = L.CORE_ETFS.map(function (m) { var e=Object.assign({}, m, BOARD.etfs[m.code]||{}, byCode[m.code] || {}); if(typeof e.totalShares!=="number"&&e.scaleYi&&e.price) e.totalShares=e.scaleYi*1e8/e.price; if(typeof e.amount!=="number") e.amount=0; e.shareChangePct=e.scaleYi?e.flow3d/e.scaleYi*100:null; return e; });
     var us = L.US_TICKERS.map(function (m) { return Object.assign({}, m, byCode[m.code] || {}); });
     attachShareChange(etfs, loadSnapshots());
     saveSnapshot(etfs);
 
-    var v = L.verdict(etfs);
+    var v = {title:BOARD.verdict,detail:"核心6只近3日净申赎 +"+BOARD.flow3d+"亿，近20日 +"+BOARD.flow20d+"亿（份额日期 "+BOARD.shareDate+"，国家队监测）。科创50单日 +22.35亿最明显。份额变化不能证明买卖方就是国家队。"};
     $("verdictTitle").textContent = v.title;
     $("verdictDetail").textContent = v.detail;
 
@@ -53,7 +62,7 @@
       return "<tr><td>" + e.name + "<br><span class='muted small'>" + e.code + "</span></td>"
         + "<td>" + fmtNum(e.price, 3) + "</td><td>" + fmtPct(e.pct) + "</td>"
         + "<td>" + fmtYi(e.amount) + "</td><td>" + fmtShares(e.totalShares) + "</td>"
-        + "<td>" + (typeof e.shareChangePct === "number" ? fmtPct(e.shareChangePct) : "暂无历史") + "</td></tr>";
+        + "<td>" + (typeof e.flow3d === "number" ? ((e.flow3d>0?"+":"")+e.flow3d.toFixed(1)+"亿/3日") : "—") + "</td></tr>";
     }).join("");
 
     $("lights").innerHTML = L.fiveLights({ etfs: etfs, us: us }).map(function (x) {
@@ -149,7 +158,7 @@
     function num(v) { return typeof v === "number" ? v : null; }
     function attempt(i) {
       if (i >= hosts.length) return Promise.reject(new Error("公开行情接口暂时无响应"));
-      var url = "https://" + hosts[i] + "/api/qt/ulist.np/get?fltt=2&invt=2&fields=f2,f3,f6,f12,f14,f18,f84,f124&secids=" + secids + "&_=" + Date.now();
+      var url = "https://" + hosts[i] + "/api/qt/ulist.np/get?fltt=2&invt=2&fields=f2,f3,f6,f12,f14,f18,f20,f84,f124&secids=" + secids + "&_=" + Date.now();
       var ctrl = ("AbortController" in window) ? new AbortController() : null;
       var to = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
       return fetch(url, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
@@ -165,7 +174,7 @@
             fetchedAt: new Date().toISOString(),
             quotes: diff.map(function (d) {
               return { code: String(d.f12), name: d.f14 || "", price: num(d.f2) !== null ? num(d.f2) : num(d.f18), pct: num(d.f3),
-                amount: num(d.f6), totalShares: num(d.f84), quoteTs: num(d.f124) ? d.f124 * 1000 : null };
+                amount: num(d.f6)===null?0:num(d.f6), totalShares: (num(d.f84)&&num(d.f84)>0)?num(d.f84):((num(d.f20)&&num(d.f2))?num(d.f20)/num(d.f2):null), quoteTs: num(d.f124) ? d.f124 * 1000 : null };
             })
           };
         })
@@ -201,7 +210,7 @@
   $("autoChk").addEventListener("change", startAuto);
 
   // 点开直接看：先显示最近快照，再拉实时。
-  var FALLBACK=[{code:"510300",price:4.06,pct:-0.25},{code:"510310",price:3.956,pct:-0.05},{code:"510050",price:2.863,pct:-0.03},{code:"510500",price:6.501,pct:-0.97},{code:"512100",price:2.488,pct:-1.11},{code:"588000",price:1.41,pct:-0.07},{code:"SPY",price:697.43,pct:-1.11},{code:"QQQ",price:631.8,pct:-1.37},{code:"IWM",price:260.92,pct:-0.89},{code:"SOXX",price:129.36,pct:-3.28}];
+  var FALLBACK=[{code:"510300",price:4.057,pct:-0.32,amount:0},{code:"510310",price:3.956,pct:-0.05,amount:0},{code:"510050",price:2.862,pct:-0.07,amount:0},{code:"510500",price:6.502,pct:-0.96,amount:0},{code:"512100",price:2.501,pct:-0.6,amount:0},{code:"588000",price:1.405,pct:-0.43,amount:0},{code:"SPY",price:697.43,pct:-1.11},{code:"QQQ",price:631.8,pct:-1.37},{code:"IWM",price:260.92,pct:-0.89},{code:"SOXX",price:129.36,pct:-3.28}];
   render(FALLBACK);
   refresh();
   startAuto();
