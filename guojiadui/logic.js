@@ -62,9 +62,9 @@
       light("上涨家数", etfs.length ? upCount + "/" + etfs.length : "无数据",
         !etfs.length ? "gray" : upCount >= 5 ? "red" : upCount <= 1 ? "green" : "gray",
         "核心ETF里上涨的只数"),
-      light("份额变化", shareAvg === null ? "暂无历史" : shareAvg.toFixed(2) + "%",
+      light("份额变化", shareAvg === null ? "暂无数据" : shareAvg.toFixed(2) + "%",
         shareAvg === null ? "gray" : shareAvg >= 0.5 ? "red" : shareAvg <= -0.5 ? "green" : "gray",
-        "与本地上次快照比；无历史时不编造"),
+        "近3日净申赎/规模（上交所披露，T+1）"),
       light("核心ETF成交额", amount > 0 ? (amount / 1e8).toFixed(1) + "亿" : "无数据",
         "gray", "只展示金额，热度需与历史分位比，暂不亮灯"),
       light("美股联动", uAvg === null ? "无数据" : uAvg.toFixed(2) + "%",
@@ -98,5 +98,70 @@
     return !dateStr || dateStr !== todayET;
   }
 
-  return { CORE_ETFS: CORE_ETFS, US_TICKERS: US_TICKERS, clamp: clamp, avg: avg, resonanceScore: resonanceScore, resonanceText: resonanceText, fiveLights: fiveLights, verdict: verdict, orpVerdict: orpVerdict, strategyStale: strategyStale };
+
+  // ---- 逆向学习朋友站（dog.hiqjj.org/resonance + /report/，2026-12-15 只读核查）----
+  // resonance 五灯阈值：价格位置60日 >=70红(高位风险)/<=40绿(低位机会)；
+  // 成交额(MA5)/融资 60日分位 >=80红过热/<=20绿冷清；同色>=3盏=共振。
+  // 注意语义与本页现有五灯相反：朋友红=出货/过热、绿=吸筹/冷清；本页红=偏强、绿=偏弱。
+  // 故新函数用 risk/opportunity 命名，不直接套 red/green，避免误读。
+  function percentileRank(values, current) {
+    var xs=(values||[]).filter(function(v){return typeof v==="number"&&isFinite(v);});
+    if (xs.length<20 || typeof current!=="number") return null; // 朋友口径:样本<20记灰灯
+    var below=xs.filter(function(v){return v<current;}).length;
+    var equal=xs.filter(function(v){return v===current;}).length;
+    return (below+0.5*equal)/xs.length*100;
+  }
+  function pricePosition(close, low60, high60) {
+    if ([close,low60,high60].some(function(v){return typeof v!=="number";}) || high60<=low60) return null;
+    var v=(close-low60)/(high60-low60)*100;
+    return {value:v, state:v>=70?"risk":v<=40?"opportunity":"neutral"};
+  }
+  function heatLight(pctile) { // 成交额/融资分位
+    if (typeof pctile!=="number") return "neutral";
+    return pctile>=80?"risk":pctile<=20?"opportunity":"neutral";
+  }
+  function lightsResonance(states) { // 同色>=3
+    var r=(states||[]).filter(function(x){return x==="risk"||x==="red";}).length;
+    var g=(states||[]).filter(function(x){return x==="opportunity"||x==="green";}).length;
+    if (r>=3) return {state:"risk",count:r,text:"危险共振：红灯"+r+"盏"};
+    if (g>=3) return {state:"opportunity",count:g,text:"机会共振：绿灯"+g+"盏"};
+    return {state:"neutral",count:Math.max(r,g),text:"未共振：同色灯不足3盏"};
+  }
+  // report 方向闸门：数据不可信=BLOCKED不出方向；达阈值LONG/SHORT；反向连续>=3日翻转；未达NEUTRAL
+  function directionGate(o) {
+    o=o||{};
+    if (o.blocked) return "BLOCKED";
+    var base=(typeof o.flowYi!=="number"||typeof o.thresholdYi!=="number")?"NEUTRAL":
+      o.flowYi>=o.thresholdYi?"LONG":o.flowYi<=-o.thresholdYi?"SHORT":"NEUTRAL";
+    if ((o.reverseStreak||0)>=3 && o.reverseDirection) return o.reverseDirection;
+    return base;
+  }
+  // report 背离判定：量价估算 vs 真实份额净流；背离只降置信、不升
+  function divergence(estimateYi, realYi) {
+    if (typeof estimateYi!=="number"||typeof realYi!=="number") return "unverified";
+    if (estimateYi===0||realYi===0) return "unverified";
+    if (Math.sign(estimateYi)!==Math.sign(realYi)) return "direction";
+    var ratio=Math.max(Math.abs(estimateYi),Math.abs(realYi))/Math.min(Math.abs(estimateYi),Math.abs(realYi));
+    return ratio>=3?"magnitude":"same"; // 量级背离阈值本站自定3倍，朋友站未公开
+  }
+  function downgrade(level, div) { // high>medium>low>none，只降不升
+    var order=["none","low","medium","high"], i=order.indexOf(level);
+    if (i<0) return level;
+    if (div==="direction"||div==="magnitude") i=Math.max(0,i-1);
+    if (div==="unverified") i=Math.min(i,1); // 验证不足封顶low
+    return order[i];
+  }
+  // report 异常流：偏离窗口中位数>=3sigma(MAD*1.4826,下限1亿)且|偏离|>=2亿，只标注不改方向
+  function anomalyMAD(series, current) {
+    var xs=(series||[]).filter(function(v){return typeof v==="number";}).slice().sort(function(a,b){return a-b;});
+    if (xs.length<3||typeof current!=="number") return null;
+    function med(a){var m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2;}
+    var median=med(xs);
+    var mad=med(xs.map(function(v){return Math.abs(v-median);}).sort(function(a,b){return a-b;}));
+    var sigma=Math.max(1, mad*1.4826), dev=current-median;
+    return {median:median,sigma:sigma,deviation:dev,multiple:Math.abs(dev)/sigma,
+            anomaly:Math.abs(dev)>=3*sigma&&Math.abs(dev)>=2};
+  }
+
+  return { percentileRank:percentileRank, pricePosition:pricePosition, heatLight:heatLight, lightsResonance:lightsResonance, directionGate:directionGate, divergence:divergence, downgrade:downgrade, anomalyMAD:anomalyMAD, CORE_ETFS: CORE_ETFS, US_TICKERS: US_TICKERS, clamp: clamp, avg: avg, resonanceScore: resonanceScore, resonanceText: resonanceText, fiveLights: fiveLights, verdict: verdict, orpVerdict: orpVerdict, strategyStale: strategyStale };
 });

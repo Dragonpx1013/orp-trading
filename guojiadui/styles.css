@@ -30,3 +30,4 @@ footer { margin-top:24px; }
 .check { display:flex; gap:12px; align-items:flex-start; padding:10px 0; font-size:20px; cursor:pointer; }
 .check input { width:26px; height:26px; margin-top:4px; flex:none; }
 .levels { font-size:21px; line-height:1.8; }
+.stale { opacity:.55; filter:grayscale(.6); }

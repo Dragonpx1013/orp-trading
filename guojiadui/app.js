@@ -12,49 +12,26 @@
   function fmtYi(v) { return typeof v === "number" ? (v / 1e8).toFixed(1) + "亿" : "—"; }
   function fmtShares(v) { return typeof v === "number" ? (v / 1e8).toFixed(2) + "亿份" : "—"; }
 
-  // 份额快照存 localStorage：每天存一份，份额变化 = 今天 vs 上一个不同日期的快照。
-  function loadSnapshots() {
-    try { return JSON.parse(localStorage.getItem("gjd_share_snapshots") || "{}"); } catch (e) { return {}; }
-  }
-  function saveSnapshot(etfs) {
-    var today = new Date().toISOString().slice(0, 10);
-    var snaps = loadSnapshots();
-    snaps[today] = {};
-    etfs.forEach(function (e) { if (typeof e.totalShares === "number") snaps[today][e.code] = e.totalShares; });
-    var days = Object.keys(snaps).sort();
-    while (days.length > 40) delete snaps[days.shift()];
-    try { localStorage.setItem("gjd_share_snapshots", JSON.stringify(snaps)); } catch (e) {}
-    return snaps;
-  }
-  function attachShareChange(etfs, snaps) {
-    var today = new Date().toISOString().slice(0, 10);
-    var prevDays = Object.keys(snaps).filter(function (d) { return d < today; }).sort();
-    var prev = prevDays.length ? snaps[prevDays[prevDays.length - 1]] : null;
-    etfs.forEach(function (e) {
-      if (prev && typeof prev[e.code] === "number" && prev[e.code] > 0 && typeof e.totalShares === "number")
-        e.shareChangePct = (e.totalShares - prev[e.code]) / prev[e.code] * 100;
-      e.sharePrevDay = prev ? prevDays[prevDays.length - 1] : null;
-    });
-  }
 
-
-  // 国家队监测份额快照（份额日期2026-12-14，2026-12-15 08:54刷新）：近1/3/20日净申赎亿元、规模亿元
-  var BOARD={shareDate:"2026-12-14",verdict:"国家队在买",flow3d:73.3,flow20d:1835.6,etfs:{
+  // 份额口径统一：近3日净申赎/规模（board.json上交所披露），不用浏览器本地快照。
+  // 份额兜底快照（board.json拉不到才用并标注旧快照）（份额日期2026-12-14，2026-12-15 08:54刷新）：近1/3/20日净申赎亿元、规模亿元
+  var FALLBACK_BOARD={shareDate:"2026-12-14",verdict:"国家队在买",flow1d:0,flow3d:73.3,flow20d:1835.6,etfs:{
     "510300":{flow1d:1.43,flow3d:18.91,flow20d:521.35,scaleYi:2434.3},
     "510310":{flow1d:0.53,flow3d:1.36,flow20d:297.37,scaleYi:1329.2},
     "510050":{flow1d:-1.96,flow3d:4.46,flow20d:242.89,scaleYi:716.2},
     "510500":{flow1d:-13.37,flow3d:7.68,flow20d:350.23,scaleYi:945.8},
     "512100":{flow1d:-9.01,flow3d:-7.6,flow20d:389.17,scaleYi:821.9},
     "588000":{flow1d:22.35,flow3d:48.5,flow20d:34.58,scaleYi:1494.5}}};
+  var BOARD=FALLBACK_BOARD, boardLive=false;
   function render(quotes) {
     var byCode = {};
     quotes.forEach(function (q) { byCode[q.code] = q; });
-    var etfs = L.CORE_ETFS.map(function (m) { var e=Object.assign({}, m, BOARD.etfs[m.code]||{}, byCode[m.code] || {}); if(typeof e.totalShares!=="number"&&e.scaleYi&&e.price) e.totalShares=e.scaleYi*1e8/e.price; if(typeof e.amount!=="number") e.amount=0; e.shareChangePct=e.scaleYi?e.flow3d/e.scaleYi*100:null; return e; });
+    var etfs = L.CORE_ETFS.map(function (m) { var q=byCode[m.code]||{}; var e=Object.assign({}, m, BOARD.etfs[m.code]||{}, q); e.totalShares=(typeof e.sharesYi==="number")?e.sharesYi*1e8:((typeof q.totalShares==="number")?q.totalShares:(e.scaleYi&&e.price?e.scaleYi*1e8/e.price:null)); if(typeof e.amount!=="number") e.amount=0; e.shareChangePct=(e.scaleYi&&typeof e.flow3d==="number")?e.flow3d/e.scaleYi*100:null; return e; });
     var us = L.US_TICKERS.map(function (m) { return Object.assign({}, m, byCode[m.code] || {}); });
-    attachShareChange(etfs, loadSnapshots());
-    saveSnapshot(etfs);
 
-    var v = {title:BOARD.verdict,detail:"核心6只近3日净申赎 +"+BOARD.flow3d+"亿，近20日 +"+BOARD.flow20d+"亿（份额日期 "+BOARD.shareDate+"，国家队监测）。科创50单日 +22.35亿最明显。份额变化不能证明买卖方就是国家队。"};
+    function sgn(x){return (x>0?"+":"")+x;}
+    var v = {title:BOARD.verdict,detail:"核心6只近1日净申赎 "+sgn(BOARD.flow1d)+"亿，近3日 "+sgn(BOARD.flow3d)+"亿，近20日 "+sgn(BOARD.flow20d)+"亿（份额日期 "+BOARD.shareDate+"，上交所披露，T+1"+(boardLive?"，每日自动更新":"，⚠️旧快照，board.json未拉到")+"）。份额变化不能证明买卖方就是国家队。"};
+    var sn=$("shareNote"); if(sn) sn.textContent="份额变化=近3日净申赎（份额日期 "+BOARD.shareDate+"，上交所官方披露，T+1，每日自动更新）；总份额为披露份额。成交额开盘后实时刷新。";
     $("verdictTitle").textContent = v.title;
     $("verdictDetail").textContent = v.detail;
 
@@ -209,10 +186,10 @@
         function num(v) { return typeof v === "number" ? v : null; }
         resolve({ ok: true, source: "东方财富公开行情接口（" + host + "）", delayNote: "大A开盘实时刷新（15秒），美股公开接口可能延迟；份额T+1。",
           fetchedAt: new Date().toISOString(),
-          quotes: diff.map(function (d) { return { code: String(d.f12), name: d.f14 || "", price: num(d.f2) !== null ? num(d.f2) : num(d.f18), pct: num(d.f3), amount: num(d.f6) === null ? 0 : num(d.f6), totalShares: (num(d.f84) && num(d.f84) > 0) ? num(d.f84) : ((num(d.f20) && num(d.f2)) ? num(d.f20) / num(d.f2) : null), quoteTs: num(d.f124) ? d.f124 * 1000 : null }; }) });
+          quotes: diff.map(function (d) { return { code: String(d.f12), name: d.f14 || "", price: num(d.f2) !== null ? num(d.f2) : num(d.f18), pct: num(d.f3), amount: num(d.f6) === null ? 0 : num(d.f6), totalShares: (num(d.f20) && num(d.f2)) ? num(d.f20) / num(d.f2) : null, quoteTs: num(d.f124) ? d.f124 * 1000 : null }; }) });
       };
       sc.onerror = function () { cleanup(); reject(new Error("加载失败")); };
-      sc.src = "https://" + host + "/api/qt/ulist.np/get?fltt=2&invt=2&fields=f2,f3,f6,f12,f14,f18,f20,f84,f124&secids=" + secids + "&cb=" + cb + "&_=" + Date.now();
+      sc.src = "https://" + host + "/api/qt/ulist.np/get?fltt=2&invt=2&fields=f2,f3,f6,f12,f14,f18,f20,f124&secids=" + secids + "&cb=" + cb + "&_=" + Date.now();
       document.head.appendChild(sc);
     });
   }
@@ -228,21 +205,33 @@
     });
   }
 
+  function refreshBoard() {
+    return fetch(CFG.boardJsonUrl || "board.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (b) { if (b && b.etfs && b.shareDate) { BOARD = b; boardLive = true; } })
+      .catch(function () { boardLive = false; });
+  }
   function refresh() {
     refreshStrategy();
+    refreshBoard();
     var btn = $("refreshBtn");
     btn.disabled = true; btn.textContent = "刷新中…";
     fetchQuotesDirect()
       .then(function (j) { return j; })
       .then(function (j) {
         $("errorBox").hidden = true;
+        $("modeBanner").hidden = true;
+        $("content").className = "";
         render(j.quotes);
         $("updatedAt").textContent = "更新于 " + new Date(j.fetchedAt).toLocaleString("zh-CN", { hour12: false });
         $("sourceLine").textContent = "数据源：" + j.source + "。" + j.delayNote;
       })
       .catch(function (e) {
         $("errorBox").hidden = false;
-        $("errorBox").textContent = "拉数据失败：" + e.message + "。稍后再点刷新。";
+        $("errorBox").textContent = "拉数据失败：" + e.message + "。下面是旧快照（" + FALLBACK_AT + "），非实时，稍后再点刷新。";
+        $("modeBanner").hidden = false;
+        $("modeBanner").textContent = "⚠️ 旧快照（" + FALLBACK_AT + "），非实时数据";
+        $("content").className = "stale";
       })
       .finally(function () { btn.disabled = false; btn.textContent = "⟳ 刷新数据"; });
   }
@@ -255,8 +244,12 @@
   $("autoChk").addEventListener("change", startAuto);
 
   // 点开直接看：先显示最近快照，再拉实时。
+  var FALLBACK_AT="2026-12-15 09:28";
   var FALLBACK=[{code:"510300",price:4.057,pct:-0.32,amount:0},{code:"510310",price:3.956,pct:-0.05,amount:0},{code:"510050",price:2.862,pct:-0.07,amount:0},{code:"510500",price:6.502,pct:-0.96,amount:0},{code:"512100",price:2.501,pct:-0.6,amount:0},{code:"588000",price:1.405,pct:-0.43,amount:0},{code:"SPY",price:697.43,pct:-1.11},{code:"QQQ",price:631.8,pct:-1.37},{code:"IWM",price:260.92,pct:-0.89},{code:"SOXX",price:129.36,pct:-3.28}];
   render(FALLBACK);
+  $("modeBanner").hidden=false;
+  $("modeBanner").textContent="⚠️ 下面是旧快照（"+FALLBACK_AT+"），非实时，正在拉最新数据…";
+  $("content").className="stale";
   refresh();
   startAuto();
 })();

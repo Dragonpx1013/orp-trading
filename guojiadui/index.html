@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>狗狗队</title>
-<link rel="stylesheet" href="styles.css?v=20261215e">
+<link rel="stylesheet" href="styles.css?v=20261215f">
 </head>
 <body>
 <main class="wrap">
@@ -34,13 +34,13 @@
         <thead><tr><th>ETF</th><th>现价</th><th>涨跌</th><th>成交额</th><th>总份额</th><th>份额变化*</th></tr></thead>
         <tbody></tbody>
       </table></div>
-      <p class="muted small">份额变化为国家队监测近3日净申赎（份额日期2026-12-14）；总份额=规模/现价估算，成交额盘前为0、开盘后实时刷新。份额为披露口径，可能 T+1。</p>
+      <p class="muted small" id="shareNote">份额变化=近3日净申赎（上交所官方披露，T+1，每日自动更新）；总份额为披露份额。</p>
     </section>
 
     <section class="card">
       <h2>五盏灯</h2>
       <div id="lights" class="lights"></div>
-      <p class="muted small">红=偏强，绿=偏弱，灰=中性或数据不足。简化规则，未回测，规则写在 logic.js?v=20261215e。</p>
+      <p class="muted small">红=偏强，绿=偏弱，灰=中性或数据不足。简化规则，未回测，规则写在 logic.js?v=20261215f。</p>
     </section>
 
     <section class="card">
@@ -84,6 +84,12 @@
       <p id="strategySource" class="muted small"></p>
     </section>
 
+    <section class="card">
+      <h2>判定依据与口径</h2>
+      <p class="muted small">份额=交易所披露（T+1），净申赎=份额变化×价格，是真实锚定；盘中价格/成交额是腾讯行情实时刷新，量价方向只是估算，不等于申赎。估算与真实份额背离时结论降一级、只降不升；数据不可信时不出方向（BLOCKED）。单日份额流异常偏离（3σ）只标注、可能是事件驱动，不当趋势。份额变化不能证明买卖方就是国家队。</p>
+      <p class="muted small">五灯参考朋友站阈值：价格位置60日≥70高位/≤40低位、成交额与融资60日分位≥80过热/≤20冷清、同色灯≥3才算共振；历史攒够前对应灯保持灰色不编造。本页红=偏强、绿=偏弱，与朋友站红=过热、绿=冷清语义不同，看标注别看颜色猜。</p>
+    </section>
+
     <footer class="muted small">
       <p id="sourceLine">数据源：腾讯行情（大A实时）+ 东方财富兜底，美股可能延迟，以交易所披露为准。</p>
       <p>本页只是把公开数据摆出来看，不构成投资建议；份额变化不能证明买卖方就是国家队。</p>
@@ -91,8 +97,8 @@
   </div>
 
 </main>
-<script src="config.js?v=20261215e"></script>
-<script src="logic.js?v=20261215e"></script>
-<script src="app.js?v=20261215e"></script>
+<script src="config.js?v=20261215f"></script>
+<script src="logic.js?v=20261215f"></script>
+<script src="app.js?v=20261215f"></script>
 </body>
 </html>

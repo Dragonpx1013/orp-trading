@@ -3,5 +3,7 @@ window.APP_CONFIG = {
   autoRefreshSeconds: 15,
   // 期权策略数据地址：默认读站内 strategy.json；也可以填外部公开 JSON 地址，
   // 这样更新策略数据不用重新部署网站。
-  strategyJsonUrl: "strategy.json"
+  strategyJsonUrl: "strategy.json",
+  // 份额数据（上交所披露，每日自动更新生成的 board.json）
+  boardJsonUrl: "board.json"
 };
