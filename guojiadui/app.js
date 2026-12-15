@@ -31,8 +31,8 @@
     var prevDays = Object.keys(snaps).filter(function (d) { return d < today; }).sort();
     var prev = prevDays.length ? snaps[prevDays[prevDays.length - 1]] : null;
     etfs.forEach(function (e) {
-      e.shareChangePct = (prev && typeof prev[e.code] === "number" && prev[e.code] > 0 && typeof e.totalShares === "number")
-        ? (e.totalShares - prev[e.code]) / prev[e.code] * 100 : null;
+      if (prev && typeof prev[e.code] === "number" && prev[e.code] > 0 && typeof e.totalShares === "number")
+        e.shareChangePct = (e.totalShares - prev[e.code]) / prev[e.code] * 100;
       e.sharePrevDay = prev ? prevDays[prevDays.length - 1] : null;
     });
   }
@@ -151,33 +151,80 @@
       });
   }
 
-  // 纯静态：东方财富 JSONP 多域名竞速（绕跨域/单域名502），大A实时。
-  function fetchQuotesDirect() {
+  // 纯静态行情：腾讯行情 script 标签（绕跨域，大A实时）为主，东方财富 JSONP 兜底，多源竞速任一成功即刷新。
+  // 新浪 hq.sinajs.cn 有防盗链（非新浪 Referer 返回 403），页面里用不了，故不用。
+  var TENCENT_Q = [
+    { code: "510300", q: "sh510300" }, { code: "510310", q: "sh510310" },
+    { code: "510050", q: "sh510050" }, { code: "510500", q: "sh510500" },
+    { code: "512100", q: "sh512100" }, { code: "588000", q: "sh588000" },
+    { code: "SPY", q: "usSPY" }, { code: "QQQ", q: "usQQQ" },
+    { code: "IWM", q: "usIWM" }, { code: "SOXX", q: "usSOXX" }
+  ];
+  function fetchTencent(host) {
+    return new Promise(function (resolve, reject) {
+      var sc = document.createElement("script");
+      sc.charset = "gb2312";
+      var to = setTimeout(function () { cleanup(); reject(new Error("腾讯行情超时")); }, 6000);
+      function cleanup() { clearTimeout(to); if (sc.parentNode) sc.parentNode.removeChild(sc); }
+      sc.onload = function () {
+        cleanup();
+        try {
+          var quotes = [], aOk = 0;
+          TENCENT_Q.forEach(function (m) {
+            var raw = window["v_" + m.q];
+            if (typeof raw !== "string" || !raw) return;
+            var f = raw.split("~");
+            var price = parseFloat(f[3]), prev = parseFloat(f[4]), pct = parseFloat(f[32]);
+            if (!(price > 0)) price = prev > 0 ? prev : null;
+            if (!(price > 0)) return;
+            if (!isFinite(pct)) pct = prev > 0 ? (price - prev) / prev * 100 : null;
+            var isA = m.q.indexOf("sh") === 0;
+            var amount = isA && isFinite(parseFloat(f[37])) ? parseFloat(f[37]) * 1e4 : 0; // 腾讯成交额单位：万元
+            var mktYi = parseFloat(f[45]); // 总市值：亿元
+            if (isA) aOk++;
+            quotes.push({ code: m.code, name: f[1] || "", price: price, pct: isFinite(pct) ? pct : null,
+              amount: amount, totalShares: isA && mktYi > 0 ? mktYi * 1e8 / price : null, quoteTs: f[30] || null });
+          });
+          if (aOk < 6) throw new Error("腾讯行情数据不全");
+          resolve({ ok: true, source: "腾讯行情（" + host + "）", delayNote: "大A实时刷新（15秒），美股为最近收盘/延迟；份额T+1。",
+            fetchedAt: new Date().toISOString(), quotes: quotes });
+        } catch (e) { reject(e); }
+      };
+      sc.onerror = function () { cleanup(); reject(new Error("腾讯行情加载失败")); };
+      sc.src = "https://" + host + "/q=" + TENCENT_Q.map(function (m) { return m.q; }).join(",") + "&r=" + Date.now();
+      document.head.appendChild(sc);
+    });
+  }
+  function fetchEastmoney(host) {
     var secids = "1.510300,1.510310,1.510050,1.510500,1.512100,1.588000,107.SPY,105.QQQ,107.IWM,105.SOXX";
-    var hosts = ["82.push2.eastmoney.com","7.push2.eastmoney.com","48.push2.eastmoney.com","push2his.eastmoney.com","29.push2.eastmoney.com","91.push2.eastmoney.com"];
-    function num(v){return typeof v==="number"?v:null;}
-    function parse(j,host){
-      var diff=j&&j.data&&j.data.diff;
-      if(!Array.isArray(diff)||diff.length<6) throw new Error("无数据");
-      return {ok:true,source:"东方财富公开行情接口（"+host+"）",delayNote:"大A开盘实时刷新（15秒），美股公开接口可能延迟；份额T+1。",fetchedAt:new Date().toISOString(),
-        quotes:diff.map(function(d){return{code:String(d.f12),name:d.f14||"",price:num(d.f2)!==null?num(d.f2):num(d.f18),pct:num(d.f3),amount:num(d.f6)===null?0:num(d.f6),totalShares:(num(d.f84)&&num(d.f84)>0)?num(d.f84):((num(d.f20)&&num(d.f2))?num(d.f20)/num(d.f2):null),quoteTs:num(d.f124)?d.f124*1000:null};})};
-    }
-    function jsonp(host){
-      return new Promise(function(resolve,reject){
-        var cb="gjd_"+Date.now()+"_"+Math.floor(Math.random()*1e6);
-        var sc=document.createElement("script");
-        var to=setTimeout(function(){cleanup();reject(new Error("超时"));},7000);
-        function cleanup(){clearTimeout(to);delete window[cb];if(sc.parentNode)sc.parentNode.removeChild(sc);}
-        window[cb]=function(j){cleanup();try{resolve(parse(j,host));}catch(e){reject(e);}};
-        sc.onerror=function(){cleanup();reject(new Error("加载失败"));};
-        sc.src="https://"+host+"/api/qt/ulist.np/get?fltt=2&invt=2&fields=f2,f3,f6,f12,f14,f18,f20,f84,f124&secids="+secids+"&cb="+cb+"&_="+Date.now();
-        document.head.appendChild(sc);
+    return new Promise(function (resolve, reject) {
+      var cb = "gjd_" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
+      var sc = document.createElement("script");
+      var to = setTimeout(function () { cleanup(); reject(new Error("超时")); }, 7000);
+      function cleanup() { clearTimeout(to); delete window[cb]; if (sc.parentNode) sc.parentNode.removeChild(sc); }
+      window[cb] = function (j) {
+        cleanup();
+        var diff = j && j.data && j.data.diff;
+        if (!Array.isArray(diff) || diff.length < 6) { reject(new Error("无数据")); return; }
+        function num(v) { return typeof v === "number" ? v : null; }
+        resolve({ ok: true, source: "东方财富公开行情接口（" + host + "）", delayNote: "大A开盘实时刷新（15秒），美股公开接口可能延迟；份额T+1。",
+          fetchedAt: new Date().toISOString(),
+          quotes: diff.map(function (d) { return { code: String(d.f12), name: d.f14 || "", price: num(d.f2) !== null ? num(d.f2) : num(d.f18), pct: num(d.f3), amount: num(d.f6) === null ? 0 : num(d.f6), totalShares: (num(d.f84) && num(d.f84) > 0) ? num(d.f84) : ((num(d.f20) && num(d.f2)) ? num(d.f20) / num(d.f2) : null), quoteTs: num(d.f124) ? d.f124 * 1000 : null }; }) });
+      };
+      sc.onerror = function () { cleanup(); reject(new Error("加载失败")); };
+      sc.src = "https://" + host + "/api/qt/ulist.np/get?fltt=2&invt=2&fields=f2,f3,f6,f12,f14,f18,f20,f84,f124&secids=" + secids + "&cb=" + cb + "&_=" + Date.now();
+      document.head.appendChild(sc);
+    });
+  }
+  function fetchQuotesDirect() {
+    var jobs = [fetchTencent("web.sqt.gtimg.cn"), fetchTencent("qt.gtimg.cn"),
+      fetchEastmoney("82.push2.eastmoney.com"), fetchEastmoney("push2his.eastmoney.com")];
+    return new Promise(function (resolve, reject) {
+      var left = jobs.length, done = false;
+      jobs.forEach(function (job) {
+        job.then(function (r) { if (!done) { done = true; resolve(r); } },
+          function () { if (--left === 0 && !done) reject(new Error("行情接口暂时无响应")); });
       });
-    }
-    // 竞速：任一成功即用；全部失败才报错
-    return new Promise(function(resolve,reject){
-      var left=hosts.length, done=false;
-      hosts.forEach(function(h){ jsonp(h).then(function(r){if(!done){done=true;resolve(r);}},function(){if(--left===0&&!done)reject(new Error("公开行情接口暂时无响应"));}); });
     });
   }
 
