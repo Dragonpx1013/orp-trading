@@ -145,12 +145,15 @@
   // GitHub Pages 纯静态：前端直连东方财富公开接口（支持跨域），多域名容错。
   function fetchQuotesDirect() {
     var secids = "1.510300,1.510310,1.510050,1.510500,1.512100,1.588000,107.SPY,105.QQQ,107.IWM,105.SOXX";
-    var hosts = ["push2delay.eastmoney.com", "82.push2.eastmoney.com", "push2his.eastmoney.com", "push2.eastmoney.com"];
+    var hosts = ["82.push2.eastmoney.com", "push2his.eastmoney.com", "push2.eastmoney.com", "push2delay.eastmoney.com"];
     function num(v) { return typeof v === "number" ? v : null; }
     function attempt(i) {
       if (i >= hosts.length) return Promise.reject(new Error("公开行情接口暂时无响应"));
       var url = "https://" + hosts[i] + "/api/qt/ulist.np/get?fltt=2&invt=2&fields=f2,f3,f6,f12,f14,f18,f84,f124&secids=" + secids + "&_=" + Date.now();
-      return fetch(url, { cache: "no-store" })
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      var to = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+      return fetch(url, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { if (to) clearTimeout(to); return r; }, function (e) { if (to) clearTimeout(to); throw e; })
         .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then(function (j) {
           var diff = j && j.data && j.data.diff;
