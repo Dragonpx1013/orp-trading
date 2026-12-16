@@ -1,71 +1,34 @@
 {
- "date": "2026-12-15",
- "updatedAt": "2026-12-15T22:31:55.788152+00:00",
- "source": "ORP盯盘 watch_1m.py（2026-12-15美股时段）+ Livernomore 2026-12-15盘中更新摘要",
- "delayNote": "ORP数据源Yahoo 1分钟K线，可能延迟约1分钟，以TradingView SPY图为准。美股已收盘，SPY收688.57、QQQ收626.53。",
- "orp": {
-  "frozen": -5,
-  "live": -5,
-  "fhATR": 0.52,
-  "orHighSpy": 701.11,
-  "orLowSpy": 696.9,
-  "rSpy": 4.21,
-  "lastBarET": "15:59"
- },
- "signals": [
-  {
-   "timeET": "11:14",
-   "signal": "T probe 共振",
-   "direction": "做空",
-   "entrySpy": 695.15,
-   "rSpy": 4.21,
-   "frozen": -5,
-   "live": -4
+  "updatedAt": "2026-12-16T14:31:13.402162+00:00",
+  "date": "2026-12-16",
+  "source": "ORP 1分钟盯盘（文森特 ORP 逻辑，SPX 计算后按比值 10.020 换算 SPY）；Livernomore 点位为人工录入",
+  "delayNote": "ORP 数据源为 Yahoo 1分钟K线，可能延迟约1分钟，以 TradingView SPY 图为准。点位以 Livernomore 最新发布为准，过期点位不要用。",
+  "orp": {
+    "frozen": null,
+    "live": null,
+    "fhATR": null,
+    "orHighSpy": null,
+    "orLowSpy": null,
+    "rSpy": null,
+    "lastBarET": "09:30"
   },
-  {
-   "timeET": "13:09",
-   "signal": "T probe 共振",
-   "direction": "做空",
-   "entrySpy": 694.5,
-   "rSpy": 4.21,
-   "frozen": -5,
-   "live": -4
+  "signals": [],
+  "liver": {
+    "date": "2026-12-15",
+    "axis": "701.60",
+    "pressure": "704.09–705.09",
+    "support": "693.11–692.12（收盘已跌破）",
+    "middle": "696.61–697.11上方才转强",
+    "note": "12月15日计划已过期：SPY收688.57跌破关键支撑，QQQ收626.53跌破630。Liver盘中框架为QQQ破630才利于下行加速；新计划待发布，不要用旧点位。"
   },
-  {
-   "timeET": "14:14",
-   "signal": "T probe 共振",
-   "direction": "做空",
-   "entrySpy": 692.92,
-   "rSpy": 4.22,
-   "frozen": -5,
-   "live": -5
-  },
-  {
-   "timeET": "15:07",
-   "signal": "T probe 共振",
-   "direction": "做空",
-   "entrySpy": 693.55,
-   "rSpy": 4.21,
-   "frozen": -5,
-   "live": -4
-  }
- ],
- "liver": {
-  "date": "2026-12-15",
-  "axis": "701.60",
-  "pressure": "704.09–705.09",
-  "support": "693.11–692.12（收盘已跌破）",
-  "middle": "696.61–697.11上方才转强",
-  "note": "12月15日计划已过期：SPY收688.57跌破关键支撑，QQQ收626.53跌破630。Liver盘中框架为QQQ破630才利于下行加速；新计划待发布，不要用旧点位。"
- },
- "discipline": [
-  "定版分绝对值 <3 = 震荡日，休息不做 0DTE",
-  "争夺区中间不开仓，只在边界 + 确认进场，不追单",
-  "ORP 定版方向同侧、VWAP 同侧，等回踩/反抽确认",
-  "单笔固定小仓位（≤5% 思路），进场即设止损与减仓点",
-  "盈利先减半、止损移成本线；卖飞不追回",
-  "连亏 2 笔停手；不报复加仓；不 FOMO 跟单",
-  "剧本任一环节错，整个剧本作废",
-  "收盘逐笔记录：方向/信号/是否追单/是否守止损"
- ]
+  "discipline": [
+    "定版分绝对值 <3 = 震荡日，休息不做 0DTE",
+    "争夺区中间不开仓，只在边界 + 确认进场，不追单",
+    "ORP 定版方向同侧、VWAP 同侧，等回踩/反抽确认",
+    "单笔固定小仓位（≤5% 思路），进场即设止损与减仓点",
+    "盈利先减半、止损移成本线；卖飞不追回",
+    "连亏 2 笔停手；不报复加仓；不 FOMO 跟单",
+    "剧本任一环节错，整个剧本作废",
+    "收盘逐笔记录：方向/信号/是否追单/是否守止损"
+  ]
 }
