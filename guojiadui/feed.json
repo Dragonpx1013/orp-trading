@@ -1,7 +1,18 @@
 {
- "updatedAt": "2026-12-16T16:38:57.462327+00:00",
+ "updatedAt": "2026-12-16T16:41:34.973536+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Frank",
+   "source": "华尔街聚合·Frank禁言群",
+   "timeCST": "2026-12-17 00:38",
+   "stance": "提示",
+   "tickers": [
+    "HD"
+   ],
+   "summary": "Frank 已把 HD 的 Put 仓位走掉一大半，自称这笔大赚；属止盈减仓，未提新标的或新方向。",
+   "id": "fff8b3ddd2de"
+  },
   {
    "author": "Ashley（艾雪莉）",
    "source": "Ashley-期权",
