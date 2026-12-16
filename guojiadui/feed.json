@@ -1,7 +1,18 @@
 {
- "updatedAt": "2026-12-16T16:41:34.973536+00:00",
+ "updatedAt": "2026-12-16T16:45:46.464247+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部·镜像",
+   "timeCST": "2026-12-17 00:44",
+   "stance": "观望",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "盘前涨幅过大又没能一口气冲过去轧空，暂时没什么可做的；他们本身在低点已进场，希望别走成完全高开低走。",
+   "id": "1064e0ae751d"
+  },
   {
    "author": "Frank",
    "source": "华尔街聚合·Frank禁言群",
@@ -23,6 +34,21 @@
    ],
    "summary": "SPCX 145 Put彩票仓开仓后快速分批止盈至全部卖出；无新的SPY开仓信号，继续持有者应带移动止损管理风险。",
    "id": "fdd63719d14b"
+  },
+  {
+   "author": "yekoi",
+   "source": "华尔街聚合·盘中状态更新",
+   "timeCST": "2026-12-17 00:23",
+   "stance": "偏空",
+   "tickers": [
+    "QQQ",
+    "AMZN",
+    "META",
+    "MU",
+    "TSLA"
+   ],
+   "summary": "多标的小仓位做空：QQQ空仓相对最大，另有AMZN、META、MU、TSLA、PLTR、ANT、SPCX小空单，整体偏空但仓位克制。",
+   "id": "f39c3040847e"
   },
   {
    "author": "Ashley（艾雪莉）",
