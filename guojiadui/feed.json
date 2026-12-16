@@ -1,7 +1,42 @@
 {
- "updatedAt": "2026-12-15T22:31:55.745898+00:00",
+ "updatedAt": "2026-12-16T13:18:55.410569+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Frank",
+   "source": "华尔街聚合",
+   "timeCST": "2026-12-16 21:10",
+   "stance": "观望",
+   "tickers": [
+    "CRWV",
+    "IONQ"
+   ],
+   "summary": "资金面放宽有利，开盘科技强偏多、不行偏空，关注CRWV/IONQ偏空",
+   "id": "269880619c9b"
+  },
+  {
+   "author": "tradeupk",
+   "source": "华尔街聚合",
+   "timeCST": "2026-12-16 21:02",
+   "stance": "观望偏空",
+   "tickers": [
+    "SPY",
+    "QQQ"
+   ],
+   "summary": "核心PPI超预期偏鹰，SPY/QQQ偏空，资金转向黄金与防御",
+   "id": "036ead52ecc1"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部·镜像",
+   "timeCST": "2026-12-16 20:33",
+   "stance": "观望偏空",
+   "tickers": [
+    "DIS"
+   ],
+   "summary": "偏空DIS，下跌空间取决于市场状况有多差",
+   "id": "a955dcbec71b"
+  },
   {
    "author": "狗狗队收盘",
    "source": "美股收盘复盘",
