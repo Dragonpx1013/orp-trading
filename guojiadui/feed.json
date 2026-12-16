@@ -1,7 +1,18 @@
 {
- "updatedAt": "2026-12-16T16:45:46.464247+00:00",
+ "updatedAt": "2026-12-16T16:50:52.233057+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部·镜像",
+   "timeCST": "2026-12-17 00:45",
+   "stance": "观望偏空",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "延续观望：价格若冲不过去，空头会持续放消息压价；暂无新点位，不追单，等确认。",
+   "id": "74d9e1c2337c"
+  },
   {
    "author": "Livernomore",
    "source": "Liver会员俱乐部·镜像",
@@ -12,6 +23,28 @@
    ],
    "summary": "盘前涨幅过大又没能一口气冲过去轧空，暂时没什么可做的；他们本身在低点已进场，希望别走成完全高开低走。",
    "id": "1064e0ae751d"
+  },
+  {
+   "author": "美股信息网APP",
+   "source": "Ashley-期权频道转发",
+   "timeCST": "2026-12-17 00:44",
+   "stance": "提示",
+   "tickers": [
+    "IBM"
+   ],
+   "summary": "IBM涨至约269.69美元、涨1.52%后，相关270看涨仓位进一步减持，注意落袋。",
+   "id": "ecca47208aae"
+  },
+  {
+   "author": "美股信息网APP",
+   "source": "Ashley-期权频道转发",
+   "timeCST": "2026-12-17 00:41",
+   "stance": "偏多",
+   "tickers": [
+    "IBM"
+   ],
+   "summary": "IBM走强至约268.92美元、涨1.23%，本周到期270看涨期权受关注。",
+   "id": "b9a2291e9e51"
   },
   {
    "author": "Frank",
@@ -61,6 +94,17 @@
    "summary": "SPY两轮Put已大部分止盈、第二轮达约100%，余仓只用利润滚动；提醒已达当日目标就别过度交易，锁利优先。",
    "levelsSpy": "SPY 689-691一带",
    "id": "a4af698263c2"
+  },
+  {
+   "author": "enrich",
+   "source": "华尔街聚合·enrich期权",
+   "timeCST": "2026-12-17 00:15",
+   "stance": "偏空",
+   "tickers": [
+    "TSLA"
+   ],
+   "summary": "TSLA本周345看跌期权逐步加仓，理由是价格已远离9EMA。",
+   "id": "3573869a8d9d"
   },
   {
    "author": "Ashley（艾雪莉）",
