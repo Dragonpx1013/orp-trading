@@ -1,7 +1,31 @@
 {
- "updatedAt": "2026-12-16T15:56:21.609943+00:00",
+ "updatedAt": "2026-12-16T16:11:02.192716+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-17 00:10",
+   "stance": "提示",
+   "tickers": [
+    "IBM",
+    "SPCX"
+   ],
+   "summary": "IBM本周Call已部分止盈、余仓设保本止损并再减仓；随后提示关注SPCX期权链，未给明确方向或入场价。",
+   "id": "5468483431c4"
+  },
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-17 00:09",
+   "stance": "偏空",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "认为SPY短线仍弱、15分钟死叉，空头关注689一带；她用利润滚动小仓Put并连续减仓锁利，强调止损防盈利转亏，不宜低位追空。",
+   "levelsSpy": "SPY 689一带",
+   "id": "376fdb6ba1fa"
+  },
   {
    "author": "顺哥",
    "source": "华尔街聚合·顺哥禁言区",
