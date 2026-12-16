@@ -1,0 +1,478 @@
+//@version=6
+// ORP Faithful Lite — core-signal port of VincentWangCD ORP v7.39.0.
+// v7.38.2: Probe review/absorption snapshot display fix, green-up/red-down dashboard.
+// v7.39.0: paired-routing run modes (dual default, standalone options); signals unchanged.
+// Lite note: single SPX/SPY-parameter instance; SOXX parameter set not ported (reference only).
+// Same core definitions/thresholds: 5-factor Direction (frozen 10:29 + Live),
+// Tiger MACD BD/TD, Probe candidate/aggressive/micro, FOLLOW state machine
+// (accept 2, depart 0.10R, retest 0.10R, max entry 0.20R, dual +/-3),
+// EXPANSION guard, ROOM/CAUTION/EXHAUST from first-hour range / ATR20.
+// Dropped (display/export only in original): Journal/JSON, Next-Day model,
+// Power-Hour, opening-wave (default off), OR ladder, portrait.
+// 2026-12-14 follow Vincent v7.38.1 update: built-in 3m EMA6/EMA21 overlay,
+// dashboard day change % + OR width. Ext-session dashboard not ported (RTH chart).
+indicator("ORP Faithful Lite v7.39.0", shorttitle="ORP F-Lite", overlay=true, max_labels_count=200)
+
+tz        = input.string("America/New_York", "Timezone")
+useVIX    = input.bool(true, "Use VIX in Direction")
+showExt   = input.bool(true, "Show +/-0.5R, +/-1R")
+showDash  = input.bool(true, "Show dashboard")
+showDiv   = input.bool(true, "Show BD/TD divergence")
+showProbe = input.bool(true, "Show Probe")
+showEMA   = input.bool(true, "Show 3m EMA6/EMA21 (Vincent)")
+runMode   = input.string("双开分工", "运行方式", options=["双开分工", "单开自动", "单开固定本版"], tooltip="v7.39默认双开分工：本版负责SPX/SPY等非SOXX标的，SOXX图由SOXX版显示。只用一版时选单开自动/单开固定本版。轻量版只有SPX参数，SOXX图仅供参考。")
+colorMode = input.string("绿涨红跌", "仪表盘涨跌配色", options=["绿涨红跌", "红涨绿跌（反向）"])
+isSOXX    = str.contains(str.upper(syminfo.ticker), "SOXX")
+orpActive = runMode != "双开分工" or not isSOXX
+upColor   = colorMode == "绿涨红跌" ? color.lime : color.red
+downColor = colorMode == "绿涨红跌" ? color.red : color.lime
+
+mins   = hour(time, tz) * 60 + minute(time, tz) - 570
+inRTH  = mins >= 0 and mins < 390
+newDay = inRTH and (na(mins[1]) or mins[1] < 0 or mins < mins[1])
+confirmed = barstate.isconfirmed
+
+atr20 = request.security(syminfo.tickerid, "D", ta.atr(20)[1], lookahead=barmerge.lookahead_off)
+vix   = request.security("CBOE:VIX", timeframe.period, close, lookahead=barmerge.lookahead_off)
+ema6  = request.security(syminfo.tickerid, "3", ta.ema(close, 6)[1], lookahead=barmerge.lookahead_on)
+ema21 = request.security(syminfo.tickerid, "3", ta.ema(close, 21)[1], lookahead=barmerge.lookahead_on)
+
+// ---- daily state ----
+var float dayOpen = na
+var float orHigh = na
+var float orLow = na
+var float fhHigh = na
+var float fhLow = na
+var float dayHigh = na
+var float dayLow = na
+var float cumPV = 0.0
+var float cumV = 0.0
+var int fhBars = 0
+var int fhAbove = 0
+var int dayBars = 0
+var int dayAbove = 0
+var int upAccept = 0
+var int downAccept = 0
+var float vixOpen = na
+var bool frozen = false
+var int frozenScore = 0
+var float fhATRUsed = na
+var int lastTDbar = -1000
+var int lastBDbar = -1000
+var int lastTProbeBar = -1000
+var int lastBProbeBar = -1000
+var int candBbar = -1000
+var int candTbar = -1000
+var string lastProbe = "-"
+var bool armUp = false
+var bool depUp = false
+var bool usedUp = false
+var int armUpBar = -1
+var int depUpBar = -1
+var bool armDn = false
+var bool depDn = false
+var bool usedDn = false
+var int armDnBar = -1
+var int depDnBar = -1
+var bool expWatchUpUsed = false
+var bool expConfUpUsed = false
+var bool expWatchDnUsed = false
+var bool expConfDnUsed = false
+
+if newDay
+    dayOpen := open
+    orHigh := high
+    orLow := low
+    fhHigh := high
+    fhLow := low
+    dayHigh := high
+    dayLow := low
+    cumPV := 0.0
+    cumV := 0.0
+    fhBars := 0
+    fhAbove := 0
+    dayBars := 0
+    dayAbove := 0
+    upAccept := 0
+    downAccept := 0
+    vixOpen := vix
+    frozen := false
+    frozenScore := 0
+    fhATRUsed := na
+    lastTDbar := -1000
+    lastBDbar := -1000
+    lastTProbeBar := -1000
+    lastBProbeBar := -1000
+    candBbar := -1000
+    candTbar := -1000
+    lastProbe := "-"
+    armUp := false
+    depUp := false
+    usedUp := false
+    armDn := false
+    depDn := false
+    usedDn := false
+    expWatchUpUsed := false
+    expConfUpUsed := false
+    expWatchDnUsed := false
+    expConfDnUsed := false
+
+vol = nz(volume, 0.0) > 0 ? volume : 1.0
+tp = (high + low + close) / 3.0
+vwap = inRTH and (cumV + vol) > 0 ? (cumPV + tp * vol) / (cumV + vol) : na
+
+if inRTH
+    dayHigh := math.max(nz(dayHigh, high), high)
+    dayLow := math.min(nz(dayLow, low), low)
+    if mins < 30
+        orHigh := math.max(nz(orHigh, high), high)
+        orLow := math.min(nz(orLow, low), low)
+    if mins < 60
+        fhHigh := math.max(nz(fhHigh, high), high)
+        fhLow := math.min(nz(fhLow, low), low)
+
+orReady = inRTH and mins >= 30 and not na(orHigh) and not na(orLow)
+rWidth = orReady ? orHigh - orLow : na
+
+if inRTH and confirmed
+    cumPV += tp * vol
+    cumV += vol
+    dayBars += 1
+    if close > vwap
+        dayAbove += 1
+    if mins < 60
+        fhBars += 1
+        if close > vwap
+            fhAbove += 1
+    if orReady
+        upAccept := close > orHigh ? upAccept + 1 : 0
+        downAccept := close < orLow ? downAccept + 1 : 0
+
+vixChange = useVIX and not na(vix) and not na(vixOpen) and vixOpen > 0 ? vix / vixOpen - 1.0 : na
+vixScore = na(vixChange) ? 0 : vixChange <= -0.005 ? 1 : vixChange >= 0.005 ? -1 : 0
+
+// ---- Direction: frozen (10:29 close) + Live, 5 factors ----
+if inRTH and not frozen and mins == 59 and confirmed and orReady
+    s = 0
+    mv = close / dayOpen - 1.0
+    s += mv >= 0.0015 ? 1 : mv <= -0.0015 ? -1 : 0
+    fhRange = fhHigh - fhLow
+    clv = fhRange > 0 ? (close - fhLow) / fhRange : 0.5
+    s += clv >= 0.75 ? 1 : clv <= 0.25 ? -1 : 0
+    share = fhBars > 0 ? fhAbove / fhBars : 0.5
+    s += share >= 0.65 ? 1 : share <= 0.35 ? -1 : 0
+    s += upAccept >= 3 ? 1 : downAccept >= 3 ? -1 : 0
+    s += vixScore
+    frozenScore := s
+    fhATRUsed := not na(atr20) and atr20 > 0 ? fhRange / atr20 : na
+    frozen := true
+
+liveScore = 0
+if inRTH
+    ls = 0
+    mvL = close / dayOpen - 1.0
+    ls += mvL >= 0.0015 ? 1 : mvL <= -0.0015 ? -1 : 0
+    dRange = dayHigh - dayLow
+    clvL = dRange > 0 ? (close - dayLow) / dRange : 0.5
+    ls += clvL >= 0.75 ? 1 : clvL <= 0.25 ? -1 : 0
+    shareL = dayBars > 0 ? dayAbove / dayBars : 0.5
+    ls += shareL >= 0.65 ? 1 : shareL <= 0.35 ? -1 : 0
+    ls += orReady and upAccept >= 3 ? 1 : orReady and downAccept >= 3 ? -1 : 0
+    ls += vixScore
+    liveScore := ls
+
+exhaust = not na(fhATRUsed) and fhATRUsed >= 0.80
+room = na(fhATRUsed) or fhATRUsed < 0.60
+regimeTxt = exhaust ? "EXHAUST" : not na(fhATRUsed) and fhATRUsed >= 0.60 ? "CAUTION" : "ROOM"
+
+// ---- Tiger MACD (cross-day continuous) ----
+var float emaFast = na
+var float emaSlow = na
+var float emaSig = na
+fNow = na(emaFast) ? close : emaFast + (close - emaFast) * (2.0 / 13.0)
+sNow = na(emaSlow) ? close : emaSlow + (close - emaSlow) * (2.0 / 27.0)
+macdNow = fNow - sNow
+sigNow = na(emaSig) ? macdNow : emaSig + (macdNow - emaSig) * 0.2
+hist = (macdNow - sigNow) * 2.0
+if confirmed
+    emaFast := fNow
+    emaSlow := sNow
+    emaSig := sigNow
+
+// ---- prior-30 extreme pairing ----
+priorHigh = ta.highest(high, 30)[1]
+priorLow = ta.lowest(low, 30)[1]
+offHigh = ta.highestbars(high, 30)[1]
+offLow = ta.lowestbars(low, 30)[1]
+histAtHigh = na(offHigh) ? na : hist[-offHigh + 1]
+histAtLow = na(offLow) ? na : hist[-offLow + 1]
+newHigh30 = orReady and not na(priorHigh) and high > priorHigh
+newLow30 = orReady and not na(priorLow) and low < priorLow
+
+var bool sigTD = false
+var bool sigBD = false
+var bool sigTProbe = false
+var bool sigBProbe = false
+sigTD := false
+sigBD := false
+sigTProbe := false
+sigBProbe := false
+
+if showDiv and confirmed and orReady
+    if newHigh30 and hist < histAtHigh and bar_index - lastTDbar >= 5
+        sigTD := true
+        lastTDbar := bar_index
+    if newLow30 and hist > histAtLow and bar_index - lastBDbar >= 5
+        sigBD := true
+        lastBDbar := bar_index
+
+// ---- Probe candidate / aggressive / micro ----
+if confirmed and orReady
+    barRange = high - low
+    // B side
+    if newLow30
+        candBbar := bar_index
+        rejectB = barRange > 0 and (close - low) / barRange >= 0.60 and hist > hist[1]
+        if rejectB and bar_index - lastBProbeBar >= 10
+            sigBProbe := true
+            lastBProbeBar := bar_index
+            candBbar := -1000
+            lastProbe := "B probe"
+    else if bar_index - candBbar >= 1 and bar_index - candBbar <= 2
+        if close > high[1] and bar_index - lastBProbeBar >= 10
+            sigBProbe := true
+            lastBProbeBar := bar_index
+            candBbar := -1000
+            lastProbe := "B probe"
+    if bar_index - candBbar > 2
+        candBbar := -1000
+    // T side
+    if newHigh30
+        candTbar := bar_index
+        rejectT = barRange > 0 and (high - close) / barRange >= 0.60 and hist < hist[1]
+        if rejectT and bar_index - lastTProbeBar >= 10
+            sigTProbe := true
+            lastTProbeBar := bar_index
+            candTbar := -1000
+            lastProbe := "T probe"
+    else if bar_index - candTbar >= 1 and bar_index - candTbar <= 2
+        if close < low[1] and bar_index - lastTProbeBar >= 10
+            sigTProbe := true
+            lastTProbeBar := bar_index
+            candTbar := -1000
+            lastProbe := "T probe"
+    if bar_index - candTbar > 2
+        candTbar := -1000
+
+
+// ---- Probe review / absorption (v7.38.2 display fix; no signal change) ----
+// 10-bar MFE window, ATR14-normalized: >=1.0A strong, >=0.5A weak, else fail.
+// Counts update when a review window completes (previously stuck at 0 in original display).
+type ProbeReview
+    int started = na
+    float entry = na
+    float atr = na
+    float best = 0.0
+    float worst = 0.0
+    string firstTouch = "未触"
+    int c1 = na
+    int c2 = na
+    int c3 = na
+    float p1 = na
+    float p2 = na
+    float p3 = na
+    float r1 = na
+    float r2 = na
+    float r3 = na
+    int strong = 0
+    int weak = 0
+    int fail = 0
+    int total = 0
+
+method evalReview(ProbeReview s, bool top, bool trigger, float atrNow) =>
+    if inRTH and not na(s.started) and bar_index > s.started
+        fav = top ? s.entry - low : high - s.entry
+        adv = top ? high - s.entry : s.entry - low
+        s.best := math.max(s.best, fav)
+        s.worst := math.max(s.worst, adv)
+        if s.firstTouch == "未触" and not na(s.atr) and s.atr > 0
+            s.firstTouch := fav >= s.atr and adv >= s.atr ? "同K双触?" : fav >= s.atr ? "先利+1A" : adv >= s.atr ? "先逆-1A" : "未触"
+        if confirmed and bar_index - s.started >= 10
+            ratio = not na(s.atr) and s.atr > 0 ? s.best / s.atr : na
+            outcome = na(ratio) ? 0 : ratio >= 1.0 ? 2 : ratio >= 0.5 ? 1 : 0
+            s.c1 := s.c2
+            s.c2 := s.c3
+            s.c3 := outcome
+            s.p1 := s.p2
+            s.p2 := s.p3
+            s.p3 := s.best
+            s.r1 := s.r2
+            s.r2 := s.r3
+            s.r3 := ratio
+            s.strong += outcome == 2 ? 1 : 0
+            s.weak += outcome == 1 ? 1 : 0
+            s.fail += outcome == 0 ? 1 : 0
+            s.total += 1
+            s.started := na
+    if trigger and na(s.started)
+        s.started := bar_index
+        s.entry := close
+        s.atr := atrNow
+        s.best := 0.0
+        s.worst := 0.0
+        s.firstTouch := "未触"
+
+method reviewTip(ProbeReview s, string name) =>
+    f3 = (na(s.c1) ? "" : str.tostring(s.p1, "#.##") + "pt/" + str.tostring(s.r1, "#.00") + "A" + (s.c1 == 2 ? "✓" : s.c1 == 1 ? "△" : "✕") + " | ") + (na(s.c2) ? "" : str.tostring(s.p2, "#.##") + "pt/" + str.tostring(s.r2, "#.00") + "A" + (s.c2 == 2 ? "✓" : s.c2 == 1 ? "△" : "✕") + " | ") + (na(s.c3) ? "暂无完成复核" : str.tostring(s.p3, "#.##") + "pt/" + str.tostring(s.r3, "#.00") + "A" + (s.c3 == 2 ? "✓" : s.c3 == 1 ? "△" : "✕"))
+    prog = na(s.started) ? "无进行中复核" : "进行中 " + str.tostring(bar_index - s.started) + "/10m " + str.tostring(s.best, "#.##") + "pt/" + (na(s.atr) or s.atr == 0 ? "-" : str.tostring(s.best / s.atr, "#.00")) + "A"
+    name + "最近三次：" + f3 + "\n强" + str.tostring(s.strong) + " 弱" + str.tostring(s.weak) + " 失" + str.tostring(s.fail) + "（完成" + str.tostring(s.total) + "）\n" + prog + "\n±1ATR：" + s.firstTouch
+
+method absorbed(ProbeReview s) =>
+    s.c3 == 0 and s.c2 == 0 and s.c1 == 0
+
+var ProbeReview tReview = ProbeReview.new()
+var ProbeReview bReview = ProbeReview.new()
+if newDay
+    tReview := ProbeReview.new()
+    bReview := ProbeReview.new()
+probeATR = ta.atr(14)
+tReview.evalReview(true, sigTProbe, probeATR)
+bReview.evalReview(false, sigBProbe, probeATR)
+absorbTxt = tReview.absorbed() and bReview.absorbed() ? "⚠双向吸收" : tReview.absorbed() ? "⚠别追Put" : bReview.absorbed() ? "⚠别追Call" : "正常"
+
+// ---- FOLLOW state machine ----
+var bool sigRC = false
+var bool sigRP = false
+var bool sigFCall = false
+var bool sigFPut = false
+sigRC := false
+sigRP := false
+sigFCall := false
+sigFPut := false
+inWindow = mins >= 60 and mins < 360
+
+if confirmed and orReady
+    // up
+    if not usedUp and not armUp and upAccept >= 2
+        armUp := true
+        armUpBar := bar_index
+        depUp := false
+    if armUp and close < orHigh - 0.10 * rWidth
+        armUp := false
+        depUp := false
+    if armUp and not depUp and bar_index > armUpBar and close >= orHigh + 0.10 * rWidth
+        depUp := true
+        depUpBar := bar_index
+    if armUp and depUp and bar_index > depUpBar and not usedUp
+        entryDist = (close - orHigh) / rWidth
+        if low <= orHigh + 0.10 * rWidth and close > orHigh and close >= vwap and entryDist >= 0 and entryDist <= 0.20
+            usedUp := true
+            armUp := false
+            depUp := false
+            if frozen and inWindow and not exhaust and frozenScore >= 3 and liveScore >= 3
+                sigFCall := true
+            else
+                sigRC := true
+    // down
+    if not usedDn and not armDn and downAccept >= 2
+        armDn := true
+        armDnBar := bar_index
+        depDn := false
+    if armDn and close > orLow + 0.10 * rWidth
+        armDn := false
+        depDn := false
+    if armDn and not depDn and bar_index > armDnBar and close <= orLow - 0.10 * rWidth
+        depDn := true
+        depDnBar := bar_index
+    if armDn and depDn and bar_index > depDnBar and not usedDn
+        entryDistDn = (orLow - close) / rWidth
+        if high >= orLow - 0.10 * rWidth and close < orLow and close <= vwap and entryDistDn >= 0 and entryDistDn <= 0.20
+            usedDn := true
+            armDn := false
+            depDn := false
+            if frozen and inWindow and not exhaust and frozenScore <= -3 and liveScore <= -3
+                sigFPut := true
+            else
+                sigRP := true
+
+// ---- EXPANSION guard ----
+var bool sigExpUp = false
+var bool sigExpDn = false
+sigExpUp := false
+sigExpDn := false
+if confirmed and orReady and frozen and inWindow and math.abs(frozenScore) < 3 and room
+    if close > orHigh and liveScore >= 3 and close >= vwap
+        if upAccept >= 3 and not expConfUpUsed
+            sigExpUp := true
+            expConfUpUsed := true
+            expWatchUpUsed := true
+        else if upAccept >= 1 and not expWatchUpUsed
+            sigExpUp := true
+            expWatchUpUsed := true
+    if close < orLow and liveScore <= -3 and close <= vwap
+        if downAccept >= 3 and not expConfDnUsed
+            sigExpDn := true
+            expConfDnUsed := true
+            expWatchDnUsed := true
+        else if downAccept >= 1 and not expWatchDnUsed
+            sigExpDn := true
+            expWatchDnUsed := true
+
+holdTxt = not frozen ? "未定版" : math.abs(frozenScore) >= 3 and not exhaust and ((frozenScore >= 3 and liveScore >= 2 and close >= vwap) or (frozenScore <= -3 and liveScore <= -2 and close <= vwap)) ? "HOLD OK" : "SCALP<=60m"
+
+// ---- plots ----
+plot(orpActive and orReady ? orHigh : na, "OR High", color=color.new(color.teal, 0), linewidth=2, style=plot.style_linebr)
+plot(orpActive and orReady ? orLow : na, "OR Low", color=color.new(color.red, 0), linewidth=2, style=plot.style_linebr)
+plot(orpActive and showExt and orReady ? orHigh + 0.5 * rWidth : na, "+0.5R", color=color.new(color.teal, 60), style=plot.style_linebr)
+plot(orpActive and showExt and orReady ? orHigh + rWidth : na, "+1R", color=color.new(color.teal, 80), style=plot.style_linebr)
+plot(orpActive and showExt and orReady ? orLow - 0.5 * rWidth : na, "-0.5R", color=color.new(color.red, 60), style=plot.style_linebr)
+plot(orpActive and showExt and orReady ? orLow - rWidth : na, "-1R", color=color.new(color.red, 80), style=plot.style_linebr)
+plot(orpActive ? vwap : na, "VWAP", color=color.new(color.orange, 0), linewidth=1, style=plot.style_linebr)
+plot(orpActive and showEMA ? ema6 : na, "EMA6 (3m)", color=color.new(#2962FF, 0), linewidth=1)
+plot(orpActive and showEMA ? ema21 : na, "EMA21 (3m)", color=color.new(#FF6D00, 0), linewidth=1)
+
+plotshape(orpActive and (sigFCall), title="F CALL", style=shape.labelup, location=location.belowbar, color=color.green, textcolor=color.white, size=size.small, text="F CALL")
+plotshape(orpActive and (sigFPut), title="F PUT", style=shape.labeldown, location=location.abovebar, color=color.red, textcolor=color.white, size=size.small, text="F PUT")
+plotshape(orpActive and (sigRC), title="rC", style=shape.labelup, location=location.belowbar, color=color.new(color.green, 40), textcolor=color.white, size=size.tiny, text="rC")
+plotshape(orpActive and (sigRP), title="rP", style=shape.labeldown, location=location.abovebar, color=color.new(color.red, 40), textcolor=color.white, size=size.tiny, text="rP")
+plotshape(orpActive and (showProbe and sigTProbe), title="T Probe", style=shape.triangledown, location=location.abovebar, color=color.red, textcolor=color.white, size=size.small, text="T")
+plotshape(orpActive and (showProbe and sigBProbe), title="B Probe", style=shape.triangleup, location=location.belowbar, color=color.green, textcolor=color.white, size=size.small, text="B")
+plotshape(orpActive and (sigTD), title="TD", style=shape.diamond, location=location.abovebar, color=color.new(color.red, 30), size=size.tiny)
+plotshape(orpActive and (sigBD), title="BD", style=shape.diamond, location=location.belowbar, color=color.new(color.green, 30), size=size.tiny)
+plotshape(orpActive and (sigExpUp), title="EXPANSION up", style=shape.labelup, location=location.belowbar, color=color.new(color.orange, 20), textcolor=color.white, size=size.tiny, text="EXP")
+plotshape(orpActive and (sigExpDn), title="EXPANSION down", style=shape.labeldown, location=location.abovebar, color=color.new(color.orange, 20), textcolor=color.white, size=size.tiny, text="EXP")
+
+alertcondition(orpActive and (sigFCall), title="ORP F CALL", message="ORP F CALL on {{ticker}} {{interval}}")
+alertcondition(orpActive and (sigFPut), title="ORP F PUT", message="ORP F PUT on {{ticker}} {{interval}}")
+alertcondition(orpActive and (sigTProbe), title="ORP T Probe", message="ORP T Probe on {{ticker}} {{interval}}")
+alertcondition(orpActive and (sigBProbe), title="ORP B Probe", message="ORP B Probe on {{ticker}} {{interval}}")
+alertcondition(orpActive and (sigTD), title="ORP TD", message="ORP TD divergence on {{ticker}} {{interval}}")
+alertcondition(orpActive and (sigBD), title="ORP BD", message="ORP BD divergence on {{ticker}} {{interval}}")
+
+// ---- dashboard ----
+var table dash = table.new(position.top_right, 2, 11, bgcolor=color.new(color.black, 15), border_width=1)
+if showDash and orpActive and barstate.islast
+    table.cell(dash, 0, 0, "ORP F-Lite v7.39.0", tooltip="运行方式：" + runMode, text_color=color.white, text_size=size.small)
+    table.cell(dash, 1, 0, "Live " + str.tostring(liveScore), text_color=liveScore > 0 ? upColor : liveScore < 0 ? downColor : color.gray, text_size=size.small)
+    table.cell(dash, 0, 1, "10:30定版", text_color=color.white, text_size=size.small)
+    table.cell(dash, 1, 1, frozen ? str.tostring(frozenScore) : "未定版", text_color=not frozen or frozenScore == 0 ? color.gray : frozenScore > 0 ? upColor : downColor, text_size=size.small)
+    table.cell(dash, 0, 2, "OR H/L", text_color=color.white, text_size=size.small)
+    table.cell(dash, 1, 2, orReady ? str.tostring(orHigh, format.mintick) + " / " + str.tostring(orLow, format.mintick) : "形成中", text_color=color.white, text_size=size.small)
+    table.cell(dash, 0, 3, "續航", text_color=color.white, text_size=size.small)
+    table.cell(dash, 1, 3, (na(fhATRUsed) ? "-" : str.tostring(fhATRUsed, "#.##")) + " " + regimeTxt, text_color=exhaust ? color.red : color.white, text_size=size.small)
+    table.cell(dash, 0, 4, "VWAP", text_color=color.white, text_size=size.small)
+    table.cell(dash, 1, 4, na(vwap) ? "-" : close > vwap ? "上方" : "下方", text_color=color.white, text_size=size.small)
+    table.cell(dash, 0, 5, "Probe", text_color=color.white, text_size=size.small)
+    table.cell(dash, 1, 5, lastProbe, text_color=str.contains(lastProbe, "T") ? downColor : str.contains(lastProbe, "B") ? upColor : color.white, tooltip="吸收状态：" + absorbTxt, text_size=size.small)
+    table.cell(dash, 0, 6, "持倉", text_color=color.white, text_size=size.small)
+    table.cell(dash, 1, 6, holdTxt, text_color=color.white, text_size=size.small)
+    dayChg = na(dayOpen) or dayOpen == 0 ? na : (close - dayOpen) / dayOpen * 100
+    table.cell(dash, 0, 7, "涨跌/OR宽", text_color=color.white, text_size=size.small)
+    table.cell(dash, 1, 7, (na(dayChg) ? "-" : str.tostring(dayChg, "+#.##") + "%") + " / " + (orReady ? str.tostring(rWidth, format.mintick) : "-"), text_color=na(dayChg) or dayChg == 0 ? color.gray : dayChg > 0 ? upColor : downColor, text_size=size.small)
+
+    table.cell(dash, 0, 8, "T试探复核", text_color=color.white, text_size=size.small)
+    table.cell(dash, 1, 8, "强" + str.tostring(tReview.strong) + " 弱" + str.tostring(tReview.weak) + " 失" + str.tostring(tReview.fail), text_color=color.white, text_size=size.small, tooltip=tReview.reviewTip("T试探"))
+    table.cell(dash, 0, 9, "B试探复核", text_color=color.white, text_size=size.small)
+    table.cell(dash, 1, 9, "强" + str.tostring(bReview.strong) + " 弱" + str.tostring(bReview.weak) + " 失" + str.tostring(bReview.fail), text_color=color.white, text_size=size.small, tooltip=bReview.reviewTip("B试探"))
+    table.cell(dash, 0, 10, "吸收", text_color=color.white, text_size=size.small)
+    table.cell(dash, 1, 10, absorbTxt, text_color=absorbTxt == "正常" ? color.white : color.orange, text_size=size.small, tooltip="最近三次同方向Probe复核全失败触发吸收提示，只作人工降级，不改信号。")
