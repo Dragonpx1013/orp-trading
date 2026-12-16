@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T20:26:00.253372+00:00",
+ "updatedAt": "2026-12-16T20:32:21.984321+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
   {
@@ -47,6 +47,19 @@
    "id": "9ab4795c1f12"
   },
   {
+   "author": "Frank",
+   "source": "华尔街聚合·Frank-禁言群",
+   "timeCST": "2026-12-17 03:05",
+   "stance": "观望偏空",
+   "tickers": [
+    "SOXS",
+    "SPY"
+   ],
+   "summary": "条件式偏空：大盘若跌破关键位才重新买回SOXS做空半导体，未跌破不提前逆势；以SPY图确认跌破再说。",
+   "levelsSpy": "SPY约696.11下方（6975按10.02换算）",
+   "id": "8941d0b77d7f"
+  },
+  {
    "author": "美股信息网APP",
    "source": "Ashley-期权频道转发",
    "timeCST": "2026-12-17 02:50",
@@ -57,6 +70,18 @@
    "summary": "SPY盘中持续走强至约697.48，692看涨期权涨至约5.63；仍持有者提示用约三成止损管理浮盈，已涨多不追单。",
    "levelsSpy": "SPY约697.48",
    "id": "bb7e0cf9ceea"
+  },
+  {
+   "author": "Frank",
+   "source": "华尔街聚合·Frank-禁言群",
+   "timeCST": "2026-12-17 02:50",
+   "stance": "观望",
+   "tickers": [
+    "SOXS",
+    "CRWV"
+   ],
+   "summary": "因大盘偏强，已退出SOXS并平掉CRWV空头，短线收回部分偏空仓位，不再逆势做空。",
+   "id": "e1451e586149"
   },
   {
    "author": "enrich",
@@ -113,6 +138,31 @@
    ],
    "summary": "SHOP本周到期165看跌期权被提示关注，参考价约3.70、止损约3.30；属短线偏空试错，不追单。",
    "id": "1607c679e8f7"
+  },
+  {
+   "author": "Frank",
+   "source": "华尔街聚合·Frank-禁言群",
+   "timeCST": "2026-12-17 02:10",
+   "stance": "中性",
+   "tickers": [
+    "XLV",
+    "XLP",
+    "GDX",
+    "SOXX",
+    "IONQ",
+    "CRWV"
+   ],
+   "summary": "结构性对冲：多头偏医药、防御消费与黄金矿业，空头偏半导体及部分成长股，整体谨慎而非单边押注。",
+   "id": "755f967c7f47"
+  },
+  {
+   "author": "Frank",
+   "source": "华尔街聚合·Frank-禁言群",
+   "timeCST": "2026-12-17 02:05",
+   "stance": "提示",
+   "tickers": [],
+   "summary": "分享一份最新关注的CDS信用风险清单附件，未明确方向表态，属信息分享，暂不据此交易。",
+   "id": "5f3f69ae43ad"
   },
   {
    "author": "tradeupk",
@@ -538,31 +588,6 @@
    ],
    "summary": "近乎空仓等PPI；SPY守住701.79/收复711.43才偏反弹，跌破11月低点则更高低点逻辑失效。",
    "id": "b620c720601c"
-  },
-  {
-   "author": "PeloSwing",
-   "source": "PeloSwing·alerts",
-   "timeCST": "2026-12-15 04:55",
-   "stance": "观望偏空",
-   "tickers": [
-    "SPY",
-    "GOOGL"
-   ],
-   "summary": "归因OPEX周抛压，之后看空头回补反弹；提醒隔夜持仓自担风险。GOOGL计划仍为站上270看1/15 290C。",
-   "id": "e84937710df8"
-  },
-  {
-   "author": "顺哥",
-   "source": "华尔街聚合·顺哥禁言区",
-   "timeCST": "2026-12-15 00:42",
-   "stance": "观望偏多",
-   "tickers": [
-    "QQQ",
-    "GOOGL",
-    "TSLA"
-   ],
-   "summary": "QQQ到压力区慢慢套现、仍是震荡；优质股回支撑分批加：GOOG约264、TSLA 345–350一带。",
-   "id": "65b6d680b4d9"
   }
  ]
 }
