@@ -1,7 +1,30 @@
 {
- "updatedAt": "2026-12-16T18:05:58.466794+00:00",
+ "updatedAt": "2026-12-16T18:21:10.041460+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "美股信息网APP",
+   "source": "Ashley-期权频道转发",
+   "timeCST": "2026-12-17 02:19",
+   "stance": "观望偏空",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "SPY当日693看跌小仓博弈后连续分批止盈，SPY约692.44时该Put约1.53；小赚落袋，未明确全部清仓，不追空。",
+   "levelsSpy": "SPY约692.44",
+   "id": "838178524100"
+  },
+  {
+   "author": "美股信息网APP",
+   "source": "Ashley-期权频道转发",
+   "timeCST": "2026-12-17 02:11",
+   "stance": "偏空",
+   "tickers": [
+    "SHOP"
+   ],
+   "summary": "SHOP本周到期165看跌期权被提示关注，参考价约3.70、止损约3.30；属短线偏空试错，不追单。",
+   "id": "1607c679e8f7"
+  },
   {
    "author": "tradeupk",
    "source": "华尔街聚合·tradeupk期权",
