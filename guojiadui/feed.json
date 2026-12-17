@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T20:40:41.625340+00:00",
+ "updatedAt": "2026-12-17T20:44:28.021862+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
   {
@@ -37,6 +37,18 @@
    "id": "3e5a50606b83"
   },
   {
+   "author": "enrich",
+   "source": "华尔街聚合·enrich期权",
+   "timeCST": "2026-12-18 03:13",
+   "stance": "提示",
+   "tickers": [
+    "MRVL",
+    "MU"
+   ],
+   "summary": "enrich提醒留意收盘前获利了结，MU财报临近，隔夜持仓宜偏轻；尾盘先落袋、别加重仓过夜。",
+   "id": "ef1820b31816"
+  },
+  {
    "author": "美股信息网 APP",
    "source": "Ashley-期权",
    "timeCST": "2026-12-18 02:31",
@@ -59,6 +71,17 @@
    "id": "f41a6a0e72bf"
   },
   {
+   "author": "enrich",
+   "source": "华尔街聚合·enrich期权",
+   "timeCST": "2026-12-18 02:16",
+   "stance": "偏多",
+   "tickers": [
+    "MRVL"
+   ],
+   "summary": "enrich认为MRVL是当日最强势标的之一，其仓位涨幅约400%；这是已兑现大涨，不要尾盘追高。",
+   "id": "dfdada55c575"
+  },
+  {
    "author": "美股信息网 APP",
    "source": "Ashley-期权",
    "timeCST": "2026-12-18 02:04",
@@ -69,6 +92,17 @@
    "summary": "Ashley频道SPY已接近717目标位，708 Call较2.70入场涨幅约250%；这是已兑现的大涨单，717附近不追高接力。",
    "levelsSpy": "SPY目标717，图中约717.23",
    "id": "3dd8a0de8829"
+  },
+  {
+   "author": "enrich",
+   "source": "华尔街聚合·enrich期权",
+   "timeCST": "2026-12-18 01:34",
+   "stance": "提示",
+   "tickers": [
+    "MRVL"
+   ],
+   "summary": "enrich的MRVL仓位涨幅约350%，强势延续但位置已高，事后追入风险收益比差。",
+   "id": "d177a06fac3a"
   },
   {
    "author": "美股信息网 APP",
@@ -148,6 +182,17 @@
    ],
    "summary": "频道转发MSFT远期480 Call（2027-02-19到期）期权流量，权利金约13.77美元、当日涨约42%，属流量提示而非明确跟单指令。",
    "id": "6616fae76527"
+  },
+  {
+   "author": "enrich",
+   "source": "华尔街聚合·enrich期权",
+   "timeCST": "2026-12-17 23:52",
+   "stance": "提示",
+   "tickers": [
+    "MRVL"
+   ],
+   "summary": "enrich的MRVL仓位涨幅扩大到约300%，仍是持仓进展更新，已大涨后不适合新追单。",
+   "id": "20d3f2523379"
   },
   {
    "author": "顺哥",
@@ -244,6 +289,17 @@
    ],
    "summary": "ANET布局仍看好、表现强劲会继续关注，但随后提醒注意管理风险；SHOP本周165 puts大涨，在场内的人注意落袋。",
    "id": "66e84ad3516a"
+  },
+  {
+   "author": "enrich",
+   "source": "华尔街聚合·enrich期权",
+   "timeCST": "2026-12-17 23:07",
+   "stance": "提示",
+   "tickers": [
+    "MRVL"
+   ],
+   "summary": "enrich的MRVL相关仓位涨幅约240%，属已有仓位更新而非新开仓信号，涨幅已大不要追高接力。",
+   "id": "76e70b1810aa"
   },
   {
    "author": "Ashley（艾雪莉）",
@@ -521,65 +577,6 @@
    ],
    "summary": "NVDA 118看涨当日小仓多单已卖出大部分止盈，后续只作涨幅回顾、未明确新开仓；短线落袋为主，不追高。",
    "id": "0aca4bdc3f26"
-  },
-  {
-   "author": "美股信息网APP",
-   "source": "Ashley-期权频道转发",
-   "timeCST": "2026-12-17 02:21",
-   "stance": "观望",
-   "tickers": [
-    "SHOP"
-   ],
-   "summary": "SHOP本周到期165看跌期权更新为部分卖出止盈，SHOP约164.15、该Put约4.33；落袋部分利润，未明确全部清仓，不追单。",
-   "id": "9e019b345ba3"
-  },
-  {
-   "author": "美股信息网APP",
-   "source": "Ashley-期权频道转发",
-   "timeCST": "2026-12-17 02:19",
-   "stance": "观望偏空",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "SPY当日693看跌小仓博弈后连续分批止盈，SPY约692.44时该Put约1.53；小赚落袋，未明确全部清仓，不追空。",
-   "levelsSpy": "SPY约692.44",
-   "id": "838178524100"
-  },
-  {
-   "author": "美股信息网APP",
-   "source": "Ashley-期权频道转发",
-   "timeCST": "2026-12-17 02:11",
-   "stance": "偏空",
-   "tickers": [
-    "SHOP"
-   ],
-   "summary": "SHOP本周到期165看跌期权被提示关注，参考价约3.70、止损约3.30；属短线偏空试错，不追单。",
-   "id": "1607c679e8f7"
-  },
-  {
-   "author": "Frank",
-   "source": "华尔街聚合·Frank-禁言群",
-   "timeCST": "2026-12-17 02:10",
-   "stance": "中性",
-   "tickers": [
-    "XLV",
-    "XLP",
-    "GDX",
-    "SOXX",
-    "IONQ",
-    "CRWV"
-   ],
-   "summary": "结构性对冲：多头偏医药、防御消费与黄金矿业，空头偏半导体及部分成长股，整体谨慎而非单边押注。",
-   "id": "755f967c7f47"
-  },
-  {
-   "author": "Frank",
-   "source": "华尔街聚合·Frank-禁言群",
-   "timeCST": "2026-12-17 02:05",
-   "stance": "提示",
-   "tickers": [],
-   "summary": "分享一份最新关注的CDS信用风险清单附件，未明确方向表态，属信息分享，暂不据此交易。",
-   "id": "5f3f69ae43ad"
   }
  ]
 }
