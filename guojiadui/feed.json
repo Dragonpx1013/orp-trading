@@ -1,7 +1,18 @@
 {
- "updatedAt": "2026-12-17T15:35:57.864598+00:00",
+ "updatedAt": "2026-12-17T15:44:37.556297+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-17 23:29",
+   "stance": "偏空",
+   "tickers": [
+    "ANT"
+   ],
+   "summary": "ANT本周131 puts属高风险日内交易，跌破130才有空间看125；她自己也承认在支撑上方过早加仓，风险很高，不要低位追空。",
+   "id": "76220841012c"
+  },
   {
    "author": "Frank",
    "source": "华尔街聚合·Frank禁言群",
@@ -12,6 +23,30 @@
    ],
    "summary": "Frank称CMG已平仓一半，并提到看到一笔较大的sell put进场，未明确标的。",
    "id": "a04d5af62436"
+  },
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-17 23:09",
+   "stance": "提示",
+   "tickers": [
+    "ANET",
+    "SHOP"
+   ],
+   "summary": "ANET布局仍看好、表现强劲会继续关注，但随后提醒注意管理风险；SHOP本周165 puts大涨，在场内的人注意落袋。",
+   "id": "66e84ad3516a"
+  },
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-17 23:06",
+   "stance": "提示",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "SPY 1DTE calls一路分批止盈，涨到711阻力位后已全部卖出并提示小心；个人看法下一个点位看717，但这单已经结束，不要追高接力。",
+   "levelsSpy": "阻力711.00，下一目标717.00",
+   "id": "3ed9b77810cc"
   },
   {
    "author": "Frank",
@@ -541,42 +576,6 @@
    "tickers": [],
    "summary": "enrich表示耐心等待下一笔交易，暂时没有出手，也没有给出新的标的或点位。",
    "id": "607015768577"
-  },
-  {
-   "author": "tradeupk",
-   "source": "华尔街聚合·tradeupk期权",
-   "timeCST": "2026-12-16 23:11",
-   "stance": "偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "再次更新SPY当日Call短线单，浮盈进一步扩大至约七成半；未说明是否减仓，也未给新目标位。",
-   "levelsSpy": "SPY 692（Call履约价）",
-   "id": "2006c6d85612"
-  },
-  {
-   "author": "tradeupk",
-   "source": "华尔街聚合·tradeupk期权",
-   "timeCST": "2026-12-16 23:06",
-   "stance": "偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "更新此前SPY当日Call短线单，浮盈扩大至约三成，显示盘中上冲对多头有利；未给止损或止盈位。",
-   "levelsSpy": "SPY 692（Call履约价）",
-   "id": "8656831f6c25"
-  },
-  {
-   "author": "tradeupk",
-   "source": "华尔街聚合·tradeupk期权",
-   "timeCST": "2026-12-16 23:03",
-   "stance": "偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "短线买入开仓SPY当日到期692 Call，押注盘中向上突破；未给止损与目标位。",
-   "levelsSpy": "SPY 692（Call履约价）",
-   "id": "b0ed41a9ae4d"
   }
  ]
 }
