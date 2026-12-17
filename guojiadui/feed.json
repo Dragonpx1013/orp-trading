@@ -1,7 +1,31 @@
 {
- "updatedAt": "2026-12-17T15:09:48.859814+00:00",
+ "updatedAt": "2026-12-17T15:35:57.864598+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Frank",
+   "source": "华尔街聚合·Frank禁言群",
+   "timeCST": "2026-12-17 23:20",
+   "stance": "中性",
+   "tickers": [
+    "CMG"
+   ],
+   "summary": "Frank称CMG已平仓一半，并提到看到一笔较大的sell put进场，未明确标的。",
+   "id": "a04d5af62436"
+  },
+  {
+   "author": "Frank",
+   "source": "华尔街聚合·Frank禁言群",
+   "timeCST": "2026-12-17 23:03",
+   "stance": "偏空",
+   "tickers": [
+    "SPY",
+    "MRNA",
+    "CRWD"
+   ],
+   "summary": "Frank按熊市看待，不逆势追突破、不FOMO，抄底只吃一段；MRNA剩半仓，跌破240离场；CRWD空单已被扫，先等待。",
+   "id": "cf001183955a"
+  },
   {
    "author": "enrich",
    "source": "华尔街聚合·enrich期权",
@@ -12,6 +36,18 @@
    ],
    "summary": "MRVL走势仍在延续、符合其预期，其12/18到期165美元看涨期权已深度实值；这是已有仓位更新，不是新开仓信号，涨幅已大不适合追。",
    "id": "8cd883c5966e"
+  },
+  {
+   "author": "Frank",
+   "source": "华尔街聚合·Frank禁言群",
+   "timeCST": "2026-12-17 22:45",
+   "stance": "提示",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "Frank的SPX次日call仓位涨幅约400%后认为到较大阻力，已建议离场落袋；该单为小仓位末日期权，不追高。",
+   "levelsSpy": "SPY约702.59–703.59行权区",
+   "id": "d7b277f0c4c5"
   },
   {
    "author": "美股信息网APP",
@@ -541,47 +577,6 @@
    "summary": "短线买入开仓SPY当日到期692 Call，押注盘中向上突破；未给止损与目标位。",
    "levelsSpy": "SPY 692（Call履约价）",
    "id": "b0ed41a9ae4d"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver会员俱乐部·镜像",
-   "timeCST": "2026-12-16 22:59",
-   "stance": "提示",
-   "tickers": [
-    "XLP",
-    "XLV"
-   ],
-   "summary": "盘中提示必需消费与医疗两个防御板块明显走弱，强势难以久持，留意板块轮动转弱；未发布新点位或新剧本。",
-   "id": "57b7af95c8fe"
-  },
-  {
-   "author": "Frank",
-   "source": "华尔街聚合 Frank-禁言群",
-   "timeCST": "2026-12-16 22:52",
-   "stance": "观望偏空",
-   "tickers": [
-    "SPY",
-    "AAPL",
-    "XLV",
-    "XLP",
-    "HD",
-    "LLY"
-   ],
-   "summary": "开始平掉防御类看跌仓位（AAPL/XLV/XLP/HD，HD暂留），称高beta跌、低beta涨；同时吸入LLY、提到SOXS，并指出指数再度跌破关键位，短线仍偏弱。",
-   "levelsSpy": "SPY 688.62附近失守",
-   "id": "b1ca97e0b228"
-  },
-  {
-   "author": "enrich",
-   "source": "华尔街聚合·enrich期权",
-   "timeCST": "2026-12-16 22:23",
-   "stance": "中性",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "发布12/16 SPY关键价位图，未给明确多空方向，按图中水平位做支撑压力参考；现价约692.55，贴近下方关键位。",
-   "levelsSpy": "上方694.57/697.92 下方686.37",
-   "id": "80bb6926604f"
   }
  ]
 }
