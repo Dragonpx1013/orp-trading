@@ -1,7 +1,41 @@
 {
- "updatedAt": "2026-12-17T18:51:12.887450+00:00",
+ "updatedAt": "2026-12-17T20:40:41.625340+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "美股信息网 APP",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-18 04:24",
+   "stance": "提示",
+   "tickers": [
+    "ANET"
+   ],
+   "summary": "Ashley频道ANET本周215 Call参考4.00已全部卖出止盈，此前212.5 Call也大部止盈；已兑现单不追高接力。",
+   "id": "bc726c74c4c6"
+  },
+  {
+   "author": "美股信息网 APP",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-18 04:15",
+   "stance": "观望",
+   "tickers": [
+    "SNDK"
+   ],
+   "summary": "Ashley频道SNDK仍轻仓耐心持有等待，称退出时会更新，未给新价位；权利金偏高，不适合跟单放大。",
+   "id": "ef9e5dad75d0"
+  },
+  {
+   "author": "美股信息网 APP",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-18 03:45",
+   "stance": "提示",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "Ashley频道03:33小仓SPY 715 Call 0DTE参考1.46、止损1.20，03:45已全部卖出；该单已结束，不要事后追。",
+   "levelsSpy": "SPY 715C已平",
+   "id": "3e5a50606b83"
+  },
   {
    "author": "美股信息网 APP",
    "source": "Ashley-期权",
@@ -546,40 +580,6 @@
    "tickers": [],
    "summary": "分享一份最新关注的CDS信用风险清单附件，未明确方向表态，属信息分享，暂不据此交易。",
    "id": "5f3f69ae43ad"
-  },
-  {
-   "author": "tradeupk",
-   "source": "华尔街聚合·tradeupk期权",
-   "timeCST": "2026-12-17 01:51",
-   "stance": "偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "更新SPY当日期权多头仓位进展，浮盈明显扩大；未说明是否已止盈，也未给新开仓指令，不追单。",
-   "id": "481742351928"
-  },
-  {
-   "author": "Ashley",
-   "source": "Ashley（艾雪莉）-期权",
-   "timeCST": "2026-12-17 01:47",
-   "stance": "观望",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "SPY当日期权多单盘中部分止盈后，剩余因震荡在盈亏平衡附近退出；仍持有者她提示用约三成止损管理，不追单。",
-   "levelsSpy": "SPY约694.39",
-   "id": "496ef34107a0"
-  },
-  {
-   "author": "Ashley",
-   "source": "Ashley（艾雪莉）-期权",
-   "timeCST": "2026-12-17 01:46",
-   "stance": "观望偏多",
-   "tickers": [
-    "NVDA"
-   ],
-   "summary": "NVDA当日期权小仓多单走强后分批卖出约半仓，剩余仓位止损上移至盈亏平衡；仅小仓试错，不追高。",
-   "id": "2a9109cdac48"
   }
  ]
 }
