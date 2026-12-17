@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T15:30:40.365969+00:00",
+  "updatedAt": "2026-12-17T15:40:53.379855+00:00",
   "date": "2026-12-17",
   "source": "ORP 1分钟盯盘（文森特 ORP 逻辑，SPX 计算后按比值 10.020 换算 SPY）；Livernomore 点位为人工录入",
   "delayNote": "ORP 数据源为 Yahoo 1分钟K线，可能延迟约1分钟，以 TradingView SPY 图为准。点位以 Livernomore 最新发布为准，过期点位不要用。",
@@ -10,9 +10,19 @@
     "orHighSpy": 710.56,
     "orLowSpy": 704.14,
     "rSpy": 6.42,
-    "lastBarET": "10:29"
+    "lastBarET": "10:39"
   },
-  "signals": [],
+  "signals": [
+    {
+      "timeET": "10:39",
+      "signal": "B probe 共振",
+      "direction": "做多",
+      "entrySpy": 711.06,
+      "rSpy": 6.42,
+      "frozen": 5,
+      "live": 5
+    }
+  ],
   "liver": {
     "date": "2026-12-16",
     "axis": "692.12–692.61",
