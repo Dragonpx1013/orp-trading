@@ -1,7 +1,29 @@
 {
- "updatedAt": "2026-12-17T15:44:37.556297+00:00",
+ "updatedAt": "2026-12-17T16:10:45.921542+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "美股信息网 APP",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-18 00:05",
+   "stance": "提示",
+   "tickers": [
+    "ANET"
+   ],
+   "summary": "频道转发ANET本周到期212.5 Call第二轮流量，权利金约3.70美元；与此前ANET强势但注意风险的提醒并看，不要追高重仓。",
+   "id": "4c63ccc49835"
+  },
+  {
+   "author": "美股信息网 APP",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-17 23:52",
+   "stance": "提示",
+   "tickers": [
+    "MSFT"
+   ],
+   "summary": "频道转发MSFT远期480 Call（2027-02-19到期）期权流量，权利金约13.77美元、当日涨约42%，属流量提示而非明确跟单指令。",
+   "id": "6616fae76527"
+  },
   {
    "author": "Ashley（艾雪莉）",
    "source": "Ashley-期权",
@@ -555,27 +577,6 @@
    "tickers": [],
    "summary": "提示先判断当前是否属于高位区间震荡；按区间思路操作时，下缘跌破考虑止损，上缘到达考虑止盈，未给具体标的或点位。",
    "id": "c607778822f4"
-  },
-  {
-   "author": "tradeupk",
-   "source": "华尔街聚合·tradeupk期权",
-   "timeCST": "2026-12-16 23:20",
-   "stance": "偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "再次更新SPY当日Call短线单，浮盈扩大至约翻倍；未说明是否减仓，也未给新方向或目标位。",
-   "levelsSpy": "SPY 692（Call履约价）",
-   "id": "edb757d1593f"
-  },
-  {
-   "author": "enrich",
-   "source": "华尔街聚合 enrich期权",
-   "timeCST": "2026-12-16 23:18",
-   "stance": "观望",
-   "tickers": [],
-   "summary": "enrich表示耐心等待下一笔交易，暂时没有出手，也没有给出新的标的或点位。",
-   "id": "607015768577"
   }
  ]
 }
