@@ -1,7 +1,53 @@
 {
- "updatedAt": "2026-12-17T16:25:50.702108+00:00",
+ "updatedAt": "2026-12-17T18:51:12.887450+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "美股信息网 APP",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-18 02:31",
+   "stance": "提示",
+   "tickers": [
+    "ANET"
+   ],
+   "summary": "Ashley频道ANET本周212.5 Call以5.50卖出60%落袋，剩余仓位上移移动止损；ANET约215美元，已大涨后不追高重仓。",
+   "id": "0ccc0042d581"
+  },
+  {
+   "author": "美股信息网 APP",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-18 02:19",
+   "stance": "偏多",
+   "tickers": [
+    "SNDK"
+   ],
+   "summary": "Ashley频道01:06提示SNDK本周97.5 Call参考3.5美元，02:19称走势偏慢但已回升、仍持有；权利金高，不适合小仓跟单。",
+   "id": "f41a6a0e72bf"
+  },
+  {
+   "author": "美股信息网 APP",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-18 02:04",
+   "stance": "提示",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "Ashley频道SPY已接近717目标位，708 Call较2.70入场涨幅约250%；这是已兑现的大涨单，717附近不追高接力。",
+   "levelsSpy": "SPY目标717，图中约717.23",
+   "id": "3dd8a0de8829"
+  },
+  {
+   "author": "美股信息网 APP",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-18 01:18",
+   "stance": "观望",
+   "tickers": [
+    "SPY",
+    "NVDA"
+   ],
+   "summary": "Ashley频道称市场小幅回调、节奏偏慢，倾向耐心等待；此前NVDA看涨资金流交易涨幅已超130%，不追。",
+   "id": "28b557400a74"
+  },
   {
    "author": "美股信息网 APP",
    "source": "Ashley-期权",
@@ -70,6 +116,35 @@
    "id": "6616fae76527"
   },
   {
+   "author": "顺哥",
+   "source": "华尔街聚合·顺哥禁言区",
+   "timeCST": "2026-12-17 23:39",
+   "stance": "偏多",
+   "tickers": [
+    "GOOG",
+    "MSFT",
+    "NVDA",
+    "SOXX",
+    "QQQ",
+    "VOO"
+   ],
+   "summary": "近期持续买入多只科技与指数标的；12月或再有震荡回调，但认为最危险阶段已过、大盘修复中，QQQ突破675后难追。",
+   "id": "23273898d571"
+  },
+  {
+   "author": "顺哥",
+   "source": "华尔街聚合·顺哥禁言区",
+   "timeCST": "2026-12-17 23:31",
+   "stance": "提示",
+   "tickers": [
+    "CBRS",
+    "MRVL",
+    "BE"
+   ],
+   "summary": "CBRS到140后他已离场，称短期或还能冲高但波动大；MRVL、BE表现不错。",
+   "id": "aad43b6e79f0"
+  },
+  {
    "author": "Ashley（艾雪莉）",
    "source": "Ashley-期权",
    "timeCST": "2026-12-17 23:29",
@@ -79,6 +154,28 @@
    ],
    "summary": "ANT本周131 puts属高风险日内交易，跌破130才有空间看125；她自己也承认在支撑上方过早加仓，风险很高，不要低位追空。",
    "id": "76220841012c"
+  },
+  {
+   "author": "顺哥",
+   "source": "华尔街聚合·顺哥禁言区",
+   "timeCST": "2026-12-17 23:26",
+   "stance": "观望偏多",
+   "tickers": [
+    "QQQ"
+   ],
+   "summary": "QQQ在660-675压力区可先兑现部分盈利、回调再买，等突破675确认；640附近支撑应能成立。",
+   "id": "b93d38c7a42b"
+  },
+  {
+   "author": "顺哥",
+   "source": "华尔街聚合·顺哥禁言区",
+   "timeCST": "2026-12-17 23:21",
+   "stance": "偏多",
+   "tickers": [
+    "QQQ"
+   ],
+   "summary": "认为短期低位已出现、圣诞行情正在形成，QQQ突破675后偏多。",
+   "id": "6e2783efcd1e"
   },
   {
    "author": "Frank",
@@ -483,96 +580,6 @@
    ],
    "summary": "NVDA当日期权小仓多单走强后分批卖出约半仓，剩余仓位止损上移至盈亏平衡；仅小仓试错，不追高。",
    "id": "2a9109cdac48"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver会员俱乐部·镜像",
-   "timeCST": "2026-12-17 00:59",
-   "stance": "提示",
-   "tickers": [],
-   "summary": "接下来两天重点观察半导体空头动向：是借消息撤退，还是根本不离场；未给新点位，暂不追单，等确认。",
-   "id": "1fcc9db4b29e"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver会员俱乐部·镜像",
-   "timeCST": "2026-12-17 00:45",
-   "stance": "观望偏空",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "延续观望：价格若冲不过去，空头会持续放消息压价；暂无新点位，不追单，等确认。",
-   "id": "74d9e1c2337c"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver会员俱乐部·镜像",
-   "timeCST": "2026-12-17 00:44",
-   "stance": "观望",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "盘前涨幅过大又没能一口气冲过去轧空，暂时没什么可做的；他们本身在低点已进场，希望别走成完全高开低走。",
-   "id": "1064e0ae751d"
-  },
-  {
-   "author": "美股信息网APP",
-   "source": "Ashley-期权频道转发",
-   "timeCST": "2026-12-17 00:44",
-   "stance": "提示",
-   "tickers": [
-    "IBM"
-   ],
-   "summary": "IBM涨至约269.69美元、涨1.52%后，相关270看涨仓位进一步减持，注意落袋。",
-   "id": "ecca47208aae"
-  },
-  {
-   "author": "美股信息网APP",
-   "source": "Ashley-期权频道转发",
-   "timeCST": "2026-12-17 00:41",
-   "stance": "偏多",
-   "tickers": [
-    "IBM"
-   ],
-   "summary": "IBM走强至约268.92美元、涨1.23%，本周到期270看涨期权受关注。",
-   "id": "b9a2291e9e51"
-  },
-  {
-   "author": "Frank",
-   "source": "华尔街聚合·Frank禁言群",
-   "timeCST": "2026-12-17 00:38",
-   "stance": "提示",
-   "tickers": [
-    "HD"
-   ],
-   "summary": "Frank 已把 HD 的 Put 仓位走掉一大半，自称这笔大赚；属止盈减仓，未提新标的或新方向。",
-   "id": "fff8b3ddd2de"
-  },
-  {
-   "author": "Ashley（艾雪莉）",
-   "source": "Ashley-期权",
-   "timeCST": "2026-12-17 00:34",
-   "stance": "提示",
-   "tickers": [
-    "SPCX"
-   ],
-   "summary": "SPCX 145 Put彩票仓开仓后快速分批止盈至全部卖出；无新的SPY开仓信号，继续持有者应带移动止损管理风险。",
-   "id": "fdd63719d14b"
-  },
-  {
-   "author": "yekoi",
-   "source": "华尔街聚合·盘中状态更新",
-   "timeCST": "2026-12-17 00:23",
-   "stance": "偏空",
-   "tickers": [
-    "QQQ",
-    "AMZN",
-    "META",
-    "MU",
-    "TSLA"
-   ],
-   "summary": "多标的小仓位做空：QQQ空仓相对最大，另有AMZN、META、MU、TSLA、PLTR、ANT、SPCX小空单，整体偏空但仓位克制。",
-   "id": "f39c3040847e"
   }
  ]
 }
