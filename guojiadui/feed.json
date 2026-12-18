@@ -1,7 +1,30 @@
 {
- "updatedAt": "2026-12-18T18:54:25.888849+00:00",
+ "updatedAt": "2026-12-18T19:28:32.994353+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部·镜像",
+   "timeCST": "2026-12-19 03:09",
+   "stance": "观望",
+   "tickers": [
+    "SPY",
+    "MU"
+   ],
+   "summary": "续称下周行情更难做、此前已多次提醒；原以为MU走弱会拖大盘，实际未拖下去。无新点位，不预猜、等盘面确认。",
+   "id": "149920f1be78"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部·镜像",
+   "timeCST": "2026-12-19 03:08",
+   "stance": "观望",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "提醒不要预先猜下周走势，先看盘面确认再定剧本，无新点位。",
+   "id": "e7dbf8753459"
+  },
   {
    "author": "Frank",
    "source": "华尔街聚合 Frank",
@@ -15,6 +38,18 @@
    ],
    "summary": "Frank称ANT可能借指数纳入炒高出货、或成阶段大顶；他加了HD一月仓与QQQ put，并做空财报后反弹的LEN，未给可跟单点位。",
    "id": "1ad0f7de88b0"
+  },
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-19 02:28",
+   "stance": "观望偏空",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "盘中短暂试了SPY当日726看跌彩票仓后很快平掉，认为5分钟熊旗但风险过大不想冒险，尾盘以复盘为主。",
+   "levelsSpy": "SPY 726附近",
+   "id": "5505ca464208"
   },
   {
    "author": "Ashley（艾雪莉）-期权频道",
@@ -575,44 +610,6 @@
    "summary": "Ashley频道SPY已接近717目标位，708 Call较2.70入场涨幅约250%；这是已兑现的大涨单，717附近不追高接力。",
    "levelsSpy": "SPY目标717，图中约717.23",
    "id": "3dd8a0de8829"
-  },
-  {
-   "author": "enrich",
-   "source": "华尔街聚合·enrich期权",
-   "timeCST": "2026-12-18 01:34",
-   "stance": "提示",
-   "tickers": [
-    "MRVL"
-   ],
-   "summary": "enrich的MRVL仓位涨幅约350%，强势延续但位置已高，事后追入风险收益比差。",
-   "id": "d177a06fac3a"
-  },
-  {
-   "author": "美股信息网 APP",
-   "source": "Ashley-期权",
-   "timeCST": "2026-12-18 01:18",
-   "stance": "观望",
-   "tickers": [
-    "SPY",
-    "NVDA"
-   ],
-   "summary": "Ashley频道称市场小幅回调、节奏偏慢，倾向耐心等待；此前NVDA看涨资金流交易涨幅已超130%，不追。",
-   "id": "28b557400a74"
-  },
-  {
-   "author": "顺哥",
-   "source": "华尔街聚合·顺哥禁言区",
-   "timeCST": "2026-12-18 01:15",
-   "stance": "提示",
-   "tickers": [
-    "GOOG",
-    "MSFT",
-    "QQQ",
-    "VOO",
-    "SOXX"
-   ],
-   "summary": "提醒有人冒充他开收费群带人做空；他本人立场是支撑位逢低买入，不是低位做空。",
-   "id": "62c34be987c3"
   }
  ]
 }
