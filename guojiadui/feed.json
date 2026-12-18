@@ -1,7 +1,27 @@
 {
- "updatedAt": "2026-12-18T20:42:15.175740+00:00",
+ "updatedAt": "2026-12-18T21:12:56.753760+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部镜像",
+   "timeCST": "2026-12-19 05:08",
+   "stance": "中性",
+   "tickers": [],
+   "summary": "盘尾感叹此前判断基本验证，称赞对方时点精准并致谢，提醒不要拉踩他人；未给新方向或点位。",
+   "id": "a14895bc845b"
+  },
+  {
+   "author": "Ashley（艾雪莉）-期权",
+   "source": "Ashley期权频道",
+   "timeCST": "2026-12-19 04:52",
+   "stance": "偏多",
+   "tickers": [
+    "FTNT"
+   ],
+   "summary": "提到FTNT 200美元行权价看涨期权，权利金5.10美元、小仓位波段，到期日最后表述为2027年1月8日。单张约510美元，超Peixin单笔150美元上限。",
+   "id": "ee3c9b544b20"
+  },
   {
    "author": "enrich",
    "source": "华尔街聚合 enrich期权",
@@ -581,32 +601,6 @@
    ],
    "summary": "空单在12月18日后减少、修复信号出现，不宜再做空；QQQ上方压力区减个股，跌下来买宽基。",
    "id": "0c08af3e532f"
-  },
-  {
-   "author": "顺哥",
-   "source": "华尔街聚合·顺哥禁言区",
-   "timeCST": "2026-12-18 02:35",
-   "stance": "偏多",
-   "tickers": [
-    "GOOG",
-    "PL",
-    "BA",
-    "MRVL",
-    "COHR"
-   ],
-   "summary": "回顾MRVL、COHR已大涨；新看好GOOG、PL、BA，认为未来数月仍有两成左右空间，建议慢慢买。",
-   "id": "fcc669223bcc"
-  },
-  {
-   "author": "美股信息网 APP",
-   "source": "Ashley-期权",
-   "timeCST": "2026-12-18 02:31",
-   "stance": "提示",
-   "tickers": [
-    "ANET"
-   ],
-   "summary": "Ashley频道ANET本周212.5 Call以5.50卖出60%落袋，剩余仓位上移移动止损；ANET约215美元，已大涨后不追高重仓。",
-   "id": "0ccc0042d581"
   }
  ]
 }
