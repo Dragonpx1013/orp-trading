@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-18T18:15:36.111396+00:00",
+ "updatedAt": "2026-12-18T18:21:13.523363+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
   {
@@ -15,6 +15,17 @@
    "id": "d13bdcf0b6da"
   },
   {
+   "author": "enrich",
+   "source": "华尔街聚合 enrich期权",
+   "timeCST": "2026-12-19 02:05",
+   "stance": "偏多",
+   "tickers": [
+    "RKLB"
+   ],
+   "summary": "enrich继续持有RKLB 12/24 62 Call，均价约0.73，02:05称该笔已获利；属持仓更新，非新开仓信号，不追高。",
+   "id": "9eaef95dd710"
+  },
+  {
    "author": "Livernomore",
    "source": "Liver会员俱乐部·镜像",
    "timeCST": "2026-12-19 01:52",
@@ -25,6 +36,17 @@
    ],
    "summary": "称MU空单差不多到低位可平、也可做反弹；真想空CRWV等最后十分钟。低位不追空。",
    "id": "a9b364d36005"
+  },
+  {
+   "author": "enrich",
+   "source": "华尔街聚合 enrich期权",
+   "timeCST": "2026-12-19 01:44",
+   "stance": "提示",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "enrich称SPY精确触及他们预先画的绿色水平位并附图，正文未给具体数字，不臆测点位。",
+   "id": "51c94c22d3f7"
   },
   {
    "author": "Ashley（艾雪莉）",
@@ -586,28 +608,6 @@
    ],
    "summary": "Ashley频道提示ANET可以开始减仓，图中ANET约214.76美元、212.5 Call约4.75美元，偏落袋而非加仓。",
    "id": "0035c40b1e84"
-  },
-  {
-   "author": "美股信息网 APP",
-   "source": "Ashley-期权",
-   "timeCST": "2026-12-18 00:14",
-   "stance": "偏多",
-   "tickers": [
-    "ANET"
-   ],
-   "summary": "Ashley频道称ANET走强，引用本周到期212.5 Call第二轮、参考价约3.70美元；已拉升后不要追高重仓。",
-   "id": "758d0453f852"
-  },
-  {
-   "author": "美股信息网 APP",
-   "source": "Ashley-期权",
-   "timeCST": "2026-12-18 00:05",
-   "stance": "提示",
-   "tickers": [
-    "ANET"
-   ],
-   "summary": "频道转发ANET本周到期212.5 Call第二轮流量，权利金约3.70美元；与此前ANET强势但注意风险的提醒并看，不要追高重仓。",
-   "id": "4c63ccc49835"
   }
  ]
 }
