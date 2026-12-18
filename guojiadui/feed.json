@@ -1,7 +1,30 @@
 {
- "updatedAt": "2026-12-18T16:00:28.436946+00:00",
+ "updatedAt": "2026-12-18T16:06:33.756226+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部·镜像",
+   "timeCST": "2026-12-19 00:03",
+   "stance": "提示",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "提示当前空头仓位和情绪过重，低位追空要防挤空；未给新点位，神奇点位仍为旧版。",
+   "id": "cb4fa661d034"
+  },
+  {
+   "author": "Frank",
+   "source": "华尔街聚合·frank-trading",
+   "timeCST": "2026-12-19 00:02",
+   "stance": "提示",
+   "tickers": [
+    "LLY",
+    "XLP"
+   ],
+   "summary": "自述指数拉过关键位后小追了几张并翻倍，VIX同步回落；LLY仍是其重点盯的反弹标的。",
+   "id": "3ae03a6e8c3a"
+  },
   {
    "author": "Livernomore",
    "source": "Liver会员俱乐部·镜像",
@@ -38,6 +61,19 @@
    "summary": "22:51提示买入SPY 722 Call（12/18到期），23:49称涨幅已达+150%；涨幅已大，0DTE追高风险高，只作记录不追。",
    "levelsSpy": "722",
    "id": "377c73b8cee3"
+  },
+  {
+   "author": "Frank",
+   "source": "华尔街聚合·frank-trading",
+   "timeCST": "2026-12-18 23:47",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY",
+    "VIX",
+    "LLY"
+   ],
+   "summary": "认为大盘还能涨，VIX下跌带动vanna挤压是今日主线；不再追买call，转盯LLY反弹。",
+   "id": "2d4dd0ea1c34"
   },
   {
    "author": "Frank",
@@ -559,40 +595,6 @@
    ],
    "summary": "Frank按熊市看待，不逆势追突破、不FOMO，抄底只吃一段；MRNA剩半仓，跌破240离场；CRWD空单已被扫，先等待。",
    "id": "cf001183955a"
-  },
-  {
-   "author": "enrich",
-   "source": "华尔街聚合·enrich期权",
-   "timeCST": "2026-12-17 22:56",
-   "stance": "偏多",
-   "tickers": [
-    "MRVL"
-   ],
-   "summary": "MRVL走势仍在延续、符合其预期，其12/18到期165美元看涨期权已深度实值；这是已有仓位更新，不是新开仓信号，涨幅已大不适合追。",
-   "id": "8cd883c5966e"
-  },
-  {
-   "author": "Frank",
-   "source": "华尔街聚合·Frank禁言群",
-   "timeCST": "2026-12-17 22:45",
-   "stance": "提示",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "Frank的SPX次日call仓位涨幅约400%后认为到较大阻力，已建议离场落袋；该单为小仓位末日期权，不追高。",
-   "levelsSpy": "SPY约702.59–703.59行权区",
-   "id": "d7b277f0c4c5"
-  },
-  {
-   "author": "美股信息网APP",
-   "source": "Ashley-期权频道转发",
-   "timeCST": "2026-12-17 22:33",
-   "stance": "偏多",
-   "tickers": [
-    "ANET"
-   ],
-   "summary": "新期权信号：ANET本周到期210美元看涨期权，参考价约4.30美元、止损参考3.50美元。",
-   "id": "520b547a570f"
   }
  ]
 }
