@@ -1,7 +1,41 @@
 {
- "updatedAt": "2026-12-18T14:36:57.949359+00:00",
+ "updatedAt": "2026-12-18T14:51:16.159513+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部镜像",
+   "timeCST": "2026-12-18 22:47",
+   "stance": "提示",
+   "tickers": [
+    "ANT"
+   ],
+   "summary": "回应ANT尾盘拉太高call是否难做：可参考11月30日谷歌走势，拉得多不代表之后不再拉；做不做、拉升后走不走自行决定，无明确指令。",
+   "id": "cbfcc384974a"
+  },
+  {
+   "author": "Ashley（艾雪莉）-期权",
+   "source": "Ashley期权频道",
+   "timeCST": "2026-12-18 22:46",
+   "stance": "偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "开仓提示SPY 718美元call、0DTE、约1.75，小额参与，未给止损；22:50称已部分止盈，未指明哪一笔。",
+   "levelsSpy": "718",
+   "id": "c562e8c1a685"
+  },
+  {
+   "author": "Ashley（艾雪莉）-期权",
+   "source": "Ashley期权频道",
+   "timeCST": "2026-12-18 22:43",
+   "stance": "偏多",
+   "tickers": [
+    "FTNT"
+   ],
+   "summary": "开仓提示FTNT 190美元call、本周到期、约0.70，定位高风险彩票型交易，未给止损。",
+   "id": "07c46977f801"
+  },
   {
    "author": "Frank",
    "source": "华尔街聚合·Frank",
@@ -545,43 +579,6 @@
    ],
    "summary": "新提示ANT本周到期133价内看涨期权约5.20，并明确标注高风险日内交易；风险高，不适合重仓跟单。",
    "id": "9ab4795c1f12"
-  },
-  {
-   "author": "Frank",
-   "source": "华尔街聚合·Frank-禁言群",
-   "timeCST": "2026-12-17 03:05",
-   "stance": "观望偏空",
-   "tickers": [
-    "SOXS",
-    "SPY"
-   ],
-   "summary": "条件式偏空：大盘若跌破关键位才重新买回SOXS做空半导体，未跌破不提前逆势；以SPY图确认跌破再说。",
-   "levelsSpy": "SPY约696.11下方（6975按10.02换算）",
-   "id": "8941d0b77d7f"
-  },
-  {
-   "author": "美股信息网APP",
-   "source": "Ashley-期权频道转发",
-   "timeCST": "2026-12-17 02:50",
-   "stance": "偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "SPY盘中持续走强至约697.48，692看涨期权涨至约5.63；仍持有者提示用约三成止损管理浮盈，已涨多不追单。",
-   "levelsSpy": "SPY约697.48",
-   "id": "bb7e0cf9ceea"
-  },
-  {
-   "author": "Frank",
-   "source": "华尔街聚合·Frank-禁言群",
-   "timeCST": "2026-12-17 02:50",
-   "stance": "观望",
-   "tickers": [
-    "SOXS",
-    "CRWV"
-   ],
-   "summary": "因大盘偏强，已退出SOXS并平掉CRWV空头，短线收回部分偏空仓位，不再逆势做空。",
-   "id": "e1451e586149"
   }
  ]
 }
