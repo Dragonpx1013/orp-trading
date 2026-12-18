@@ -1,7 +1,20 @@
 {
- "updatedAt": "2026-12-18T16:06:33.756226+00:00",
+ "updatedAt": "2026-12-18T16:10:53.766441+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-19 00:06",
+   "stance": "提示",
+   "tickers": [
+    "SPY",
+    "FTNT"
+   ],
+   "summary": "频道提示SPY已到725附近、718 Call报价约7.35，FTNT 192.5 Call已卖出60%、成交3.00；涨幅已大，不追高，只作落袋记录。",
+   "levelsSpy": "SPY约725.20",
+   "id": "af06a93544af"
+  },
   {
    "author": "Livernomore",
    "source": "Liver会员俱乐部·镜像",
@@ -582,19 +595,6 @@
    ],
    "summary": "新开仓买入SPY 12/17到期713看涨期权@1.00，自标高风险；末日期权波动大，已涨后勿追高。",
    "id": "b80059b9da7f"
-  },
-  {
-   "author": "Frank",
-   "source": "华尔街聚合·Frank禁言群",
-   "timeCST": "2026-12-17 23:03",
-   "stance": "偏空",
-   "tickers": [
-    "SPY",
-    "MRNA",
-    "CRWD"
-   ],
-   "summary": "Frank按熊市看待，不逆势追突破、不FOMO，抄底只吃一段；MRNA剩半仓，跌破240离场；CRWD空单已被扫，先等待。",
-   "id": "cf001183955a"
   }
  ]
 }
