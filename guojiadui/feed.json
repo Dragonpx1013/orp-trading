@@ -1,7 +1,57 @@
 {
- "updatedAt": "2026-12-18T14:56:26.907228+00:00",
+ "updatedAt": "2026-12-18T15:33:47.780787+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Frank",
+   "source": "华尔街聚合Frank频道",
+   "timeCST": "2026-12-18 23:32",
+   "stance": "观望",
+   "tickers": [
+    "SPY",
+    "LLY",
+    "SNOW",
+    "CRWD"
+   ],
+   "summary": "SPX这波在7250附近先走一大半、随后全部走完；提LLY差点大亏，软件只留SNOW，CRWD此前做空未成转多又被吓走。",
+   "levelsSpy": "SPY约723.55（SPX7250换算）",
+   "id": "9b4062066dab"
+  },
+  {
+   "author": "Ashley（艾雪莉）-期权",
+   "source": "Ashley期权频道",
+   "timeCST": "2026-12-18 23:28",
+   "stance": "提示",
+   "tickers": [
+    "PLTR"
+   ],
+   "summary": "提示PLTR正在动；随后称第二轮已出80%，未注明标的，不要默认是SPY。",
+   "id": "2f3ccd3c2855"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部镜像",
+   "timeCST": "2026-12-18 23:21",
+   "stance": "观望偏空",
+   "tickers": [
+    "MU",
+    "SPY"
+   ],
+   "summary": "认为MU跌到770附近差不多了；大盘这样走不好、占用下周空间，本想靠MU带爆大盘但带不动。",
+   "id": "a73d3c8fcc60"
+  },
+  {
+   "author": "Ashley（艾雪莉）-期权",
+   "source": "Ashley期权频道",
+   "timeCST": "2026-12-18 22:56",
+   "stance": "偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "认为SPY还要继续上攻，建议用移动止损守利润；守住当前位置上方看720/725。",
+   "levelsSpy": "SPY 720/725",
+   "id": "436bb7588cf3"
+  },
   {
    "author": "Livernomore",
    "source": "Liver会员俱乐部镜像",
@@ -538,53 +588,6 @@
    ],
    "summary": "澄清尾盘做空只是他在考虑、不是已下指令，不要误传；提到ES某个50位置是止盈位，财报本身带赌性。",
    "id": "0988ca4754e3"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver会员俱乐部·镜像",
-   "timeCST": "2026-12-17 15:08",
-   "stance": "观望偏空",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "圣诞行情方向转不确定，此前提示的下跌风险已兑现得较惨烈；是否继续持有看个人风险偏好，不必空多两头反手都想吃满。",
-   "id": "ece96fa3be34"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver会员俱乐部",
-   "timeCST": "2026-12-17 14:59",
-   "stance": "观望偏多",
-   "tickers": [
-    "SPY",
-    "XLP",
-    "XLV"
-   ],
-   "summary": "剧本没变、没新点位；防御板块put到了结时候，低接货可在20日线阻力前先落袋，也可按原计划拿到尾盘。",
-   "levelsSpy": "中轴692.12-692.61，站稳693.61确认修复，上压696.11-698.60",
-   "id": "25cf125f4a02"
-  },
-  {
-   "author": "Ashley",
-   "source": "Ashley-期权",
-   "timeCST": "2026-12-17 04:57",
-   "stance": "提示",
-   "tickers": [
-    "PANW"
-   ],
-   "summary": "PANW本周到期465看涨期权剩余仓位提示注意风险，约6.30有支撑，建议平掉大部分、只留少量尾仓继续持有；未见SPY新动作。",
-   "id": "ce7ddc02d9b4"
-  },
-  {
-   "author": "美股信息网APP",
-   "source": "Ashley-期权频道转发",
-   "timeCST": "2026-12-17 04:30",
-   "stance": "提示",
-   "tickers": [
-    "PANW"
-   ],
-   "summary": "PANW本周到期465看涨期权已部分卖出止盈，更新时股价约457.30、该Call约6.55；剩余仓位继续管理风险，未见SPY新动作。",
-   "id": "c9a32c086da6"
   }
  ]
 }
