@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-18T14:53:22.171452+00:00",
+ "updatedAt": "2026-12-18T14:56:26.907228+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
   {
@@ -76,6 +76,17 @@
    "id": "db7c0279f056"
   },
   {
+   "author": "yekoi",
+   "source": "华尔街聚合·yekoi盘中状态更新",
+   "timeCST": "2026-12-18 21:16",
+   "stance": "观望偏空",
+   "tickers": [
+    "ANT"
+   ],
+   "summary": "yekoi的ANT空单已在140.1止损离场小亏；提示反弹再空可把止损挂140.1，等4小时20周期线跌破后右侧反弹再试。",
+   "id": "645eea987917"
+  },
+  {
    "author": "enrich",
    "source": "华尔街聚合·enrich期权",
    "timeCST": "2026-12-18 13:59",
@@ -90,6 +101,31 @@
    ],
    "summary": "给出12月18日观察名单AVGO、PLTR、META、RKLB、SPCX，并回顾此前MRVL交易收益超400%，未给具体开仓点位。",
    "id": "31aea13cf525"
+  },
+  {
+   "author": "yekoi",
+   "source": "华尔街聚合·yekoi盘中状态更新",
+   "timeCST": "2026-12-18 11:00",
+   "stance": "偏空",
+   "tickers": [
+    "ANT"
+   ],
+   "summary": "yekoi对ANT小幅加空，未给止损点位。",
+   "id": "3ff300b78a68"
+  },
+  {
+   "author": "yekoi",
+   "source": "华尔街聚合·yekoi盘中状态更新",
+   "timeCST": "2026-12-18 09:39",
+   "stance": "偏空",
+   "tickers": [
+    "AMZN",
+    "META",
+    "TSLA",
+    "SPCX"
+   ],
+   "summary": "yekoi对AMZN、META、TSLA、SPCX各小幅加空，属分批试空仓位，未给止损点位。",
+   "id": "6e8f347ef251"
   },
   {
    "author": "美股信息网 APP",
@@ -549,42 +585,6 @@
    ],
    "summary": "PANW本周到期465看涨期权已部分卖出止盈，更新时股价约457.30、该Call约6.55；剩余仓位继续管理风险，未见SPY新动作。",
    "id": "c9a32c086da6"
-  },
-  {
-   "author": "美股信息网APP",
-   "source": "Ashley-期权频道转发",
-   "timeCST": "2026-12-17 04:17",
-   "stance": "偏多",
-   "tickers": [
-    "PANW"
-   ],
-   "summary": "给出PANW本周到期465看涨期权信号，参考约5.80、止损参考5.10，04:17提示正在异动；未给出加仓或平仓指令。",
-   "id": "38687883b80e"
-  },
-  {
-   "author": "顺哥",
-   "source": "华尔街聚合·顺哥禁言区",
-   "timeCST": "2026-12-17 04:06",
-   "stance": "观望偏多",
-   "tickers": [
-    "CBRS",
-    "GOOG",
-    "MSFT",
-    "NVDA"
-   ],
-   "summary": "认为出现逼空反弹、宜耐心分批买入持有，12/18前短期仍有风险、之后应逐步好转；今早257附近加GOOG、419附近加MSFT，NVDA 100-120视为底部区间计划买入留到明年。",
-   "id": "e355e6510707"
-  },
-  {
-   "author": "美股信息网APP",
-   "source": "Ashley-期权频道转发",
-   "timeCST": "2026-12-17 03:59",
-   "stance": "偏多",
-   "tickers": [
-    "NVDA"
-   ],
-   "summary": "提示NVDA看涨期权有资金流入，涉及200美元方向及约200万美元买盘；偏多NVDA，但未说明具体仓位动作，不追单。",
-   "id": "992e5116c3e7"
   }
  ]
 }
