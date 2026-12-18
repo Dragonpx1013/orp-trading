@@ -1,7 +1,18 @@
 {
- "updatedAt": "2026-12-18T20:22:12.868370+00:00",
+ "updatedAt": "2026-12-18T20:42:15.175740+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "enrich",
+   "source": "华尔街聚合 enrich期权",
+   "timeCST": "2026-12-19 04:40",
+   "stance": "偏多",
+   "tickers": [
+    "RKLB"
+   ],
+   "summary": "enrich继续看好RKLB，持有12/24到期62美元Call且浮盈扩大；未给新开仓价或止损，不构成清晰的新入场机会。",
+   "id": "e0041697e3d5"
+  },
   {
    "author": "enrich",
    "source": "华尔街聚合·enrich期权",
@@ -596,17 +607,6 @@
    ],
    "summary": "Ashley频道ANET本周212.5 Call以5.50卖出60%落袋，剩余仓位上移移动止损；ANET约215美元，已大涨后不追高重仓。",
    "id": "0ccc0042d581"
-  },
-  {
-   "author": "美股信息网 APP",
-   "source": "Ashley-期权",
-   "timeCST": "2026-12-18 02:19",
-   "stance": "偏多",
-   "tickers": [
-    "SNDK"
-   ],
-   "summary": "Ashley频道01:06提示SNDK本周97.5 Call参考3.5美元，02:19称走势偏慢但已回升、仍持有；权利金高，不适合小仓跟单。",
-   "id": "f41a6a0e72bf"
   }
  ]
 }
