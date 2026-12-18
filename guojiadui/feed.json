@@ -1,7 +1,18 @@
 {
- "updatedAt": "2026-12-18T19:49:37.719583+00:00",
+ "updatedAt": "2026-12-18T20:22:12.868370+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "enrich",
+   "source": "华尔街聚合·enrich期权",
+   "timeCST": "2026-12-19 04:08",
+   "stance": "偏多",
+   "tickers": [
+    "RKLB"
+   ],
+   "summary": "enrich表示RKLB走势强劲、正在赚钱，并计划保留一半仓位到下周；未给出新的入场点位或止损。",
+   "id": "37319794cd18"
+  },
   {
    "author": "Livernomore",
    "source": "Liver会员俱乐部·镜像",
@@ -596,17 +607,6 @@
    ],
    "summary": "Ashley频道01:06提示SNDK本周97.5 Call参考3.5美元，02:19称走势偏慢但已回升、仍持有；权利金高，不适合小仓跟单。",
    "id": "f41a6a0e72bf"
-  },
-  {
-   "author": "enrich",
-   "source": "华尔街聚合·enrich期权",
-   "timeCST": "2026-12-18 02:16",
-   "stance": "偏多",
-   "tickers": [
-    "MRVL"
-   ],
-   "summary": "enrich认为MRVL是当日最强势标的之一，其仓位涨幅约400%；这是已兑现大涨，不要尾盘追高。",
-   "id": "dfdada55c575"
   }
  ]
 }
