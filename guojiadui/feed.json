@@ -1,7 +1,77 @@
 {
- "updatedAt": "2026-12-18T16:10:53.766441+00:00",
+ "updatedAt": "2026-12-18T18:04:09.838875+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部·镜像",
+   "timeCST": "2026-12-19 01:52",
+   "stance": "观望偏多",
+   "tickers": [
+    "MU",
+    "CRWV"
+   ],
+   "summary": "称MU空单差不多到低位可平、也可做反弹；真想空CRWV等最后十分钟。低位不追空。",
+   "id": "a9b364d36005"
+  },
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-19 01:25",
+   "stance": "偏多",
+   "tickers": [
+    "AMAT"
+   ],
+   "summary": "频道提示AMAT 322.5价内Call本周到期约2.50，小仓彩票、风险较高，未明示开平仓。",
+   "id": "a7bdfba10a8b"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部·镜像",
+   "timeCST": "2026-12-19 01:24",
+   "stance": "提示",
+   "tickers": [
+    "XLP"
+   ],
+   "summary": "指出XLP历史极值连跌、统计上有反转胜率，并称前两天已提醒了结put；流动性薄，追空需谨慎。",
+   "id": "9fe034bf899f"
+  },
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-19 00:49",
+   "stance": "偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "频道再提示SPY 708 Call 1DTE约2.70（止损2.30）与718 Call 0DTE约1.75小仓彩票；入场已久，现价勿照抄跟单。",
+   "id": "7b72a3e7978c"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部·镜像",
+   "timeCST": "2026-12-19 00:38",
+   "stance": "提示",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "盘中提到SPX 7315-25一带（SPY约730.04-731.04），另有简写数字未补全不解读；神奇点位仍无新版，区间中间不追单。",
+   "levelsSpy": "SPY约730.04-731.04",
+   "id": "5b91c979093f"
+  },
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-19 00:12",
+   "stance": "偏多",
+   "tickers": [
+    "FTNT",
+    "SPY"
+   ],
+   "summary": "频道开仓提示：FTNT 190 Call本周到期约0.70彩票仓，SPY 718 Call 0DTE约2.35利润滚动；均为彩票性质，不追高。",
+   "levelsSpy": "SPY约725附近",
+   "id": "20b2ac7870e4"
+  },
   {
    "author": "Ashley（艾雪莉）",
    "source": "Ashley-期权",
@@ -199,6 +269,21 @@
    "id": "8a40eca458ae"
   },
   {
+   "author": "顺哥",
+   "source": "华尔街聚合·顺哥禁言区",
+   "timeCST": "2026-12-18 22:25",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY",
+    "VOO",
+    "QQQ",
+    "SOXX"
+   ],
+   "summary": "大盘内部修复更明显，未必已见最低、仍有震荡；逢跌买入布局宽基与半导体ETF，第一目标看SPY约738.52。",
+   "levelsSpy": "第一目标约738.52",
+   "id": "19c9a3538d3d"
+  },
+  {
    "author": "Livernomore",
    "source": "Liver会员俱乐部·镜像",
    "timeCST": "2026-12-18 22:23",
@@ -321,6 +406,34 @@
    "id": "ef1820b31816"
   },
   {
+   "author": "顺哥",
+   "source": "华尔街聚合·顺哥禁言区",
+   "timeCST": "2026-12-18 02:58",
+   "stance": "观望偏多",
+   "tickers": [
+    "QQQ",
+    "VOO",
+    "SOXX"
+   ],
+   "summary": "空单在12月18日后减少、修复信号出现，不宜再做空；QQQ上方压力区减个股，跌下来买宽基。",
+   "id": "0c08af3e532f"
+  },
+  {
+   "author": "顺哥",
+   "source": "华尔街聚合·顺哥禁言区",
+   "timeCST": "2026-12-18 02:35",
+   "stance": "偏多",
+   "tickers": [
+    "GOOG",
+    "PL",
+    "BA",
+    "MRVL",
+    "COHR"
+   ],
+   "summary": "回顾MRVL、COHR已大涨；新看好GOOG、PL、BA，认为未来数月仍有两成左右空间，建议慢慢买。",
+   "id": "fcc669223bcc"
+  },
+  {
    "author": "美股信息网 APP",
    "source": "Ashley-期权",
    "timeCST": "2026-12-18 02:31",
@@ -352,6 +465,19 @@
    ],
    "summary": "enrich认为MRVL是当日最强势标的之一，其仓位涨幅约400%；这是已兑现大涨，不要尾盘追高。",
    "id": "dfdada55c575"
+  },
+  {
+   "author": "顺哥",
+   "source": "华尔街聚合·顺哥禁言区",
+   "timeCST": "2026-12-18 02:14",
+   "stance": "观望偏多",
+   "tickers": [
+    "QQQ",
+    "VOO",
+    "SOXX"
+   ],
+   "summary": "纳指重回24000视为修复信号，本周站稳则内部修复扩大；个股反弹了结，回调买宽基与半导体ETF。",
+   "id": "55bb42ce308c"
   },
   {
    "author": "美股信息网 APP",
@@ -387,6 +513,21 @@
    ],
    "summary": "Ashley频道称市场小幅回调、节奏偏慢，倾向耐心等待；此前NVDA看涨资金流交易涨幅已超130%，不追。",
    "id": "28b557400a74"
+  },
+  {
+   "author": "顺哥",
+   "source": "华尔街聚合·顺哥禁言区",
+   "timeCST": "2026-12-18 01:15",
+   "stance": "提示",
+   "tickers": [
+    "GOOG",
+    "MSFT",
+    "QQQ",
+    "VOO",
+    "SOXX"
+   ],
+   "summary": "提醒有人冒充他开收费群带人做空；他本人立场是支撑位逢低买入，不是低位做空。",
+   "id": "62c34be987c3"
   },
   {
    "author": "美股信息网 APP",
@@ -465,136 +606,6 @@
    ],
    "summary": "enrich的MRVL仓位涨幅扩大到约300%，仍是持仓进展更新，已大涨后不适合新追单。",
    "id": "20d3f2523379"
-  },
-  {
-   "author": "顺哥",
-   "source": "华尔街聚合·顺哥禁言区",
-   "timeCST": "2026-12-17 23:39",
-   "stance": "偏多",
-   "tickers": [
-    "GOOG",
-    "MSFT",
-    "NVDA",
-    "SOXX",
-    "QQQ",
-    "VOO"
-   ],
-   "summary": "近期持续买入多只科技与指数标的；12月或再有震荡回调，但认为最危险阶段已过、大盘修复中，QQQ突破675后难追。",
-   "id": "23273898d571"
-  },
-  {
-   "author": "顺哥",
-   "source": "华尔街聚合·顺哥禁言区",
-   "timeCST": "2026-12-17 23:31",
-   "stance": "提示",
-   "tickers": [
-    "CBRS",
-    "MRVL",
-    "BE"
-   ],
-   "summary": "CBRS到140后他已离场，称短期或还能冲高但波动大；MRVL、BE表现不错。",
-   "id": "aad43b6e79f0"
-  },
-  {
-   "author": "Ashley（艾雪莉）",
-   "source": "Ashley-期权",
-   "timeCST": "2026-12-17 23:29",
-   "stance": "偏空",
-   "tickers": [
-    "ANT"
-   ],
-   "summary": "ANT本周131 puts属高风险日内交易，跌破130才有空间看125；她自己也承认在支撑上方过早加仓，风险很高，不要低位追空。",
-   "id": "76220841012c"
-  },
-  {
-   "author": "顺哥",
-   "source": "华尔街聚合·顺哥禁言区",
-   "timeCST": "2026-12-17 23:26",
-   "stance": "观望偏多",
-   "tickers": [
-    "QQQ"
-   ],
-   "summary": "QQQ在660-675压力区可先兑现部分盈利、回调再买，等突破675确认；640附近支撑应能成立。",
-   "id": "b93d38c7a42b"
-  },
-  {
-   "author": "顺哥",
-   "source": "华尔街聚合·顺哥禁言区",
-   "timeCST": "2026-12-17 23:21",
-   "stance": "偏多",
-   "tickers": [
-    "QQQ"
-   ],
-   "summary": "认为短期低位已出现、圣诞行情正在形成，QQQ突破675后偏多。",
-   "id": "6e2783efcd1e"
-  },
-  {
-   "author": "Frank",
-   "source": "华尔街聚合·Frank禁言群",
-   "timeCST": "2026-12-17 23:20",
-   "stance": "中性",
-   "tickers": [
-    "CMG"
-   ],
-   "summary": "Frank称CMG已平仓一半，并提到看到一笔较大的sell put进场，未明确标的。",
-   "id": "a04d5af62436"
-  },
-  {
-   "author": "tradeupk",
-   "source": "华尔街聚合·tradeupk期权",
-   "timeCST": "2026-12-17 23:12",
-   "stance": "提示",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "上述SPY 713看涨期权更新至@1.80、较入场+80%，短线已大幅拉升，追单性价比低，注意落袋与止损。",
-   "id": "035ed2397a2d"
-  },
-  {
-   "author": "Ashley（艾雪莉）",
-   "source": "Ashley-期权",
-   "timeCST": "2026-12-17 23:09",
-   "stance": "提示",
-   "tickers": [
-    "ANET",
-    "SHOP"
-   ],
-   "summary": "ANET布局仍看好、表现强劲会继续关注，但随后提醒注意管理风险；SHOP本周165 puts大涨，在场内的人注意落袋。",
-   "id": "66e84ad3516a"
-  },
-  {
-   "author": "enrich",
-   "source": "华尔街聚合·enrich期权",
-   "timeCST": "2026-12-17 23:07",
-   "stance": "提示",
-   "tickers": [
-    "MRVL"
-   ],
-   "summary": "enrich的MRVL相关仓位涨幅约240%，属已有仓位更新而非新开仓信号，涨幅已大不要追高接力。",
-   "id": "76e70b1810aa"
-  },
-  {
-   "author": "Ashley（艾雪莉）",
-   "source": "Ashley-期权",
-   "timeCST": "2026-12-17 23:06",
-   "stance": "提示",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "SPY 1DTE calls一路分批止盈，涨到711阻力位后已全部卖出并提示小心；个人看法下一个点位看717，但这单已经结束，不要追高接力。",
-   "levelsSpy": "阻力711.00，下一目标717.00",
-   "id": "3ed9b77810cc"
-  },
-  {
-   "author": "tradeupk",
-   "source": "华尔街聚合·tradeupk期权",
-   "timeCST": "2026-12-17 23:05",
-   "stance": "偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "新开仓买入SPY 12/17到期713看涨期权@1.00，自标高风险；末日期权波动大，已涨后勿追高。",
-   "id": "b80059b9da7f"
   }
  ]
 }
