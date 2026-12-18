@@ -1,7 +1,18 @@
 {
- "updatedAt": "2026-12-18T19:28:32.994353+00:00",
+ "updatedAt": "2026-12-18T19:49:37.719583+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部·镜像",
+   "timeCST": "2026-12-19 03:39",
+   "stance": "观望偏空",
+   "tickers": [
+    "NET"
+   ],
+   "summary": "提示NET出现组合大空单，但该股已经跌了不少；未给新点位或跟空指令，低位不追。",
+   "id": "c9bebbbb40c9"
+  },
   {
    "author": "Livernomore",
    "source": "Liver会员俱乐部·镜像",
@@ -24,6 +35,17 @@
    ],
    "summary": "提醒不要预先猜下周走势，先看盘面确认再定剧本，无新点位。",
    "id": "e7dbf8753459"
+  },
+  {
+   "author": "Frank",
+   "source": "华尔街聚合 Frank",
+   "timeCST": "2026-12-19 03:02",
+   "stance": "观望",
+   "tickers": [
+    "MRNA"
+   ],
+   "summary": "Frank称已离场MRNA，并表示若价格上不了245就放弃该位置；未给新开仓点位。",
+   "id": "2f2b03ec842b"
   },
   {
    "author": "Frank",
@@ -585,31 +607,6 @@
    ],
    "summary": "enrich认为MRVL是当日最强势标的之一，其仓位涨幅约400%；这是已兑现大涨，不要尾盘追高。",
    "id": "dfdada55c575"
-  },
-  {
-   "author": "顺哥",
-   "source": "华尔街聚合·顺哥禁言区",
-   "timeCST": "2026-12-18 02:14",
-   "stance": "观望偏多",
-   "tickers": [
-    "QQQ",
-    "VOO",
-    "SOXX"
-   ],
-   "summary": "纳指重回24000视为修复信号，本周站稳则内部修复扩大；个股反弹了结，回调买宽基与半导体ETF。",
-   "id": "55bb42ce308c"
-  },
-  {
-   "author": "美股信息网 APP",
-   "source": "Ashley-期权",
-   "timeCST": "2026-12-18 02:04",
-   "stance": "提示",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "Ashley频道SPY已接近717目标位，708 Call较2.70入场涨幅约250%；这是已兑现的大涨单，717附近不追高接力。",
-   "levelsSpy": "SPY目标717，图中约717.23",
-   "id": "3dd8a0de8829"
   }
  ]
 }
