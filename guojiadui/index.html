@@ -1,145 +1,270 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>狗狗队</title>
-<link rel="stylesheet" href="styles.css?v=20261215l">
-</head>
-<body>
-<main class="wrap">
-  <header>
-    <h1>狗狗队</h1>
-    <p class="sub">在不在场 · 核心宽基 ETF 份额 + 五盏灯 + 美股联动 + 市场温度计</p>
-    <p style="margin:12px 0;padding:12px 14px;border:2px solid #e5484d;border-radius:12px;background:rgba(229,72,77,.14);color:#ffd7d7;font-weight:700;line-height:1.6">⚠️ 风险提示：本站只是公开数据与观点摘要的整理展示，不构成投资建议，不喊单、不承诺收益。市场有风险，跟随任何观点交易都可能亏损，请独立判断、自担风险，不要借钱或重仓交易。</p>
-    <div class="bar">
-      <button id="refreshBtn" type="button">⟳ 刷新数据</button>
-      <label class="auto"><input type="checkbox" id="autoChk" checked> 自动刷新</label>
-      <span id="updatedAt" class="muted">还没拉数据</span>
-    </div>
-    <p id="modeBanner" class="banner" hidden></p>
-    <p id="errorBox" class="error" hidden></p>
-  </header>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>狗狗队 · ETF 数据观察</title><style>:root{color-scheme:dark;--line:#28394d;--ink:#f0f5fc;--muted:#acbfd4;--accent:#85e2d3}
+*{box-sizing:border-box}
+body{margin:0;background:#09111d;color:var(--ink);font:15px/1.65 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1160px,94%);margin:36px auto 65px}
+header,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.brand,em,a,output{color:var(--accent)}
+.brand{font-weight:650;letter-spacing:.08em}
+h1,h2,h3{line-height:1.3;margin:0;letter-spacing:-.02em}h1{font-size:clamp(27px,4vw,40px);margin:8px 0}
+h2{font-size:22px}h3{font-size:25px;margin-top:18px}
+em{font-size:13px;font-style:normal;letter-spacing:0;font-weight:500;margin-left:10px;white-space:nowrap}
+button,nav a{border:1px solid #345166;border-radius:9px;padding:7px 15px;color:#d4eef9;background:#132638;cursor:pointer;font:inherit;text-decoration:none}
+button:hover,nav a:hover{border-color:var(--accent)}
+aside{background:#2a1c26;border-left:4px solid #fb8984;color:#ffdbd4;border-radius:6px;padding:13px 18px;margin:18px 0;font-weight:550}
+p,small,footer,.line span,.totals span,.lamp span{color:var(--muted)}
+p{margin:12px 0;font-size:14px}small{display:block;font-size:13px;margin-top:8px}
+nav{justify-content:flex-start;margin:16px 0 22px}nav a{font-size:14px}
+section{background:#101c2b;padding:24px;border:1px solid var(--line);border-radius:17px;margin:16px 0;min-width:0}
+.totals,.lamps,.pair,.split{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0}
+.totals>div,.lamp{background:#162739;border:1px solid #294056;border-radius:12px;padding:16px}
+strong{font-size:clamp(24px,3vw,32px);display:block;line-height:1.35;margin:8px 0 4px}
+.totals strong{color:#a7dfec}.scroll{overflow:auto;min-width:0;border-radius:9px}
+table{border-collapse:collapse;white-space:nowrap;text-align:right;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:11px 9px}
+th{font-weight:500;color:#bfd1e5;background:#192d41;font-size:13px}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#192d41}
+tr:hover{background:#1a2b41}
+details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;color:#a2cfff}
+.lamps{grid-template-columns:repeat(5,1fr)}.lamp strong{font-size:26px}.lamp small{margin-top:4px}
+.l红{color:#ff9490}.l绿{color:#7ee6b3}.l灰{color:#bac8da}.l缺数,#age{color:#ffd297}
+.split,.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pair section{margin:0}.pair strong{margin-top:20px}
+.pair .line{padding:9px 0;border-bottom:1px solid var(--line)}
+output{font-weight:650;font-size:16px}
+input,meter,svg{width:100%;display:block;margin-top:12px;accent-color:var(--accent)}
+svg{touch-action:pan-y}.pos{fill:#78adf3}.neg{fill:#efaf79}
+footer{font-size:13px;padding:10px}
+@media(max-width:900px){.lamps{grid-template-columns:repeat(3,1fr)}.split,.pair{grid-template-columns:1fr}}
+@media(max-width:640px){
+main{margin-top:18px}section{padding:15px}.totals{grid-template-columns:1fr;gap:7px}
+.totals>div{display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px 12px}
+.totals strong{grid-column:2;grid-row:1/3;margin:0;font-size:22px}.totals small{margin:0;font-size:12px}
+.totals span,output{font-size:13px}.lamps{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.lamp{padding:10px;font-size:14px}.lamp small{font-size:12px}th,td{font-size:12px;padding:9px 7px}nav a,button{font-size:13px;padding:6px 10px}
+aside{font-size:14px;padding:10px}h2{font-size:20px}.line span{font-size:12px}
+}
+@media(max-width:410px){td:first-child,th:first-child{position:static}}
+[hidden]{display:none!important}
+#filters{display:grid;align-items:end;gap:12px;grid-template-columns:1.25fr 1fr 1fr auto;margin:20px 0 8px}
+#filters label{min-width:0;font-size:13px;color:var(--muted)}
+#filters select,#filters input,#filters button{box-sizing:border-box;font:inherit;font-size:15px;color:var(--ink);background:#112439;border:1px solid #355371;border-radius:9px;padding:8px 10px;width:100%;height:44px;margin-top:5px}
+#filters select{cursor:pointer}
+#entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.post{display:flex;flex-direction:column;padding:17px 19px;background:#152639;border:1px solid #2a425a;border-radius:12px;overflow-wrap:anywhere}
+.post time{color:var(--muted);font-size:13px}
+.post p{font-size:15px;color:#e0eaf6;margin:10px 0 15px}
+.tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:auto}
+.tags em{margin:0 5px 0 0}
+.tags span{font-size:12px;padding:2px 7px;border-radius:4px;background:#213e59;color:#c7e6ff;font-weight:600}
+#postAge{color:#ffd297}
+#morePosts{display:block;margin:16px auto}
+.idx ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:5px;list-style:none;padding:0;color:var(--muted);font-size:14px}
+#option strong{margin-top:18px}
+#option .line{justify-content:flex-start;gap:25px}
+@media(max-width:720px){
+ #filters{grid-template-columns:1fr 1fr;gap:8px}
+ #entries{grid-template-columns:1fr}
+ .post{padding:13px}
+ #filters input,#filters select{font-size:16px}
+ .post time{font-size:12px}
+}
+#filters select{line-height:1.25;padding:0 10px}
+#filters input{line-height:1.25;padding:0 10px}
+#filters select,#filters input{font:16px Arial,"Noto Sans CJK SC",sans-serif}
+</style></head>
+<body><main>
+<header><div><span class="brand">狗狗队　/　ETF 数据观察</span><h1>宽基 ETF 份额日报</h1></div>
+<button id="reload">重新载入日报</button></header>
+<aside>⚠️ 风险提示：本站只是公开数据与观点摘要的整理展示，不构成投资建议，不喊单、不承诺收益。市场有风险，跟随任何观点交易都可能亏损，请独立判断、自担风险，不要借钱或重仓交易。</aside>
+<p>收盘快照 · 非实时　 快照整理于北京时间 2026-12-19 22:16　<span id="age" data-date="2026-12-18"></span></p>
+<nav><a href="#cn">份额</a><a href="#lights">五盏灯</a><a href="#history">历史</a><a href="#us">美股联动</a><a href="#option">期权</a><a href="#column">大佬专栏</a></nav>
+<section id="cn"><div class="line"><h2>六只 ETF 份额变化</h2><b>T = 2026-12-18 · 上海</b></div>
+<p>上交所清算后总份额。T 是数据所属交易日，本站将 T+1 定义为下一交易日复核，实际可查时间以交易所为准。页面时间不代表披露时间。</p>
+<div class="totals"><div><span>近 1 日 · 期末价折算</span><strong>+92.21</strong><small>基准 2026-12-17　亿元</small></div><div><span>近 3 日 · 期末价折算</span><strong>+150.94</strong><small>基准 2026-12-15　亿元</small></div><div><span>近 20 日 · 期末价折算</span><strong>+979.17</strong><small>基准 2026-11-20　亿元</small></div></div>
+<p>按 3 日折算值排序。金额为份额差 × T 日收盘价，无法识别交易主体，也不能直接代表二级市场净流入、实际申赎金额或基金净资产。</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">ETF 代码 / 跟踪指数</th><th scope="col">收盘 · 元</th><th scope="col">日涨跌</th><th scope="col">份额 · 亿份</th><th scope="col">3 日变化 · 亿份</th><th scope="col">1 日 · 亿元</th><th scope="col">3 日 · 亿元</th><th scope="col">20 日 · 亿元</th><th scope="col">估算成交 · 亿元</th></tr></thead><tbody><tr><td><b>510300</b>　沪深300</td><td>4.078</td><td>+0.22%</td><td>634.9009</td><td>+35.5770</td><td>+112.90</td><td>+145.08</td><td>+338.69</td><td>147.48</td></tr><tr><td><b>510050</b>　上证50</td><td>2.856</td><td>+0.53%</td><td>251.9167</td><td>+1.8540</td><td>+6.17</td><td>+5.30</td><td>+30.20</td><td>22.73</td></tr><tr><td><b>588000</b>　科创50</td><td>1.416</td><td>+0.00%</td><td>1059.8367</td><td>+1.9500</td><td>-0.68</td><td>+2.76</td><td>+33.35</td><td>67.62</td></tr><tr><td><b>510310</b>　沪深300 易方达</td><td>3.956</td><td>+0.10%</td><td>336.1294</td><td>+0.1350</td><td>-3.52</td><td>+0.53</td><td>+203.80</td><td>11.02</td></tr><tr><td><b>510500</b>　中证500</td><td>6.517</td><td>-1.03%</td><td>145.6897</td><td>+0.0640</td><td>-11.60</td><td>+0.42</td><td>+158.94</td><td>38.00</td></tr><tr><td><b>512100</b>　中证1000</td><td>2.500</td><td>-1.22%</td><td>325.6922</td><td>-1.2600</td><td>-11.05</td><td>-3.15</td><td>+214.20</td><td>36.61</td></tr></tbody></table></div><small>六只样本中有两只跟踪沪深 300。金额先汇总后四舍五入。成交额全部按成交手数 × 100 × 收盘价估算。</small>
+<details><summary>为什么多日金额与历史柱状图相加不同？</summary><p>相同区间按每天的份额差 × 当日收盘价逐日加总，单位为亿元。</p><b>1 日 +92.21　·　3 日 +151.15　·　20 日 +951.58</b>
+<p>上方卡片统一使用期末价格。基准是往前数 N 个交易日的收盘，之后有 N 次变化。基金份额拆分、合并等非申赎变动也会影响结果。</p></details></section>
+<section id="lights"><h2>五盏灯 <em>60 个交易日</em></h2><p>颜色只标示各项所在区间。灰色表示处于阈值之间，缺数单列。综合分重复使用前两项，各灯日期也可能不同，不做投票。</p>
+<div class="lamps"><div class="lamp"><span>价格位置</span><strong>26.49</strong>
+        <b class="l绿">● 绿灯</b>
+        <small>2026-12-18</small><small>≤40 绿　 ≥70 红</small></div><div class="lamp"><span>份额变动分位</span><strong>70.83</strong>
+        <b class="l绿">● 绿灯</b>
+        <small>2026-12-18</small><small>≤30 红　 ≥65 绿</small></div><div class="lamp"><span>综合分</span><strong>72.17</strong>
+        <b class="l绿">● 绿灯</b>
+        <small>2026-12-18</small><small>≤35 红　 ≥45 绿</small></div><div class="lamp"><span>成交额估算分位</span><strong>24.17</strong>
+        <b class="l灰">● 灰灯</b>
+        <small>2026-12-18</small><small>≤20 绿　 ≥80 红</small></div><div class="lamp"><span>融资余额分位</span><strong>30.83</strong>
+        <b class="l灰">● 灰灯</b>
+        <small>2026-12-17</small><small>≤20 绿　 ≥80 红</small></div></div><details><summary>逐灯查看计算依据</summary><p><b>价格位置</b>　六只各自计算（末日收盘 − 60 日最低）÷（60 日最高 − 60 日最低）× 100，再等权平均。未复权，除息等事件可影响位置。</p><p><b>份额变动分位</b>　单日按当日收盘折算，最新 +92.21 亿元。在 60 个交易日的同类数值中排名。</p><p><b>综合分</b>　（份额变动分位 ＋ 100 − 价格位置）÷ 2。前两项的衍生值，不是独立证据。</p><p><b>成交额估算分位</b>　六只的日成交手数 × 100 × 收盘价求和，取 5 日均值再排名。使用连续 64 日。最新均值 230.31 亿元。</p><p><b>融资余额分位</b>　东方财富 RPTA_RZRQ_LSHJ 表中 RZYE（融资余额）的分位，不是杠杆率。最新 22,039.83 亿元。</p></details><p>分位 =（低于当前值的天数 + 0.5 × 相等天数）÷ 60 × 100，含当日。用显示前的数值判断阈值。阈值为本站约定，未经预测验证。</p></section>
+<section id="history"><h2>收盘与每日份额折算值</h2><p class="legend">上图 · 510300 收盘价 3.959 – 4.613 元　 下图 · 六只单日折算值 ±588.83 亿元，蓝色为正、橙色为负</p>
+    <output id="tip" for="sel">2026-12-18　4.078 元　+92.21 亿元</output>
+    <svg viewBox="0 0 960 210" role="img" aria-label="六十个交易日的收盘价与每日份额折算值">
+    <path d="M0 78H960 M0 150H960" stroke="#446075" fill="none"/>
+    <polyline fill="none" stroke="#82e4d5" stroke-width="2.6" points="8,13.13 24,10.50 40,10.00 56,12.32 72,19.89 88,29.78 104,29.88 120,28.27 136,32.61 152,33.01 168,35.53 184,37.05 200,42.19 216,47.44 232,48.05 248,47.64 264,49.66 280,53.19 296,61.06 312,53.90 328,53.80 344,59.45 360,56.52 376,60.66 392,65.30 408,63.28 424,62.58 440,54.20 456,52.18 472,59.35 488,58.74 504,58.24 520,56.72 536,60.36 552,63.49 568,66.41 584,67.62 600,66.01 616,65.81 632,70.05 648,69.54 664,68.53 680,74.89 696,76.00 712,55.51 728,53.39 744,55.82 760,56.62 776,58.84 792,63.79 808,65.50 824,62.98 840,64.90 856,62.48 872,65.10 888,64.80 904,65.30 920,64.70 936,64.90 952,63.99"/>
+    <rect x="3" y="150.00" width="10" height="0.42" rx="2" class="neg"/><rect x="19" y="150.00" width="10" height="0.99" rx="2" class="neg"/><rect x="35" y="150.00" width="10" height="0.11" rx="2" class="neg"/><rect x="51" y="147.79" width="10" height="2.21" rx="2" class="pos"/><rect x="67" y="150.00" width="10" height="1.80" rx="2" class="neg"/><rect x="83" y="144.67" width="10" height="5.33" rx="2" class="pos"/><rect x="99" y="149.43" width="10" height="0.57" rx="2" class="pos"/><rect x="115" y="148.20" width="10" height="1.80" rx="2" class="pos"/><rect x="131" y="146.50" width="10" height="3.50" rx="2" class="pos"/><rect x="147" y="142.03" width="10" height="7.97" rx="2" class="pos"/><rect x="163" y="148.88" width="10" height="1.12" rx="2" class="pos"/><rect x="179" y="146.44" width="10" height="3.56" rx="2" class="pos"/><rect x="195" y="150.00" width="10" height="1.39" rx="2" class="neg"/><rect x="211" y="122.90" width="10" height="27.10" rx="2" class="pos"/><rect x="227" y="132.83" width="10" height="17.17" rx="2" class="pos"/><rect x="243" y="138.38" width="10" height="11.62" rx="2" class="pos"/><rect x="259" y="145.20" width="10" height="4.80" rx="2" class="pos"/><rect x="275" y="144.80" width="10" height="5.20" rx="2" class="pos"/><rect x="291" y="125.91" width="10" height="24.09" rx="2" class="pos"/><rect x="307" y="124.71" width="10" height="25.29" rx="2" class="pos"/><rect x="323" y="136.06" width="10" height="13.94" rx="2" class="pos"/><rect x="339" y="144.60" width="10" height="5.40" rx="2" class="pos"/><rect x="355" y="148.93" width="10" height="1.07" rx="2" class="pos"/><rect x="371" y="145.57" width="10" height="4.43" rx="2" class="pos"/><rect x="387" y="140.27" width="10" height="9.73" rx="2" class="pos"/><rect x="403" y="120.27" width="10" height="29.73" rx="2" class="pos"/><rect x="419" y="101.96" width="10" height="48.04" rx="2" class="pos"/><rect x="435" y="123.43" width="10" height="26.57" rx="2" class="pos"/><rect x="451" y="149.26" width="10" height="0.74" rx="2" class="pos"/><rect x="467" y="148.86" width="10" height="1.14" rx="2" class="pos"/><rect x="483" y="150.00" width="10" height="0.02" rx="2" class="neg"/><rect x="499" y="150.00" width="10" height="2.30" rx="2" class="neg"/><rect x="515" y="150.00" width="10" height="0.34" rx="2" class="neg"/><rect x="531" y="150.00" width="10" height="11.41" rx="2" class="neg"/><rect x="547" y="150.00" width="10" height="7.49" rx="2" class="neg"/><rect x="563" y="142.51" width="10" height="7.49" rx="2" class="pos"/><rect x="579" y="139.87" width="10" height="10.13" rx="2" class="pos"/><rect x="595" y="143.30" width="10" height="6.70" rx="2" class="pos"/><rect x="611" y="130.82" width="10" height="19.18" rx="2" class="pos"/><rect x="627" y="98.00" width="10" height="52.00" rx="2" class="pos"/><rect x="643" y="139.47" width="10" height="10.53" rx="2" class="pos"/><rect x="659" y="150.00" width="10" height="5.47" rx="2" class="neg"/><rect x="675" y="126.69" width="10" height="23.31" rx="2" class="pos"/><rect x="691" y="143.47" width="10" height="6.53" rx="2" class="pos"/><rect x="707" y="127.83" width="10" height="22.17" rx="2" class="pos"/><rect x="723" y="150.00" width="10" height="11.03" rx="2" class="neg"/><rect x="739" y="149.38" width="10" height="0.62" rx="2" class="pos"/><rect x="755" y="150.00" width="10" height="1.17" rx="2" class="neg"/><rect x="771" y="146.50" width="10" height="3.50" rx="2" class="pos"/><rect x="787" y="136.64" width="10" height="13.36" rx="2" class="pos"/><rect x="803" y="143.33" width="10" height="6.67" rx="2" class="pos"/><rect x="819" y="149.71" width="10" height="0.29" rx="2" class="pos"/><rect x="835" y="150.00" width="10" height="6.40" rx="2" class="neg"/><rect x="851" y="147.13" width="10" height="2.87" rx="2" class="pos"/><rect x="867" y="146.39" width="10" height="3.61" rx="2" class="pos"/><rect x="883" y="150.00" width="10" height="0.00" rx="2" class="neg"/><rect x="899" y="148.70" width="10" height="1.30" rx="2" class="pos"/><rect x="915" y="146.45" width="10" height="3.55" rx="2" class="pos"/><rect x="931" y="148.35" width="10" height="1.65" rx="2" class="pos"/><rect x="947" y="141.86" width="10" height="8.14" rx="2" class="pos"/><path id="cursor" d="M952 0V210" stroke="#fff" stroke-dasharray="3 4"/><rect x="0" y="0" width="16" height="210" fill="transparent" data-i="0" data-tip="2026-09-18　4.582 元　-4.78 亿元"/><rect x="16" y="0" width="16" height="210" fill="transparent" data-i="1" data-tip="2026-09-21　4.608 元　-11.19 亿元"/><rect x="32" y="0" width="16" height="210" fill="transparent" data-i="2" data-tip="2026-09-22　4.613 元　-1.28 亿元"/><rect x="48" y="0" width="16" height="210" fill="transparent" data-i="3" data-tip="2026-09-23　4.590 元　+24.99 亿元"/><rect x="64" y="0" width="16" height="210" fill="transparent" data-i="4" data-tip="2026-09-24　4.515 元　-20.36 亿元"/><rect x="80" y="0" width="16" height="210" fill="transparent" data-i="5" data-tip="2026-09-28　4.417 元　+60.40 亿元"/><rect x="96" y="0" width="16" height="210" fill="transparent" data-i="6" data-tip="2026-09-29　4.416 元　+6.46 亿元"/><rect x="112" y="0" width="16" height="210" fill="transparent" data-i="7" data-tip="2026-09-30　4.432 元　+20.41 亿元"/><rect x="128" y="0" width="16" height="210" fill="transparent" data-i="8" data-tip="2026-10-08　4.389 元　+39.68 亿元"/><rect x="144" y="0" width="16" height="210" fill="transparent" data-i="9" data-tip="2026-10-09　4.385 元　+90.22 亿元"/><rect x="160" y="0" width="16" height="210" fill="transparent" data-i="10" data-tip="2026-10-12　4.360 元　+12.70 亿元"/><rect x="176" y="0" width="16" height="210" fill="transparent" data-i="11" data-tip="2026-10-13　4.345 元　+40.34 亿元"/><rect x="192" y="0" width="16" height="210" fill="transparent" data-i="12" data-tip="2026-10-14　4.294 元　-15.79 亿元"/><rect x="208" y="0" width="16" height="210" fill="transparent" data-i="13" data-tip="2026-10-15　4.242 元　+306.83 亿元"/><rect x="224" y="0" width="16" height="210" fill="transparent" data-i="14" data-tip="2026-10-16　4.236 元　+194.37 亿元"/><rect x="240" y="0" width="16" height="210" fill="transparent" data-i="15" data-tip="2026-10-19　4.240 元　+131.63 亿元"/><rect x="256" y="0" width="16" height="210" fill="transparent" data-i="16" data-tip="2026-10-20　4.220 元　+54.38 亿元"/><rect x="272" y="0" width="16" height="210" fill="transparent" data-i="17" data-tip="2026-10-21　4.185 元　+58.87 亿元"/><rect x="288" y="0" width="16" height="210" fill="transparent" data-i="18" data-tip="2026-10-22　4.107 元　+272.83 亿元"/><rect x="304" y="0" width="16" height="210" fill="transparent" data-i="19" data-tip="2026-10-23　4.178 元　+286.32 亿元"/><rect x="320" y="0" width="16" height="210" fill="transparent" data-i="20" data-tip="2026-10-26　4.179 元　+157.82 亿元"/><rect x="336" y="0" width="16" height="210" fill="transparent" data-i="21" data-tip="2026-10-27　4.123 元　+61.13 亿元"/><rect x="352" y="0" width="16" height="210" fill="transparent" data-i="22" data-tip="2026-10-28　4.152 元　+12.09 亿元"/><rect x="368" y="0" width="16" height="210" fill="transparent" data-i="23" data-tip="2026-10-29　4.111 元　+50.21 亿元"/><rect x="384" y="0" width="16" height="210" fill="transparent" data-i="24" data-tip="2026-10-30　4.065 元　+110.16 亿元"/><rect x="400" y="0" width="16" height="210" fill="transparent" data-i="25" data-tip="2026-11-02　4.085 元　+336.62 亿元"/><rect x="416" y="0" width="16" height="210" fill="transparent" data-i="26" data-tip="2026-11-03　4.092 元　+543.99 亿元"/><rect x="432" y="0" width="16" height="210" fill="transparent" data-i="27" data-tip="2026-11-04　4.175 元　+300.89 亿元"/><rect x="448" y="0" width="16" height="210" fill="transparent" data-i="28" data-tip="2026-11-05　4.195 元　+8.35 亿元"/><rect x="464" y="0" width="16" height="210" fill="transparent" data-i="29" data-tip="2026-11-06　4.124 元　+12.88 亿元"/><rect x="480" y="0" width="16" height="210" fill="transparent" data-i="30" data-tip="2026-11-09　4.130 元　-0.28 亿元"/><rect x="496" y="0" width="16" height="210" fill="transparent" data-i="31" data-tip="2026-11-10　4.135 元　-26.00 亿元"/><rect x="512" y="0" width="16" height="210" fill="transparent" data-i="32" data-tip="2026-11-11　4.150 元　-3.87 亿元"/><rect x="528" y="0" width="16" height="210" fill="transparent" data-i="33" data-tip="2026-11-12　4.114 元　-129.16 亿元"/><rect x="544" y="0" width="16" height="210" fill="transparent" data-i="34" data-tip="2026-11-13　4.083 元　-84.78 亿元"/><rect x="560" y="0" width="16" height="210" fill="transparent" data-i="35" data-tip="2026-11-16　4.054 元　+84.82 亿元"/><rect x="576" y="0" width="16" height="210" fill="transparent" data-i="36" data-tip="2026-11-17　4.042 元　+114.69 亿元"/><rect x="592" y="0" width="16" height="210" fill="transparent" data-i="37" data-tip="2026-11-18　4.058 元　+75.82 亿元"/><rect x="608" y="0" width="16" height="210" fill="transparent" data-i="38" data-tip="2026-11-19　4.060 元　+217.22 亿元"/><rect x="624" y="0" width="16" height="210" fill="transparent" data-i="39" data-tip="2026-11-20　4.018 元　+588.83 亿元"/><rect x="640" y="0" width="16" height="210" fill="transparent" data-i="40" data-tip="2026-11-23　4.023 元　+119.25 亿元"/><rect x="656" y="0" width="16" height="210" fill="transparent" data-i="41" data-tip="2026-11-24　4.033 元　-61.95 亿元"/><rect x="672" y="0" width="16" height="210" fill="transparent" data-i="42" data-tip="2026-11-25　3.970 元　+263.94 亿元"/><rect x="688" y="0" width="16" height="210" fill="transparent" data-i="43" data-tip="2026-11-26　3.959 元　+73.99 亿元"/><rect x="704" y="0" width="16" height="210" fill="transparent" data-i="44" data-tip="2026-11-27　4.162 元　+251.07 亿元"/><rect x="720" y="0" width="16" height="210" fill="transparent" data-i="45" data-tip="2026-11-30　4.183 元　-124.88 亿元"/><rect x="736" y="0" width="16" height="210" fill="transparent" data-i="46" data-tip="2026-12-01　4.159 元　+7.08 亿元"/><rect x="752" y="0" width="16" height="210" fill="transparent" data-i="47" data-tip="2026-12-02　4.151 元　-13.20 亿元"/><rect x="768" y="0" width="16" height="210" fill="transparent" data-i="48" data-tip="2026-12-03　4.129 元　+39.60 亿元"/><rect x="784" y="0" width="16" height="210" fill="transparent" data-i="49" data-tip="2026-12-04　4.080 元　+151.23 亿元"/><rect x="800" y="0" width="16" height="210" fill="transparent" data-i="50" data-tip="2026-12-07　4.063 元　+75.50 亿元"/><rect x="816" y="0" width="16" height="210" fill="transparent" data-i="51" data-tip="2026-12-08　4.088 元　+3.26 亿元"/><rect x="832" y="0" width="16" height="210" fill="transparent" data-i="52" data-tip="2026-12-09　4.069 元　-72.45 亿元"/><rect x="848" y="0" width="16" height="210" fill="transparent" data-i="53" data-tip="2026-12-10　4.093 元　+32.45 亿元"/><rect x="864" y="0" width="16" height="210" fill="transparent" data-i="54" data-tip="2026-12-11　4.067 元　+40.89 亿元"/><rect x="880" y="0" width="16" height="210" fill="transparent" data-i="55" data-tip="2026-12-14　4.070 元　-0.02 亿元"/><rect x="896" y="0" width="16" height="210" fill="transparent" data-i="56" data-tip="2026-12-15　4.065 元　+14.68 亿元"/><rect x="912" y="0" width="16" height="210" fill="transparent" data-i="57" data-tip="2026-12-16　4.071 元　+40.23 亿元"/><rect x="928" y="0" width="16" height="210" fill="transparent" data-i="58" data-tip="2026-12-17　4.069 元　+18.71 亿元"/><rect x="944" y="0" width="16" height="210" fill="transparent" data-i="59" data-tip="2026-12-18　4.078 元　+92.21 亿元"/></svg>
+    <input id="sel" aria-label="历史日期" type="range" min="0" max="59" value="59">
+    <div class="line"><span>2026-09-18</span><span>滑动查看单日</span><span>2026-12-18</span></div></section>
+<section id="us"><h2>美股联动 <em>收盘后对照</em></h2>
+<div class="split"><div><p>A 股 2026-12-17 → 2026-12-18 · 上海</p><b>六只等权 -0.23%　 /　 美股四只等权 +0.85%</b><h3>方向相反</h3><p>合成分 +15　温度 57.5 / 100</p><meter min="0" max="100" value="57.5" aria-label="温度"></meter><div class="line"><span>0</span><span>50</span><span>100</span></div></div><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">美股 ETF</th><th scope="col">基准日 ET</th><th scope="col">收盘日 ET</th><th scope="col">美元</th><th scope="col">日涨跌</th></tr></thead><tbody><tr><td>SPY</td><td>2026-12-17</td><td>2026-12-18</td><td>727.39</td><td>+1.15%</td></tr><tr><td>QQQ</td><td>2026-12-17</td><td>2026-12-18</td><td>677.90</td><td>+1.57%</td></tr><tr><td>IWM</td><td>2026-12-17</td><td>2026-12-18</td><td>266.81</td><td>+0.71%</td></tr><tr><td>SOXX</td><td>2026-12-17</td><td>2026-12-18</td><td>148.74</td><td>-0.03%</td></tr></tbody></table></div></div>
+<p>按各地交易日的不复权收盘价计算，未计分红。仅在两端起止日期均相同时合成。美股收盘晚于同日 A 股收盘，不能用于当时判断。该分数不是相关系数或预测概率。</p>
+<details><summary>温度如何计算？</summary><p>每组取平均涨跌幅的百分点数，限制在 −2 至 +2，各乘 25，两项相加后取整。温度 =（合成分 + 100）÷ 2。方向只看两个均值的正负。</p></details></section>
+<section id="option"><h2>期权策略区 <em>标的复盘</em></h2><strong>714.69 – 719.65</strong><p>2026-12-18 美东时间 · SPY · 美元</p><div class="line">区间宽度 <b>4.96 美元</b></div>
+<p>取 SPY 自身 09:30 至 09:59 的 30 根一分钟线最高与最低价，按分钟起点标记。仅展示标的历史波动，未包含期权报价、成交或收益。</p></section>
+<section id="column"><h2>大佬专栏 <em>历史观点与话题</em></h2>
+<p>原站归档 · 北京时间 2026-12-18 02:58 至 <time id="lastPost" datetime="2026-12-19T05:08+08:00">2026-12-19 05:08</time>　
+<span id="postAge"></span></p>
+<p>38 条话题简述 · 12 条仅列时间 · 8 个署名或渠道。简述由本站根据当时的公开记录整理，未核对原话。代码沿用历史记录，部分简称可能有歧义。条数不代表独立人数或市场共识。</p>
+<div id="filters" hidden>
+<label>作者或渠道<select id="author"><option value="">全部来源</option><option value="Ashley（艾雪莉）">Ashley（艾雪莉） · 12</option><option value="Frank">Frank · 8</option><option value="enrich">enrich · 8</option><option value="顺哥">顺哥 · 2</option><option value="yekoi">yekoi · 3</option><option value="tradeupk">tradeupk · 2</option><option value="美股信息网 APP">美股信息网 APP · 3</option><option value="Livernomore">Livernomore · 12</option></select></label>
+<label>话题<select id="topic"><option value="">全部话题</option><option value="市场观察">市场观察</option><option value="个股跟踪">个股跟踪</option><option value="期权观察">期权观察</option><option value="波动分析">波动分析</option><option value="风险事件">风险事件</option><option value="来源索引">来源索引</option></select></label>
+<label>标的代码<input id="ticker" type="search" placeholder="例如 SPY" maxlength="10" autocomplete="off"></label>
+<button type="button" id="clearFilters">重置</button></div>
+<p id="count" role="status"></p>
+<div id="entries"><article class="post" data-author="Ashley（艾雪莉）" data-topic="期权观察" data-tickers="FTNT">
+<div class="line"><b>Ashley（艾雪莉）</b><time datetime="2026-12-19T04:52+08:00">2026-12-19 04:52</time></div>
+<p>讨论 FTNT 跨年合约的期限，原记录中的日期有过修订。</p><div class="tags"><em>期权观察</em><span>FTNT</span></div></article><article class="post" data-author="enrich" data-topic="个股跟踪" data-tickers="RKLB">
+<div class="line"><b>enrich</b><time datetime="2026-12-19T04:40+08:00">2026-12-19 04:40</time></div>
+<p>再次提到 RKLB 的强势表现，延续此前的个股跟踪。</p><div class="tags"><em>个股跟踪</em><span>RKLB</span></div></article><article class="post" data-author="enrich" data-topic="个股跟踪" data-tickers="RKLB">
+<div class="line"><b>enrich</b><time datetime="2026-12-19T04:08+08:00">2026-12-19 04:08</time></div>
+<p>关注 RKLB 当日相对强势能否延续至下一周。</p><div class="tags"><em>个股跟踪</em><span>RKLB</span></div></article><article class="post" data-author="Frank" data-topic="个股跟踪" data-tickers="MRNA">
+<div class="line"><b>Frank</b><time datetime="2026-12-19T03:02+08:00">2026-12-19 03:02</time></div>
+<p>MRNA 的讨论集中在股价能否持续站稳前期关注区域。</p><div class="tags"><em>个股跟踪</em><span>MRNA</span></div></article><article class="post" data-author="Frank" data-topic="市场观察" data-tickers="ANT HD LEN QQQ">
+<div class="line"><b>Frank</b><time datetime="2026-12-19T02:50+08:00">2026-12-19 02:50</time></div>
+<p>讨论指数纳入事件的影响，以及房屋相关个股财报后的表现。</p><div class="tags"><em>市场观察</em><span>ANT</span><span>HD</span><span>LEN</span><span>QQQ</span></div></article><article class="post" data-author="Ashley（艾雪莉）" data-topic="市场观察" data-tickers="SPY">
+<div class="line"><b>Ashley（艾雪莉）</b><time datetime="2026-12-19T02:28+08:00">2026-12-19 02:28</time></div>
+<p>对 SPY 五分钟形态的解读偏谨慎，认为尾盘波动风险较高。</p><div class="tags"><em>市场观察</em><span>SPY</span></div></article><article class="post" data-author="Ashley（艾雪莉）" data-topic="期权观察" data-tickers="AMAT">
+<div class="line"><b>Ashley（艾雪莉）</b><time datetime="2026-12-19T02:13+08:00">2026-12-19 02:13</time></div>
+<p>更新 AMAT 临近到期合约的波动情况。</p><div class="tags"><em>期权观察</em><span>AMAT</span></div></article><article class="post" data-author="enrich" data-topic="个股跟踪" data-tickers="RKLB">
+<div class="line"><b>enrich</b><time datetime="2026-12-19T02:05+08:00">2026-12-19 02:05</time></div>
+<p>回顾 RKLB 当日表现及相关短期期权的变化。</p><div class="tags"><em>个股跟踪</em><span>RKLB</span></div></article><article class="post" data-author="enrich" data-topic="市场观察" data-tickers="SPY">
+<div class="line"><b>enrich</b><time datetime="2026-12-19T01:44+08:00">2026-12-19 01:44</time></div>
+<p>回看 SPY 盘中走势与此前图表标记的关系，文字没有具体数值。</p><div class="tags"><em>市场观察</em><span>SPY</span></div></article><article class="post" data-author="Ashley（艾雪莉）" data-topic="期权观察" data-tickers="AMAT">
+<div class="line"><b>Ashley（艾雪莉）</b><time datetime="2026-12-19T01:25+08:00">2026-12-19 01:25</time></div>
+<p>讨论 AMAT 短期限合约的风险。</p><div class="tags"><em>期权观察</em><span>AMAT</span></div></article><article class="post" data-author="Frank" data-topic="波动分析" data-tickers="CMG VIX">
+<div class="line"><b>Frank</b><time datetime="2026-12-19T01:13+08:00">2026-12-19 01:13</time></div>
+<p>讨论低波动率环境中的期权凸性，以及医疗板块与 CMG 的表现。</p><div class="tags"><em>波动分析</em><span>CMG</span><span>VIX</span></div></article><article class="post" data-author="Frank" data-topic="波动分析" data-tickers="QQQ SPX VIX">
+<div class="line"><b>Frank</b><time datetime="2026-12-19T00:57+08:00">2026-12-19 00:57</time></div>
+<p>将指数波动与 Gamma、Vanna 效应联系起来，同时注意到 VIX 回落放缓。</p><div class="tags"><em>波动分析</em><span>QQQ</span><span>SPX</span><span>VIX</span></div></article><article class="post" data-author="tradeupk" data-topic="期权观察" data-tickers="SPY">
+<div class="line"><b>tradeupk</b><time datetime="2026-12-19T00:53+08:00">2026-12-19 00:53</time></div>
+<p>更新 SPY 当日到期合约的日内价格变化。</p><div class="tags"><em>期权观察</em><span>SPY</span></div></article><article class="post" data-author="Ashley（艾雪莉）" data-topic="期权观察" data-tickers="SPY">
+<div class="line"><b>Ashley（艾雪莉）</b><time datetime="2026-12-19T00:49+08:00">2026-12-19 00:49</time></div>
+<p>对照 SPY 当日到期和次日到期两类合约。</p><div class="tags"><em>期权观察</em><span>SPY</span></div></article><article class="post" data-author="Ashley（艾雪莉）" data-topic="期权观察" data-tickers="FTNT SPY">
+<div class="line"><b>Ashley（艾雪莉）</b><time datetime="2026-12-19T00:12+08:00">2026-12-19 00:12</time></div>
+<p>同一条记录涉及 FTNT 周度合约与 SPY 日内合约。</p><div class="tags"><em>期权观察</em><span>FTNT</span><span>SPY</span></div></article><article class="post" data-author="Ashley（艾雪莉）" data-topic="期权观察" data-tickers="FTNT SPY">
+<div class="line"><b>Ashley（艾雪莉）</b><time datetime="2026-12-19T00:06+08:00">2026-12-19 00:06</time></div>
+<p>回顾 SPY 与 FTNT 相关合约的盘中变化。</p><div class="tags"><em>期权观察</em><span>FTNT</span><span>SPY</span></div></article><article class="post" data-author="Frank" data-topic="市场观察" data-tickers="LLY VIX">
+<div class="line"><b>Frank</b><time datetime="2026-12-19T00:02+08:00">2026-12-19 00:02</time></div>
+<p>关注指数上行时 VIX 的回落，以及 LLY 的反弹表现。</p><div class="tags"><em>市场观察</em><span>LLY</span><span>VIX</span></div></article><article class="post" data-author="Ashley（艾雪莉）" data-topic="期权观察" data-tickers="FTNT PANW SPY">
+<div class="line"><b>Ashley（艾雪莉）</b><time datetime="2026-12-18T23:50+08:00">2026-12-18 23:50</time></div>
+<p>回看 SPY、PANW 与 FTNT 的期权表现，涉及不同期限。</p><div class="tags"><em>期权观察</em><span>FTNT</span><span>PANW</span><span>SPY</span></div></article><article class="post" data-author="tradeupk" data-topic="期权观察" data-tickers="SPY">
+<div class="line"><b>tradeupk</b><time datetime="2026-12-18T23:49+08:00">2026-12-18 23:49</time></div>
+<p>记录 SPY 短期限合约盘中波动。</p><div class="tags"><em>期权观察</em><span>SPY</span></div></article><article class="post" data-author="Frank" data-topic="波动分析" data-tickers="LLY SPY VIX">
+<div class="line"><b>Frank</b><time datetime="2026-12-18T23:47+08:00">2026-12-18 23:47</time></div>
+<p>将盘中指数走强与 VIX 回落、Vanna 效应联系起来，同时关注 LLY。</p><div class="tags"><em>波动分析</em><span>LLY</span><span>SPY</span><span>VIX</span></div></article><article class="post" data-author="Frank" data-topic="个股跟踪" data-tickers="CRWD LLY SNOW SPX">
+<div class="line"><b>Frank</b><time datetime="2026-12-18T23:32+08:00">2026-12-18 23:32</time></div>
+<p>回顾指数与 LLY 的表现，并提及软件股 SNOW 和 CRWD。</p><div class="tags"><em>个股跟踪</em><span>CRWD</span><span>LLY</span><span>SNOW</span><span>SPX</span></div></article><article class="post" data-author="Ashley（艾雪莉）" data-topic="个股跟踪" data-tickers="PLTR">
+<div class="line"><b>Ashley（艾雪莉）</b><time datetime="2026-12-18T23:28+08:00">2026-12-18 23:28</time></div>
+<p>注意到 PLTR 的盘中异动。后续未点名的更新无法确认归属。</p><div class="tags"><em>个股跟踪</em><span>PLTR</span></div></article><article class="post" data-author="enrich" data-topic="期权观察" data-tickers="RKLB">
+<div class="line"><b>enrich</b><time datetime="2026-12-18T23:12+08:00">2026-12-18 23:12</time></div>
+<p>关注 RKLB 短期限期权。</p><div class="tags"><em>期权观察</em><span>RKLB</span></div></article><article class="post" data-author="Ashley（艾雪莉）" data-topic="市场观察" data-tickers="SPY">
+<div class="line"><b>Ashley（艾雪莉）</b><time datetime="2026-12-18T22:56+08:00">2026-12-18 22:56</time></div>
+<p>当时对 SPY 上行动能的延续持乐观看法。</p><div class="tags"><em>市场观察</em><span>SPY</span></div></article><article class="post" data-author="Ashley（艾雪莉）" data-topic="期权观察" data-tickers="SPY">
+<div class="line"><b>Ashley（艾雪莉）</b><time datetime="2026-12-18T22:46+08:00">2026-12-18 22:46</time></div>
+<p>当日到期的 SPY 合约是讨论重点，后续未指明合约的内容未合并。</p><div class="tags"><em>期权观察</em><span>SPY</span></div></article><article class="post" data-author="Ashley（艾雪莉）" data-topic="期权观察" data-tickers="FTNT">
+<div class="line"><b>Ashley（艾雪莉）</b><time datetime="2026-12-18T22:43+08:00">2026-12-18 22:43</time></div>
+<p>指出 FTNT 周度合约的风险较高。</p><div class="tags"><em>期权观察</em><span>FTNT</span></div></article><article class="post" data-author="Frank" data-topic="市场观察" data-tickers="AAPL ANT CRWV QQQ">
+<div class="line"><b>Frank</b><time datetime="2026-12-18T22:28+08:00">2026-12-18 22:28</time></div>
+<p>对个股尾盘表现的看法偏谨慎，提及 CRWV、AAPL 和指数 ETF。</p><div class="tags"><em>市场观察</em><span>AAPL</span><span>ANT</span><span>CRWV</span><span>QQQ</span></div></article><article class="post" data-author="顺哥" data-topic="市场观察" data-tickers="QQQ SOXX SPY VOO">
+<div class="line"><b>顺哥</b><time datetime="2026-12-18T22:25+08:00">2026-12-18 22:25</time></div>
+<p>观察到市场内部有所修复，仍认为震荡可能延续。</p><div class="tags"><em>市场观察</em><span>QQQ</span><span>SOXX</span><span>SPY</span><span>VOO</span></div></article><article class="post" data-author="enrich" data-topic="市场观察" data-tickers="SPY">
+<div class="line"><b>enrich</b><time datetime="2026-12-18T22:12+08:00">2026-12-18 22:12</time></div>
+<p>发布了 SPY 日内技术图表，归档仅记录讨论主题。</p><div class="tags"><em>市场观察</em><span>SPY</span></div></article><article class="post" data-author="yekoi" data-topic="个股跟踪" data-tickers="ANT">
+<div class="line"><b>yekoi</b><time datetime="2026-12-18T21:16+08:00">2026-12-18 21:16</time></div>
+<p>围绕 ANT 的反弹形态和四小时均线进行复盘。</p><div class="tags"><em>个股跟踪</em><span>ANT</span></div></article><article class="post" data-author="enrich" data-topic="个股跟踪" data-tickers="AVGO META MRVL PLTR RKLB SPCX">
+<div class="line"><b>enrich</b><time datetime="2026-12-18T13:59+08:00">2026-12-18 13:59</time></div>
+<p>列出当日关注的多只科技股，并回顾 MRVL 的表现。</p><div class="tags"><em>个股跟踪</em><span>AVGO</span><span>META</span><span>MRVL</span><span>PLTR</span><span>RKLB</span><span>SPCX</span></div></article><article class="post" data-author="yekoi" data-topic="个股跟踪" data-tickers="ANT">
+<div class="line"><b>yekoi</b><time datetime="2026-12-18T11:00+08:00">2026-12-18 11:00</time></div>
+<p>更新对 ANT 的偏弱看法。</p><div class="tags"><em>个股跟踪</em><span>ANT</span></div></article><article class="post" data-author="yekoi" data-topic="个股跟踪" data-tickers="AMZN META SPCX TSLA">
+<div class="line"><b>yekoi</b><time datetime="2026-12-18T09:39+08:00">2026-12-18 09:39</time></div>
+<p>对 AMZN、META、TSLA 等标的持谨慎看法。</p><div class="tags"><em>个股跟踪</em><span>AMZN</span><span>META</span><span>SPCX</span><span>TSLA</span></div></article><article class="post" data-author="美股信息网 APP" data-topic="期权观察" data-tickers="ANET">
+<div class="line"><b>美股信息网 APP</b><time datetime="2026-12-18T04:24+08:00">2026-12-18 04:24</time></div>
+<p>回顾 ANET 同一到期周内不同合约的表现。</p><div class="tags"><em>期权观察</em><span>ANET</span></div></article><article class="post" data-author="美股信息网 APP" data-topic="期权观察" data-tickers="SNDK">
+<div class="line"><b>美股信息网 APP</b><time datetime="2026-12-18T04:15+08:00">2026-12-18 04:15</time></div>
+<p>关注 SNDK 合约的权利金水平。</p><div class="tags"><em>期权观察</em><span>SNDK</span></div></article><article class="post" data-author="美股信息网 APP" data-topic="期权观察" data-tickers="SPY">
+<div class="line"><b>美股信息网 APP</b><time datetime="2026-12-18T03:45+08:00">2026-12-18 03:45</time></div>
+<p>回顾 SPY 当日到期合约在短时间内的价格变化。</p><div class="tags"><em>期权观察</em><span>SPY</span></div></article><article class="post" data-author="enrich" data-topic="风险事件" data-tickers="MU">
+<div class="line"><b>enrich</b><time datetime="2026-12-18T03:13+08:00">2026-12-18 03:13</time></div>
+<p>讨论 MU 财报临近时的隔夜波动风险。</p><div class="tags"><em>风险事件</em><span>MU</span></div></article><article class="post" data-author="顺哥" data-topic="市场观察" data-tickers="QQQ SOXX VOO">
+<div class="line"><b>顺哥</b><time datetime="2026-12-18T02:58+08:00">2026-12-18 02:58</time></div>
+<p>观察到部分修复迹象，讨论 QQQ 与其他宽基 ETF 的表现。</p><div class="tags"><em>市场观察</em><span>QQQ</span><span>SOXX</span><span>VOO</span></div></article></div>
+<button id="morePosts" type="button" hidden>显示更多</button>
+<details class="idx" data-author="Livernomore" data-topic="来源索引" data-size="12">
+<summary>Livernomore · 12 条来源索引</summary><p>仅列归档时间，未转载受限内容。</p><ul><li>2026-12-19 05:08</li><li>2026-12-19 03:39</li><li>2026-12-19 03:09</li><li>2026-12-19 03:08</li><li>2026-12-19 01:52</li><li>2026-12-19 01:24</li><li>2026-12-19 00:38</li><li>2026-12-19 00:03</li><li>2026-12-18 23:56</li><li>2026-12-18 23:21</li><li>2026-12-18 22:47</li><li>2026-12-18 22:23</li></ul></details><p>历史观点仅供复盘，可能已经变化。本站不验证个人交易结果，不提供操作建议。</p></section>
+<footer>数据来源　<a href="https://www.sse.com.cn/assortment/fund/list/etfinfo/scale/">上交所 ETF 规模</a> · 腾讯证券日线（价格、成交手数） · 东方财富数据中心（融资余额） · Yahoo Finance（美股日线及分钟线） · 本站专栏归档。数据可能延迟或修订。<p>仅供信息查阅，不构成投资建议。期权可能损失全部权利金。</p></footer></main><script>'use strict';
+const byId=id=>document.getElementById(id);
+const sel=byId('sel'), tips=document.querySelectorAll('[data-tip]');
+function show(i){
+  sel.value=i;
+  byId('tip').textContent=tips[i].dataset.tip;
+  sel.setAttribute('aria-valuetext',tips[i].dataset.tip);
+  byId('cursor').setAttribute('d','M'+(8+16*i)+' 0V210');
+}
+sel.oninput=()=>show(Number(sel.value));
+for(const tip of tips){
+  tip.onpointerenter=tip.onpointerdown=()=>show(Number(tip.dataset.i));
+}
+show(59);
+byId('reload').onclick=()=>location.reload();
+const age=byId('age');
+function elapsed(){
+  const days=Math.floor((Date.now()+8*3600000)/86400000)-Date.parse(age.dataset.date+'T00:00:00Z')/86400000;
+  age.textContent=days<0?'请核对设备日期':days>1?'历史快照 · 份额日距今 '+days+' 个自然日':'份额所属日 '+age.dataset.date;
+}
+elapsed();
+setInterval(elapsed,60000);
 
-
-  <div id="content">
-    <section class="card verdict">
-      <div class="label">第一结论</div>
-      <div id="verdictTitle" class="big">—</div>
-      <p id="alertBox" class="alertBox" hidden></p>
-      <p id="verdictDetail" class="muted"></p>
-    </section>
-
-    <section class="card">
-      <h2>国家队在买什么（核心 6 只明细）</h2>
-      <p id="buyingSummary" class="buyingSummary">正在算…</p>
-      <div id="buyingBox"></div>
-      <p class="muted small">按近3日净申赎从多到少排；正数=净申购（有人买入份额），负数=净赎回（有人卖出份额）。份额上交所披露、T+1，不能证明买卖方就是国家队。</p>
-    </section>
-
-    <section class="card">
-      <h2>核心 6 只宽基 ETF</h2>
-      <div class="tableWrap"><table id="etfTable">
-        <thead><tr><th>ETF</th><th>现价</th><th>涨跌</th><th>成交额</th><th>总份额</th><th>份额变化*</th></tr></thead>
-        <tbody></tbody>
-      </table></div>
-      <p class="muted small" id="shareNote">份额变化=近3日净申赎（上交所官方披露，T+1，每日自动更新）；总份额为披露份额。</p>
-    </section>
-
-    <section class="card">
-      <h2>五盏灯（60日分位）</h2>
-      <p id="lightsSummary" class="buyingSummary">正在算60日分位…</p>
-      <div id="lights" class="lights"></div>
-      <div id="lightDetail" class="lightDetail" hidden></div>
-      <p class="muted small">红=过热/高位风险，绿=冷清/低位机会，灰=中性或样本不足（与朋友站同语义）。点任意一盏灯看判定依据（算法·算式·原始数据·理由）。同色≥3盏才算共振。未回测。</p>
-    </section>
-
-    <section class="card">
-      <h2>历史走势（近60日）</h2>
-      <p class="muted small" id="histNote">柱=核心6只日净申赎（亿，红净申购/绿净赎回）；线=沪深300ETF 510300 收盘价。份额上交所披露T+1，点/摸图看某日数值。</p>
-      <canvas id="histChart" width="820" height="340" style="width:100%;height:auto;display:block"></canvas>
-      <p id="histTip" class="muted small">—</p>
-    </section>
-
-    <section class="card">
-      <h2>美股联动</h2>
-      <div class="tableWrap"><table id="usTable">
-        <thead><tr><th>标的</th><th>现价</th><th>涨跌</th></tr></thead>
-        <tbody></tbody>
-      </table></div>
-    </section>
-
-    <section class="card verdict">
-      <div class="label">市场温度计（中美共振）</div>
-      <div class="tempHead">
-        <div>
-          <div id="tempLabel" class="big">—</div>
-          <p id="tempDesc" class="muted"></p>
-        </div>
-        <div class="tempNum"><span id="tempValue">—</span><small>° / 100</small></div>
-      </div>
-      <div class="tempGauge" role="img" aria-label="市场温度计刻度，左冷右热">
-        <div id="tempMarker" class="tempMarker" hidden></div>
-      </div>
-      <div class="tempScale"><span>冰点<br>-40</span><span>偏冷<br>-15</span><span>温和<br>0</span><span>偏热<br>+15</span><span>火热<br>+40</span></div>
-      <div class="tempSub">
-        <div class="tempSubRow"><span>国内温度</span><div class="tempSubBar"><div id="tempDomesticFill" class="tempSubFill"></div></div><b id="tempDomestic">—</b></div>
-        <div class="tempSubRow"><span>美股温度</span><div class="tempSubBar"><div id="tempUsFill" class="tempSubFill"></div></div><b id="tempUs">—</b></div>
-      </div>
-      <p id="resonanceText"></p>
-      <p class="muted small">温度 =（中美共振分 + 100）÷ 2，共振分 -100 到 +100（国内 50 分 + 美股 50 分，价格实时刷新）。2020–2026 年回测无预测力，只看两边同步/情绪，<b>不是买卖信号</b>，不要据此开仓。</p>
-      <div id="resonanceScore" class="muted small">共振分 —</div>
-    </section>
-
-    <section class="card">
-      <h2>期权策略（SPY ORP + Livernomore 点位）</h2>
-      <p id="strategyStale" class="banner" hidden></p>
-      <div class="label muted">ORP 定版</div>
-      <div id="orpTitle" class="big">—</div>
-      <p id="orpDetail" class="muted"></p>
-      <div class="tableWrap"><table id="orpTable">
-        <thead><tr><th>定版分</th><th>Live 分</th><th>续航 fhATR</th><th>OR 高（SPY）</th><th>OR 低（SPY）</th><th>R（SPY）</th><th>最后一根K（美东）</th></tr></thead>
-        <tbody><tr><td colspan="7">暂无数据</td></tr></tbody>
-      </table></div>
-
-      <h2 style="margin-top:26px">今日信号（共振 / F）</h2>
-      <div class="tableWrap"><table id="signalTable">
-        <thead><tr><th>时间（美东）</th><th>信号</th><th>方向</th><th>入场参考（SPY）</th><th>R</th><th>定版/Live</th></tr></thead>
-        <tbody><tr><td colspan="6">暂无信号</td></tr></tbody>
-      </table></div>
-      <p class="muted small">信号只是提醒，下单前瞄一眼 TradingView SPY 图确认；+0.5R 先减半。本站不下单。</p>
-
-      <h2 style="margin-top:26px">Livernomore 点位（SPY）</h2>
-      <div id="liverBox" class="muted">暂无点位数据。</div>
-
-      <h2 style="margin-top:26px">纪律清单（今天勾完再开仓）</h2>
-      <div id="disciplineBox"></div>
-      <p id="strategySource" class="muted small"></p>
-    </section>
-
-    <section class="card">
-      <h2>大佬信息源（Discord 摘要）</h2>
-      <p id="feedStale" class="banner" hidden></p>
-      <p id="feedConsensus" class="muted"></p>
-      <div id="feedBox"><p class="muted">正在拉摘要…</p></div>
-      <p class="muted small" id="feedNote">美股盘中每5分钟抓取更新（Livernomore / PeloSwing / 华尔街聚合顺哥·Frank·enrich·yekoi 等）。这里是 AI 摘要、不是原文，有延迟，以原频道和 TradingView SPY 图为准；点位一律 SPY 口径。不构成投资建议，不跟单。</p>
-    </section>
-
-    <section class="card">
-      <h2>判定依据与口径</h2>
-      <p class="muted small">份额=交易所披露（T+1），净申赎=份额变化×价格，是真实锚定；盘中价格/成交额是腾讯行情实时刷新，量价方向只是估算，不等于申赎。估算与真实份额背离时结论降一级、只降不升；数据不可信时不出方向（BLOCKED）。单日份额流异常偏离（3σ）只标注、可能是事件驱动，不当趋势。份额变化不能证明买卖方就是国家队。</p>
-      <p class="muted small">五灯参考朋友站阈值：价格位置60日≥70高位/≤40低位、成交额与融资60日分位≥80过热/≤20冷清、同色灯≥3才算共振；历史攒够前对应灯保持灰色不编造。五灯已升级为60日分位口径并与朋友站统一语义：红=过热/高位风险、绿=冷清/低位机会；综合分为本站简化（份额分位与价格位置各半），非朋友站四层门控。</p>
-    </section>
-
-    <footer class="muted small">
-      <p id="sourceLine">数据源：腾讯行情（大A实时）+ 东方财富兜底，美股可能延迟，以交易所披露为准。</p>
-      <p>本页只是把公开数据摆出来看，不构成投资建议；份额变化不能证明买卖方就是国家队。</p>
-    </footer>
-  </div>
-
-</main>
-<script src="config.js?v=20261215l"></script>
-<script src="logic.js?v=20261215l"></script>
-<script src="app.js?v=20261215l"></script>
-</body>
-</html>
+if(byId('filters')){
+  const cards=Array.from(document.querySelectorAll('#entries .post'));
+  const indices=Array.from(document.querySelectorAll('#column .idx'));
+  const author=byId('author'), topic=byId('topic'), ticker=byId('ticker');
+  const batch=8, more=byId('morePosts');
+  let limit=batch;
+  function refreshPosts(){
+    const code=ticker.value.trim().toUpperCase();
+    function match(el){
+      const d=el.dataset;
+      return (!author.value||d.author===author.value) &&
+        (!topic.value||d.topic===topic.value) &&
+        (!code||(d.tickers||'').split(' ').includes(code));
+    }
+    let n=0, archived=0;
+    for(const el of cards){
+      const ok=match(el);
+      if(ok) n++;
+      el.hidden=!ok||n>limit;
+    }
+    for(const el of indices){
+      el.hidden=!match(el);
+      el.open=!el.hidden&&(author.value!==''||topic.value!=='');
+      if(!el.hidden) archived+=Number(el.dataset.size);
+    }
+    byId('count').textContent=(n||archived)?'显示 '+Math.min(n,limit)+' / '+n+' 条简述　·　'+archived+' 条来源索引':'没有符合条件的条目，请更换筛选条件。';
+    more.hidden=n<=limit;
+    more.textContent='再看 '+Math.min(batch,Math.max(0,n-limit))+' 条';
+  }
+  function filter(){limit=batch;refreshPosts();}
+  author.onchange=topic.onchange=ticker.oninput=filter;
+  byId('clearFilters').onclick=()=>{author.value=topic.value=ticker.value='';filter();};
+  more.onclick=()=>{limit+=batch;refreshPosts();};
+  function articleAge(){
+    const diff=Math.floor((Date.now()-Date.parse(byId('lastPost').dateTime))/3600000);
+    byId('postAge').textContent=diff<0?'请检查设备时间':diff<24?'距末条记录 '+diff+' 小时':'距末条记录 '+Math.floor(diff/24)+' 天';
+  }
+  articleAge();
+  setInterval(articleAge,60000);
+  byId('filters').hidden=false;
+  filter();
+}
+</script></body></html>
