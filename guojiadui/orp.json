@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "active": false,
+  "history": {
+    "basis": "SPY",
+    "date": "2026-12-18",
+    "bias": "UP",
+    "triggers": [
+      {
+        "time_ET": "12:54",
+        "price": 725.59
+      },
+      {
+        "time_ET": "14:23",
+        "price": 725.9
+      },
+      {
+        "time_ET": "15:23",
+        "price": 726.23
+      }
+    ]
+  }
+}
