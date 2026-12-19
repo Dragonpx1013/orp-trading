@@ -115,13 +115,39 @@ section h2{font-weight:750}
 @media(max-width:710px){.assetGrid{grid-template-columns:1fr}.stats,.four{gap:9px}.stats>div,.lamp,.asset{padding:12px}.stats small,.lamp small{font-size:12px}.lightTitle{font-size:13px}.lamp strong{font-size:20px}.stats b{font-size:18px}.asset .line{font-size:14px}.asset strong{font-size:26px}.chooser button{padding:5px 10px}nav{gap:6px}.line>b{font-size:14px}}
 @media(max-width:420px){.lamp strong{font-size:17px}.lamp b{font-size:13px}.lightTitle i{width:8px;height:8px;margin-right:5px}.stats>div,.lamp{padding:10px}.stats b{font-size:17px}.lamp small{line-height:1.6}}
 @media(max-width:355px){.four,.stats{grid-template-columns:1fr}.lamp strong{font-size:21px}}
+
+#quotes,#orders{scroll-margin-top:10px}
+#quotes h3{font-size:18px;margin:20px 0 10px}
+.qcontrols,.limits,.qprice,.qname{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qcontrols button{font-size:14px;padding:7px 12px}
+#once{color:#071624;background:#46f3d2;font-weight:700}
+#once:disabled{opacity:.6;cursor:wait}
+.qgrid,.orprow{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.qgrid.six,.orprow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.qgrid.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.quote,.orprow>div{padding:13px 14px;background:#0a162a;border:1px solid #284669;border-radius:13px;min-width:0}
+.qgrid:first-of-type .quote{border-color:#30898e}
+.quote small,.orprow small{margin:0;font-size:12px}
+.qprice,.qname{justify-content:space-between}
+.qprice{margin:8px 0 5px;gap:2px}.qprice strong,.orprow strong{font-size:clamp(20px,1.85vw,27px);line-height:1.3;display:block;margin:0;font-weight:730;letter-spacing:-.025em}
+.qgrid.five strong{font-size:21px}.qname b{font-size:14px}.move{font-weight:600;font-size:14px}
+.quote[data-key="BTC"] strong{color:#d2baff}.quote[data-key="XAU"] strong{color:#ffd678}
+.quote[data-key="DXY"] strong{color:#7fe9ff}.rise{color:#ff8095}.fall,.current .fresh{color:#53f2ce}
+.fresh,#qstatus,#orpState{color:#ffd78a}.quote .src{color:#c8dcf8}.failed .fresh{color:#ff9ba9}
+#orders{background:linear-gradient(115deg,#191d3d,#0c1f34);border:1px solid #7f8ee5}
+.orprow{margin-top:14px}.orprow strong{color:#a8d8ff;margin-top:5px}
+#trigger{color:#ffda76}.limits b{font-size:14px;padding:6px 11px;border-radius:7px;background:#322036;border:1px solid #a5415c;color:#ffb9c3}
+#orders p:last-child{margin-bottom:0}
+@media(max-width:960px){.qgrid,.qgrid.six,.qgrid.five{grid-template-columns:repeat(2,minmax(0,1fr))}.orprow{grid-template-columns:1fr 1fr}.orprow>div:first-child{grid-column:1/-1}}
+@media(max-width:590px){.quote,.orprow>div{padding:10px}.qgrid,.orprow{gap:7px}.qname{gap:1px;display:block}.qname b{font-size:13px}.qprice strong,.orprow strong,.qgrid.five strong{font-size:19px}.qprice .move{font-size:12px}.qprice{display:block}.quote small{line-height:1.55}.orprow{grid-template-columns:1fr}}
+@media(max-width:350px){.qgrid,.qgrid.six,.qgrid.five{grid-template-columns:1fr}}
 </style></head>
 <body><main>
 <header><div><span class="brand">狗狗队　/　跨市场观察</span><h1>核心 ETF 与美元四灯</h1></div>
-<button id="reload">重新载入日报</button></header>
+<button id="reload">重载整页</button></header>
 <aside>⚠️ 风险提示：本站只是公开数据与观点摘要的整理展示，不构成投资建议，不喊单、不承诺收益。市场有风险，跟随任何观点交易都可能亏损，请独立判断、自担风险，不要借钱或重仓交易。</aside>
-<p>收盘快照 · 非实时　 快照整理于北京时间 2026-12-20 02:18　<span id="age" data-date="2026-12-18"></span></p>
-<nav><a href="#cn">在场判定</a><a href="#lights">美元四灯</a><a href="#assets">黄金与 BTC</a><a href="#funds">六只 ETF</a><a href="#research">宏观对照</a><a href="#history">历史</a><a href="#us">美股联动</a><a href="#option">期权</a><a href="#column">大佬专栏</a></nav>
+<p>下方盘中行情单独更新 · 份额判定与四灯为收盘快照，整理于北京时间 2026-12-20 02:18　<span id="age" data-date="2026-12-18"></span></p>
+<nav><a href="#quotes">行情</a><a href="#orders">ORP 指令</a><a href="#cn">在场判定</a><a href="#lights">美元四灯</a><a href="#assets">黄金与 BTC</a><a href="#funds">六只 ETF</a><a href="#research">宏观对照</a><a href="#history">历史</a><a href="#us">收盘联动</a><a href="#option">期权</a><a href="#column">大佬专栏</a></nav>
 <section id="cn" class="national"><div class="line"><h2>国家队是否在场？</h2><b>2026-12-18　沪深 · T+1 复核</b></div>
     <div class="verdict">在场证据不足</div>
     <p class="notice">只判断六只 ETF 是否出现与护盘资金一致的特征。公开份额无法识别买方，结论不能证明任何机构在场或离场。</p>
@@ -132,7 +158,77 @@ section h2{font-weight:750}
     <p>每日折算 = 六只分别用当日份额差 × 当日单位净值，再求和。五日值为最近五个交易日相加。分位 =（低于当前的窗口数 + 0.5 × 相同的窗口数）÷ 60 × 100，含当前。成交量取六只成交手数之和，均量剔除最新日。阈值为本站研究设定。</p>
     <div class="scroll" tabindex="0"><table><thead><tr><th scope="col">交易日</th><th scope="col">份额增加</th><th scope="col">日折算 · 亿元</th><th scope="col">合计万手</th></tr></thead><tbody><tr><td>2026-12-14</td><td>3 / 6</td><td>+2.38</td><td>5,289.37</td></tr><tr><td>2026-12-15</td><td>4 / 6</td><td>+15.72</td><td>5,052.57</td></tr><tr><td>2026-12-16</td><td>4 / 6</td><td>+18.01</td><td>6,042.68</td></tr><tr><td>2026-12-17</td><td>3 / 6</td><td>+24.01</td><td>5,782.83</td></tr><tr><td>2026-12-18</td><td>3 / 6</td><td>+118.22</td><td>8,732.53</td></tr></tbody></table></div>
     </details></section>
-<section id="lights"><div class="line"><h2>美元框架 · 四盏灯</h2><b>2026-12-18　日线观察</b></div>
+<section id="orders" data-endpoint="./orp.json"><div class="line"><h2>ORP 指令区 <em>SPY · 1 分钟</em></h2><b id="orpState">未接入有效状态</b></div>
+    <div class="orprow"><div><small>定版方向</small><strong id="bias">—</strong></div><div><small>顺势观察区间 · SPY 美元</small><strong id="zone">—</strong></div><div><small>顺势触发价 · SPY 美元</small><strong id="trigger">—</strong></div></div>
+    <p id="orpNote" role="status">等待 R3 已收盘分钟数据。未确认时不展示触发价。</p>
+    <div class="limits"><b>单笔 ≤ 150 美元</b><b>跟单限 1 张 ≤ 100 美元</b><b>日亏达到 200 美元即停</b></div>
+    <p>纪律包含费用，账户风控由本地 R3 执行。此页不接券商，无法替账户阻止交易。触发价仅为有效同向事件对应的 SPY 分钟收盘价，不是期权报价或成交保证。无信号、过期或风控未通过时不显示触发价。</p></section>
+<section id="quotes"><div class="line"><h2>盘中行情 <em>前台每 10 秒请求</em></h2><div class="qcontrols"><button id="poll">暂停更新</button><button id="once">立即刷新</button></div></div>
+    <p id="qstatus" role="status">等待行情。带“日报”或“备用”的价格是历史参考。</p>
+    <div class="qgrid"><article class="quote" data-key="DXY" data-dp="2">
+        <div class="qname"><b>美元指数 DXY</b><small>点</small></div>
+        <div class="qprice"><strong>106.29</strong><span class="move"></span></div>
+        <small class="src">日报 2026-12-18</small><small class="fresh">等待接口</small></article><article class="quote" data-key="XAU" data-dp="2">
+        <div class="qname"><b>现货黄金 XAU</b><small>美元/盎司</small></div>
+        <div class="qprice"><strong>—</strong><span class="move"></span></div>
+        <small class="src">待报价</small><small class="fresh">等待接口</small></article><article class="quote" data-key="BTC" data-dp="2">
+        <div class="qname"><b>BTC / USD</b><small>美元</small></div>
+        <div class="qprice"><strong>45,702.83</strong><span class="move"></span></div>
+        <small class="src">日报 2026-12-18</small><small class="fresh">等待接口</small></article><article class="quote" data-key="CNY" data-dp="4">
+        <div class="qname"><b>USD / CNY</b><small>在岸</small></div>
+        <div class="qprice"><strong>6.7052</strong><span class="move"></span></div>
+        <small class="src">日报 2026-12-18</small><small class="fresh">等待接口</small></article></div><h3>沪深 ETF <em>腾讯行情 · 份额 T+1</em></h3><div class="qgrid six"><article class="quote" data-key="510300" data-dp="3">
+        <div class="qname"><b>510300 沪深300 华泰柏瑞</b><small>元</small></div>
+        <div class="qprice"><strong>4.078</strong><span class="move"></span></div>
+        <small class="src">日报 2026-12-18</small><small class="fresh">等待接口</small></article><article class="quote" data-key="510330" data-dp="3">
+        <div class="qname"><b>510330 沪深300 华夏</b><small>元</small></div>
+        <div class="qprice"><strong>4.244</strong><span class="move"></span></div>
+        <small class="src">日报 2026-12-18</small><small class="fresh">等待接口</small></article><article class="quote" data-key="510050" data-dp="3">
+        <div class="qname"><b>510050 上证50 华夏</b><small>元</small></div>
+        <div class="qprice"><strong>2.856</strong><span class="move"></span></div>
+        <small class="src">日报 2026-12-18</small><small class="fresh">等待接口</small></article><article class="quote" data-key="159919" data-dp="3">
+        <div class="qname"><b>159919 沪深300 嘉实</b><small>元</small></div>
+        <div class="qprice"><strong>4.246</strong><span class="move"></span></div>
+        <small class="src">日报 2026-12-18</small><small class="fresh">等待接口</small></article><article class="quote" data-key="510500" data-dp="3">
+        <div class="qname"><b>510500 中证500 南方</b><small>元</small></div>
+        <div class="qprice"><strong>6.517</strong><span class="move"></span></div>
+        <small class="src">日报 2026-12-18</small><small class="fresh">等待接口</small></article><article class="quote" data-key="159915" data-dp="3">
+        <div class="qname"><b>159915 创业板 易方达</b><small>元</small></div>
+        <div class="qprice"><strong>2.352</strong><span class="move"></span></div>
+        <small class="src">日报 2026-12-18</small><small class="fresh">等待接口</small></article></div>
+    <h3>美股联动 <em>可能延迟 · 常规时段</em></h3><p id="usmean">等待同日四只有效报价</p><div class="qgrid"><article class="quote" data-key="SPY" data-dp="2">
+        <div class="qname"><b>SPY</b><small>美元</small></div>
+        <div class="qprice"><strong>727.39</strong><span class="move"></span></div>
+        <small class="src">日报 2026-12-18</small><small class="fresh">等待接口</small></article><article class="quote" data-key="QQQ" data-dp="2">
+        <div class="qname"><b>QQQ</b><small>美元</small></div>
+        <div class="qprice"><strong>677.90</strong><span class="move"></span></div>
+        <small class="src">日报 2026-12-18</small><small class="fresh">等待接口</small></article><article class="quote" data-key="IWM" data-dp="2">
+        <div class="qname"><b>IWM</b><small>美元</small></div>
+        <div class="qprice"><strong>266.81</strong><span class="move"></span></div>
+        <small class="src">日报 2026-12-18</small><small class="fresh">等待接口</small></article><article class="quote" data-key="SOXX" data-dp="2">
+        <div class="qname"><b>SOXX</b><small>美元</small></div>
+        <div class="qprice"><strong>148.74</strong><span class="move"></span></div>
+        <small class="src">日报 2026-12-18</small><small class="fresh">等待接口</small></article></div>
+    <h3>海外期货 <em>延迟行情 · 合约可能换月</em></h3><div class="qgrid five"><article class="quote" data-key="ES" data-dp="2">
+        <div class="qname"><b>标普 500 期货</b><small>点</small></div>
+        <div class="qprice"><strong>7,372.00</strong><span class="move"></span></div>
+        <small class="src">Yahoo 备用 · 2026-12-19 05:59:59</small><small class="fresh">等待接口</small></article><article class="quote" data-key="NQ" data-dp="2">
+        <div class="qname"><b>纳指 100 期货</b><small>点</small></div>
+        <div class="qprice"><strong>28,118.25</strong><span class="move"></span></div>
+        <small class="src">Yahoo 备用 · 2026-12-19 05:59:59</small><small class="fresh">等待接口</small></article><article class="quote" data-key="YM" data-dp="2">
+        <div class="qname"><b>道指期货</b><small>点</small></div>
+        <div class="qprice"><strong>50,003.00</strong><span class="move"></span></div>
+        <small class="src">Yahoo 备用 · 2026-12-19 05:59:58</small><small class="fresh">等待接口</small></article><article class="quote" data-key="GC" data-dp="2">
+        <div class="qname"><b>纽约黄金期货</b><small>美元/盎司</small></div>
+        <div class="qprice"><strong>3,677.90</strong><span class="move"></span></div>
+        <small class="src">Yahoo 备用 · 2026-12-19 05:59:56</small><small class="fresh">等待接口</small></article><article class="quote" data-key="CL" data-dp="2">
+        <div class="qname"><b>WTI 原油期货</b><small>美元/桶</small></div>
+        <div class="qprice"><strong>80.69</strong><span class="move"></span></div>
+        <small class="src">Yahoo 备用 · 2026-12-19 05:59:53</small><small class="fresh">等待接口</small></article></div>
+    <p>行情时间统一显示北京时间。10 秒是页面请求间隔，各源可能存在延迟、缓存或休市。红涨青跌，涨跌幅沿用各源的昨收或结算参考口径。黄金现货与期货分列，BTC 采用美元交易对。盘中报价不改写收盘四灯、六只 ETF 份额及历史复盘。</p>
+    <details><summary>来源、时效与时间差</summary><p>腾讯证券为沪深、美股、美元指数、人民币、标普和商品期货主源。纳指和道指期货取 CNBC，合约按其近月映射。Yahoo 备用值为本次生成文件时保存的带日期快照，非盘中更新值。XAU 取 Gold API，BTC 取 Coinbase，备用为 Gold API。休市时展示上次报价。现货时间戳可能为供应商更新时间。无法确认实际延迟秒数时请以源时间为准。</p><p>美股盘中均值只在四只同一纽约交易日、来源时间相差不超过 20 分钟时显示。腾讯涨跌可能使用除息参考价，与下方按相邻收盘价的历史对照存在差异。四灯使用单独日线，DXY 日收、盘中末价和期货结算价也可能不同。</p></details>
+    <noscript>自动更新需要浏览器启用 JavaScript。</noscript></section>
+<section id="lights"><div class="line"><h2>美元框架 · 收盘四灯</h2><b>2026-12-18　日线观察</b></div>
     <div class="four"><article class="lamp hot"><b class="lightTitle"><i></i>01　美元指数</b><strong>106.29</strong><b>强势确认</b><small>连续 3 日收 ≥106 · 5 日 +0.74%</small></article><article class="lamp hot"><b class="lightTitle"><i></i>02　黄金 / BTC</b><strong>两项承压</strong><b>五日相对表现</b><small>5 日　黄金 -1.76% · BTC -2.62%</small></article><article class="lamp cool"><b class="lightTitle"><i></i>03　人民币</b><strong>6.7052</strong><b>人民币相对平稳</b><small>USD/CNY · 5 日 +0.41%</small></article><article class="lamp hot"><b class="lightTitle"><i></i>04　美联储</b><strong>4.00–4.25%</strong><b>加息 · 未转鸽</b><small>2026-12-09 · 政策目标区间</small></article></div>
     <div class="line"><b>DXY 观察位</b><span>当日最高 106.47　·　未触及 108</span></div>
     <div class="scale"><div class="axis"><i style="left:50.88888888888903%"></i><span style="left:11.11111111111111%">104.5</span><span style="left:22.22222222222222%">105</span><span style="left:44.44444444444444%">106</span><span style="left:70.00000000000013%">107.15</span><span style="left:88.88888888888889%">108</span></div></div>
@@ -142,7 +238,7 @@ section h2{font-weight:750}
     <p>② 美元站稳且近五日上涨时，分别检查黄金和 BTC 在相同日期区间的涨跌。两者下跌标为两项承压，一项跌则仅该项承压。它描述价格组合，不能证实资金流向。DXY 日跌且 SPY 定版较前一个交易日降低时只记录联动，两项日期必须匹配。</p>
     <p>③ 人民币采用在岸美元兑人民币日线。五日升幅超过 0.5% 记人民币承压，跌幅超过 0.5% 记人民币走强，其他为相对平稳。汇率表现不能证明央行干预或防守成功。</p>
     <p>④ 只认 <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm">FOMC 利率声明</a> 的实际政策动作。降息是宽松动作，加息或维持无法确认转鸽。超过 60 天的声明标待更新。市场定价和个别表态不替代决议。红色提示压力或紧缩，青色表示相对缓和，黄色表示观察，灰色表示待核实。四灯不合成总分。</p></details></section>
-<section id="assets"><div class="line"><h2>黄金与 BTC</h2><div class="chooser" aria-label="图表区间"><button type="button" data-length="5" aria-pressed="false">5 日</button><button type="button" data-length="20" aria-pressed="true">20 日</button><button type="button" data-length="60" aria-pressed="false">60 日</button></div></div>
+<section id="assets"><div class="line"><h2>黄金与 BTC <em>历史日线</em></h2><div class="chooser" aria-label="图表区间"><button type="button" data-length="5" aria-pressed="false">5 日</button><button type="button" data-length="20" aria-pressed="true">20 日</button><button type="button" data-length="60" aria-pressed="false">60 日</button></div></div>
     <p>各图独立缩放，从同一基准日归零，虚线为 0%。蓝线是 DXY，彩线是资产。按 DXY 有效交易日对齐，BTC 用 UTC 完整日线，周末变化计入下一共同区间。黄金为期货，换月可能影响价格。</p>
     <div class="assetGrid"><article class="asset gold"><div class="line"><h3>黄金期货</h3><span>GC=F</span></div>
         <strong>3,677.90</strong><small>美元 / 金衡盎司 · 2026-12-18</small>
@@ -343,4 +439,204 @@ for(const button of document.querySelectorAll('[data-length]')){
     for(const other of document.querySelectorAll('[data-length]'))other.setAttribute('aria-pressed',String(other===button));
   });
 }
+
+;(()=>{
+'use strict';
+const china=['510300','510330','510050','159919','510500','159915'];
+const usa=['SPY','QQQ','IWM','SOXX'];
+const futures=['ES','GC','CL','NQ','YM'];
+const mapping={};
+for(const k of china)mapping[(k.startsWith('5')?'sh':'sz')+k]=k;
+for(const k of usa)mapping['us'+k]=k;
+Object.assign(mapping,{whUSDX:'DXY',whUSDCNY:'CNY',hf_GC:'GC',hf_ES:'ES',hf_CL:'CL'});
+const holidays=new Set(('20260101 20260119 20260216 20260403 20260525 20260619 20260703 20260907 20261126 20261225 20270101 20270118 20270215 20270326 20270531 20270618 20270705 20270906 20271125 20271224 20280117 20280221 20280414 20280529 20280619 20280704 20280904 20281123 20281225').split(' '));
+const short=new Set(['20261127','20261224','20271126','20280703','20281124']);
+const zone='America/New_York';
+const formatter=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function et(ts){
+ const p=Object.fromEntries(formatter.formatToParts(ts).map(k=>[k.type,k.value]));
+ const utc=Date.UTC(+p.year,p.month-1,+p.day,+p.hour,+p.minute,+p.second);
+ const date=p.year+p.month+p.day,day=new Date(utc).getUTCDay();
+ return {utc,date,day,min:p.hour*60+Number(p.minute),business:day>0&&day<6&&!holidays.has(date),close:short.has(date)?780:960};
+}
+function time(s,ny=false){
+ const r=String(s).match(/^(\d{4})-?(\d\d)-?(\d\d)[ T]?(\d\d):?(\d\d):?(\d\d)$/);
+ if(!r)return NaN;
+ const t=Date.UTC(+r[1],r[2]-1,+r[3],+r[4],+r[5],+r[6]);
+ if(new Date(t).toISOString().slice(0,19).replace(/\D/g,'')!==r.slice(1).join(''))return NaN;
+ if(!ny)return t-28800000;
+ for(const offset of [4,5]){const v=t+offset*3600000;if(et(v).utc===t)return v;}
+ return NaN;
+}
+const bj=t=>new Date(t+28800000).toISOString().slice(0,19).replace('T',' ');
+function check(k,p,at,pct,source,now){
+ if(!Number.isFinite(p)||p<=0||!Number.isFinite(at)||at>now+30000||now-at>12*86400000)return null;
+ if((k==='DXY'&&(p<30||p>220))||(k==='CNY'&&(p<2||p>20)))return null;
+ return {k,p,at,pct:Number.isFinite(pct)&&pct>-100&&pct<1000?pct:null,source};
+}
+function tx(text,now){
+ const result={};
+ for(const m of text.matchAll(/(?:^|\n)\s*v_([a-zA-Z0-9_]+)="([^"\r\n]*)";/g)){
+  const code=m[1],k=mapping[code];if(!k)continue;
+  const f=m[2].split(code.startsWith('hf_')?',':'~');
+  let at,px,prev;
+  if(code.startsWith('hf_')){
+   if(f.length<14)continue;
+   px=Number(f[0]);prev=Number(f[7]);at=time(f[12]+' '+f[6]);
+  }else if(code.startsWith('wh')){
+   if(f[2]!==code.slice(2))continue;
+   px=Number(f[3]);prev=Number(f[6]);at=time(f[5]);
+  }else{
+   if((f[2]||'').split('.')[0]!==k)continue;
+   px=Number(f[3]);prev=Number(f[4]);at=time(f[30],usa.includes(k));
+  }
+  const row=check(k,px,at,prev>0?(px/prev-1)*100:null,'腾讯',now);
+  if(row)result[k]=row;
+ }
+ return result;
+}
+function cnbc(data,now){
+ const out={};
+ for(const f of data.FormattedQuoteResult.FormattedQuote){
+  const k={'@ND.1':'NQ','@DJ.1':'YM'}[f.symbol];
+  if(!k||f.code!==0||f.subType!=='Future'||!/[+-]\d{4}$|Z$/.test(f.last_time))continue;
+  const row=check(k,Number(String(f.last).replaceAll(',','')),Date.parse(f.last_time.replace(/([+-]\d\d)(\d\d)$/,'$1:$2')),parseFloat(f.change_pct),'CNBC',now);
+  if(row&&et(row.at).day!==6)out[k]=row;
+ }return out;
+}
+function hours(k,now){
+ if(k==='BTC')return '';
+ if(china.includes(k)){
+  const t=new Date(now+28800000),m=t.getUTCHours()*60+t.getUTCMinutes();
+  if([0,6].includes(t.getUTCDay()))return '周末休市';
+  if(m>=690&&m<780)return '午间休市';
+  return (m<555||m>=900)?'常规盘外':'';
+ }
+ const t=et(now);
+ if(usa.includes(k))return t.business&&t.min>=570&&t.min<t.close?'':'常规盘外';
+ if(t.day===6||(t.day===0&&t.min<1080)||(t.day===5&&t.min>=1020))return '周末时段';
+ if(futures.includes(k)&&t.min>=1020&&t.min<1080)return '结算时段';
+ return '';
+}
+function eligible(now){
+ const t=et(now);
+ return t.date.slice(0,4)>='2026'&&t.date.slice(0,4)<='2028'&&t.business&&t.min>=630&&t.min<t.close-30;
+}
+function orp(s,now){
+ if(!eligible(now))return {note:'非 R3 观察窗口 · 纽约 10:30 至收盘前 30 分钟'};
+ const stale={note:'等待有效 R3 状态 · 未接入或已过期'};
+ if(!s||s.bar%60000!==0||s.v!==1||s.active!==true||!Number.isSafeInteger(s.bar)||!Number.isSafeInteger(s.expires)||s.bar>now||now-s.bar>=120000||s.expires<=now||s.expires>s.bar+120000||!eligible(s.bar)||et(s.bar).date!==et(now).date||!['UP','DOWN','FLAT'].includes(s.bias))return stale;
+ const good=p=>Number.isFinite(p)&&p>0&&p<100000;
+ if(s.bias==='FLAT'||s.enabled!==true)return {note:'仅显示定版方向 · 未满足展示条件',bias:s.bias,at:s.bar};
+ if(!Array.isArray(s.zone)||s.zone.length!==2||!s.zone.every(good)||s.zone[1]<=s.zone[0])return stale;
+ const valid=(s.kind==='signal'||s.kind==='watch')&&good(s.trigger)&&Number.isSafeInteger(s.signal)&&s.signal<=s.bar&&s.signal>now-120000&&eligible(s.signal)&&s.direction===s.bias;
+ return {note:valid?(s.kind==='watch'?'回踩观察已触发 · 仅观察':'顺势信号已确认'):'等待顺势触发',bias:s.bias,at:s.bar,zone:s.zone,trigger:valid?s.trigger:null,signal:valid?s.signal:null};
+}
+if(typeof module==='object'&&module.exports){module.exports={tx,time,bj,et,check,cnbc,eligible,orp,hours};return;}
+const el=id=>document.getElementById(id), cards=new Map(), latest={}, missed=new Set();
+for(const card of document.querySelectorAll('[data-key]'))cards.set(card.dataset.key,card);
+
+async function load(url,kind='json',timeout=4650){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),timeout);
+ try{
+  const r=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  if(kind==='gbk')return new TextDecoder('gb18030').decode(await r.arrayBuffer());
+  return await r.json();
+ }finally{clearTimeout(timer);}
+}
+function accept(row){
+ if(!row||!cards.has(row.k))return false;
+ if(latest[row.k]&&row.at<latest[row.k].at)return false;
+ latest[row.k]=row;missed.delete(row.k);return true;
+}
+async function batch(){
+ const pending=new Set(Object.values(mapping));
+ for(const host of ['qt.gtimg.cn','web.sqt.gtimg.cn']){
+  const codes=Object.keys(mapping).filter(c=>pending.has(mapping[c]));
+  if(!codes.length)break;
+  try{
+   const rows=tx(await load('https://'+host+'/q='+codes.join(','),'gbk'),Date.now());
+   for(const item of Object.values(rows))if(accept(item))pending.delete(item.k);
+   draw();
+  }catch{}
+ }
+ for(const k of pending)missed.add(k);
+}
+async function spot(k){
+ const sources=k==='BTC'?['https://api.exchange.coinbase.com/products/BTC-USD/ticker','https://api.gold-api.com/price/BTC']:['https://api.gold-api.com/price/XAU'];
+ for(const url of sources)try{
+  const coin=url.includes('coinbase'),j=await load(url);
+  if(coin?!j.trade_id:j.symbol!==k||j.currency!=='USD')continue;
+  const q=check(k,Number(j.price),Date.parse(coin?j.time:j.updatedAt),null,coin?'Coinbase':'Gold API',Date.now());
+  if(accept(q))return;
+ }catch{}
+ missed.add(k);
+}
+async function other(){
+ let rows={};
+ try{rows=cnbc(await load('https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=%40ND.1%7C%40DJ.1&requestMethod=itv&partnerId=2&output=json'),Date.now());}catch{}
+ for(const k of ['NQ','YM'])if(!accept(rows[k]))missed.add(k);
+}
+let state=null,working=false,paused=false,lastCheck=0,requestId=0;
+async function readORP(){
+ if(!eligible(Date.now())||location.protocol==='file:'){state=null;return;}
+ try{
+  const url=new URL(el('orders').dataset.endpoint,location.href);
+  url.searchParams.set('t',Math.floor(Date.now()/10000));
+  const id=requestId;const row=await load(url.href);
+  if(id===requestId&&!paused&&!document.hidden)state=row;
+ }catch{state=null;}
+}
+function drawORP(now){
+ const q=orp(paused||document.hidden?null:state,now);
+ el('orpState').textContent=q.note;
+ el('bias').textContent=({UP:'偏多',DOWN:'偏空',FLAT:'震荡'})[q.bias]||'—';
+ el('zone').textContent=q.zone?q.zone.map(x=>x.toFixed(2)).join(' – '):'—';
+ el('trigger').textContent=q.trigger?q.trigger.toFixed(2):'—';
+ el('orpNote').textContent=q.at?'已收分钟线 '+bj(q.at)+' 北京时间'+(q.signal?' · 触发于 '+bj(q.signal):' · 观察区间不等于触发'):'仅使用 R3 的 SPY 定版与已收盘信号。超过 120 秒、数据冲突或未接入时不显示价格。';
+}
+function draw(){
+ const now=Date.now();
+ for(const [k,node] of cards){
+  const o=latest[k],delay=usa.includes(k)||futures.includes(k)?'延迟 · ':'';
+  const badge=node.querySelector('.fresh');
+  if(!o){
+   if(missed.has(k)){node.className='quote failed';badge.textContent=delay+'接口暂不可用';}
+   continue;
+  }
+  const m=node.querySelector('.move');
+  node.querySelector('strong').textContent=o.p.toLocaleString('en-US',{minimumFractionDigits:+node.dataset.dp,maximumFractionDigits:+node.dataset.dp});
+  m.textContent=o.pct===null?'':(o.pct>0?'+':'')+o.pct.toFixed(2)+'%';
+  m.className='move '+(o.pct>0?'rise':o.pct<0?'fall':'');
+  node.querySelector('.src').textContent=o.source+' · '+bj(o.at).slice(5);
+  const age=Math.max(0,Math.floor((now-o.at)/1000)),closed=hours(k,now);
+  const old=age>(delay?1200:90),err=missed.has(k);
+  const info=err?'更新失败 · 旧报价':closed?closed+' · 末报':old?'报价陈旧':age>=60?Math.floor(age/60)+' 分钟前':age+' 秒前';
+  badge.textContent=delay+info;
+  node.className='quote'+(err?' failed':!old&&!closed?' current':'');
+ }
+ const us=usa.map(k=>latest[k]);
+ const aligned=us.every(o=>o&&o.pct!==null&&!missed.has(o.k)&&now-o.at<=1200000&&et(o.at).date===et(now).date)&&!hours('SPY',now);
+ el('usmean').textContent=aligned?'四只盘中等权涨跌 '+(us.reduce((sum,o)=>sum+o.pct,0)/4).toFixed(2)+'% · 延迟行情，不改写收盘温度':'仅显示分项 · 常规盘外、跨日、缺报或陈旧时暂停盘中均值';
+ el('qstatus').textContent=(paused?'已暂停':working?'请求中':lastCheck?'上次请求完成 '+bj(lastCheck).slice(11)+' 北京时间':'等待更新')+' · '+Object.keys(latest).length+'/'+cards.size+' 项收到过报价'+(missed.size?' · '+missed.size+' 项本轮未更新':'');
+ drawORP(now);
+}
+async function cycle(){
+ if(working||paused||document.hidden)return;
+ working=true;el('once').disabled=true;draw();
+ try{await Promise.allSettled([batch(),spot('BTC'),spot('XAU'),other(),readORP()].map(p=>p.finally(draw)));}
+ finally{working=false;lastCheck=Date.now();el('once').disabled=paused;draw();}
+}
+el('once').onclick=cycle;
+el('poll').onclick=()=>{
+ requestId++;paused=!paused;el('poll').textContent=paused?'继续更新':'暂停更新';
+ state=null;el('once').disabled=paused||working;draw();if(!paused)cycle();
+};
+document.addEventListener('visibilitychange',()=>{requestId++;state=null;drawORP(Date.now());if(!document.hidden)cycle();});
+window.addEventListener('pageshow',e=>{if(e.persisted){state=null;draw();cycle();}});
+setInterval(()=>{if(!document.hidden)draw();},1000);
+setInterval(()=>{if(!document.hidden)cycle();},10000);
+cycle();
+})();
 </script></body></html>
