@@ -183,13 +183,46 @@ b.pos,td.pos{color:#ff8695}b.neg,td.neg{color:#50e5c3}
 
 @media(max-width:700px){#pulse>.scroll::before,#btgrid>.scroll::before,#quality>.scroll::before{content:'左右滑动查看全部列 →';display:block;position:sticky;left:0;width:max-content;color:#8bb4df;font-size:12px;margin:0 0 6px}}
 #quality .briefs strong{color:#89f2dc}
+
+#usd-flows{border-color:#327780;background:linear-gradient(130deg,#0f293b,#101c34 65%);scroll-margin-top:12px}
+#usd-flows .tic-chip{color:#9cf7df;font-size:13px;background:#103f44;border:1px solid #29676c;border-radius:7px;padding:4px 10px}
+#usd-flows .tic-intro{font-size:16px;color:#e1ecff;max-width:62em}
+.tic-facts,.tic-pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tic-facts>div,.tic-plot{border:1px solid #2c4962;background:#0b182c;padding:14px 17px;border-radius:12px}
+.tic-facts small,.tic-axis small,.tic-label small{margin:0}
+.tic-facts strong{font-size:clamp(26px,2.5vw,34px);color:#56edcf;font-weight:730}
+.tic-facts>div:nth-child(2) strong{color:#ffcf7e}
+.tic-facts>div:nth-child(3) strong{color:#9bc9ff}
+.tic-facts span,.tic-row{font-size:14px;color:#deebff}
+.tic-axis{margin:20px 0 8px}
+.tic-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tic-label{display:flex;align-items:center;justify-content:space-between;font-weight:650}
+.tic-label small{font-weight:400}
+.tic-row{display:grid;grid-template-columns:33px minmax(0,1fr) 51px;gap:7px;align-items:center;margin-top:8px}
+.tic-row b{text-align:right}
+.tic-row i{display:block;height:10px;background:#213655;border-radius:5px}
+.tic-row .tic-ust{background:#50dcca}.tic-row .tic-eq{background:#ffbf64}
+#usd-flows .tic-case{margin:16px 0 10px;border-left:3px solid #ffc56e;padding:5px 14px;color:#d0e1fa}
+.tic-case b{color:#ffe2a5}
+#usd-flows tbody th{font-weight:500}
+#usd-flows tbody tr:last-child>*{color:#ffdb91;background:#2c2b35;font-weight:650}
+@media(max-width:850px){.tic-facts{gap:7px}.tic-facts>div,.tic-plot{padding:12px}}
+@media(max-width:700px){
+ .tic-facts,.tic-pair{grid-template-columns:minmax(0,1fr);gap:8px}
+ .tic-facts>div{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:6px}
+ .tic-facts strong{grid-area:1/2/3/3;font-size:23px;white-space:nowrap;margin:0}
+ .tic-facts small,.tic-facts span{font-size:12px}
+ #usd-flows .tic-intro{font-size:14px}
+ #usd-flows tbody th,#usd-flows thead th:first-child{white-space:normal;min-width:96px;max-width:114px;position:static}
+}
+@media(max-width:375px){.tic-facts>div{display:block}.tic-facts strong{margin:2px 0}}
 </style></head>
 <body><main>
 <header><div><span class="brand">狗狗队　/　跨市场观察</span><h1>核心 ETF 资金观察</h1></div>
 <button id="reload">重载整页</button></header>
 <aside>⚠️ 风险提示：本站只是公开数据与观点摘要的整理展示，不构成投资建议，不喊单、不承诺收益。市场有风险，跟随任何观点交易都可能亏损，请独立判断、自担风险，不要借钱或重仓交易。</aside>
 <p>下方盘中行情单独更新 · 份额判定与四灯为收盘快照，整理于北京时间 2026-12-20 03:17　<span id="age" data-date="2026-12-18"></span></p>
-<nav><a href="#cn">在场判定</a><a href="#structure">资金集中度</a><a href="#pulse">盘中异常</a><a href="#backtest">历史回测</a><a href="#orders">ORP 指令</a><a href="#quality">信号质量</a><a href="#quotes">行情</a><a href="#lights">美元四灯</a><a href="#assets">黄金与 BTC</a><a href="#funds">六只 ETF</a><a href="#research">宏观对照</a><a href="#history">历史</a><a href="#us">收盘联动</a><a href="#option">期权</a><a href="#column">大佬专栏</a></nav>
+<nav><a href="#cn">在场判定</a><a href="#structure">资金集中度</a><a href="#pulse">盘中异常</a><a href="#backtest">历史回测</a><a href="#orders">ORP 指令</a><a href="#quality">信号质量</a><a href="#quotes">行情</a><a href="#lights">美元四灯</a><a href="#usd-flows">美元资金流向</a><a href="#assets">黄金与 BTC</a><a href="#funds">六只 ETF</a><a href="#research">宏观对照</a><a href="#history">历史</a><a href="#us">收盘联动</a><a href="#option">期权</a><a href="#column">大佬专栏</a></nav>
 <section id="cn" class="national"><div class="line"><h2>国家队是否在场？</h2><b>2026-12-18　沪市六只 · T+1 复核</b></div>
     <div class="verdict">在场证据不足</div>
     <p class="subtag">辅助结构　<b>大盘集中</b>　·　当日合计 +91.97 亿，剔除 510300 后 -20.68 亿</p>
@@ -328,6 +361,26 @@ b.pos,td.pos{color:#ff8695}b.neg,td.neg{color:#50e5c3}
     <p>② 美元站稳且近五日上涨时，分别检查黄金和 BTC 在相同日期区间的涨跌。两者下跌标为两项承压，一项跌则仅该项承压。它描述价格组合，不能证实资金流向。DXY 日跌且 SPY 定版较前一个交易日降低时只记录联动，两项日期必须匹配。</p>
     <p>③ 人民币采用在岸美元兑人民币日线。五日升幅超过 0.5% 记人民币承压，跌幅超过 0.5% 记人民币走强，其他为相对平稳。汇率表现不能证明央行干预或防守成功。</p>
     <p>④ 只认 <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm">FOMC 利率声明</a> 的实际政策动作。降息是宽松动作，加息或维持无法确认转鸽。超过 60 天的声明标待更新。市场定价和个别表态不替代决议。红色提示压力或紧缩，青色表示相对缓和，黄色表示观察，灰色表示待核实。四灯不合成总分。</p></details></section>
+<section id="usd-flows" aria-labelledby="tic-title">
+    <div class="line"><h2 id="tic-title">强美元下，资金去了哪里？</h2><b class="tic-chip">Peixin 美元框架修正</b></div>
+    <p class="tic-intro">原假设是强美元会吸引资金同时涌向美股和美债。历史上，美元上涨月的外资净增持更集中在美债，美股获得的资金反而少于美元下跌月。</p>
+    <div class="tic-facts">
+    <div><small>美元上涨月 · 美债与美股之比</small><strong>5.08 倍</strong><span>美债月均净增持约为美股的 5 倍</span></div>
+    <div><small>美股月均净增持额</small><strong>少约 63%</strong><span>美元跌月 112.9 亿，涨月 41.5 亿美元</span></div>
+    <div><small>美元上涨月 · 股债同时净增持</small><strong>40.9%</strong><span>159 个月中有 65 个月两项同时为正</span></div>
+    </div>
+    <div class="line tic-axis"><b>外资月均净增持额</b><small>亿美元 · 同一刻度</small></div>
+    <div class="tic-pair"><div class="tic-plot"><div class="tic-label">DXY 上涨月<small>159 个月</small></div><div class="tic-row"><span>美债</span><i aria-hidden="true"><i class="tic-ust" style="width:93.935%"></i></i><b>210.7</b></div><div class="tic-row"><span>美股</span><i aria-hidden="true"><i class="tic-eq" style="width:18.488%"></i></i><b>41.5</b></div></div><div class="tic-plot"><div class="tic-label">DXY 下跌月<small>162 个月</small></div><div class="tic-row"><span>美债</span><i aria-hidden="true"><i class="tic-ust" style="width:100.000%"></i></i><b>224.3</b></div><div class="tic-row"><span>美股</span><i aria-hidden="true"><i class="tic-eq" style="width:50.346%"></i></i><b>112.9</b></div></div></div>
+    <p class="tic-case"><b>四段行情中，只有 2024 年第四季度符合原框架中“AI 吸引资金集中流向美股”的表现。</b>当季外资净增持美股 1,761.1 亿美元，超过美债的 735.5 亿美元。TIC 没有分列 AI 资金，无法据此确认原因。</p>
+    <small>2000 年 1 月至 2026 年 10 月 · 322 个月 · 1 个持平月不参与分组 · 历史月度统计，独立于盘中报价和四灯。</small>
+    <details><summary>四段行情对照与数据口径</summary>
+    <p>下表为各段累计值，金额单位为亿美元。四段为原框架选取的案例，未穷举全部美元上涨阶段。</p>
+    <div class="scroll" tabindex="0" aria-label="四段强美元行情"><table><thead><tr><th>阶段</th><th>DXY 涨幅</th><th>美债净增持</th><th>美股净增持</th></tr></thead><tbody><tr><th scope="row">2008 年 7–11 月</th><td>+19.40%</td><td>+4,492.0</td><td>+67.7</td></tr><tr><th scope="row">2014 年 7 月至 2015 年 3 月</th><td>+23.29%</td><td>+747.0</td><td>-273.0</td></tr><tr><th scope="row">2022 年 1–9 月</th><td>+17.19%</td><td>+5,501.3</td><td>-3,003.6</td></tr><tr><th scope="row">2024 年第四季度</th><td>+7.65%</td><td>+735.5</td><td>+1,761.1</td></tr></tbody></table></div>
+    <p>按 DXY 月末收盘较上月末的方向分组。美债合计为外国投资者中长期美国国债净交易额加短期美国国库券持有变化，美股为外国投资者美国股票净交易额。倍数与降幅均用未舍入的组均值计算。</p>
+    <p>TIC 整体月均净流入在美元涨月为 457.2 亿美元，跌月为 548.1 亿美元。该口径还包含银行等其他项目，不能用股债两项直接相加。美元走强并不保证美国整体吸收更多资金。</p>
+    <p>资金流量与资产涨跌分别统计。这里比较美国跨境证券流量，无法追踪所有全球资金，也不能推断油价冲击或政策意图。2023 年 2 月起长期证券统计来源变化，跨期比较需谨慎。</p>
+    <small>来源　<a href="https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/npr_history.html">美国财政部 TIC 月表</a> · <a href="https://home.treasury.gov/news/press-releases/jy1346">统计口径变更</a> · <a href="https://finance.yahoo.com/quote/DX-Y.NYB/history/">DXY 历史收盘</a></small>
+    </details></section>
 <section id="assets"><div class="line"><h2>黄金与 BTC <em>历史日线</em></h2><div class="chooser" aria-label="图表区间"><button type="button" data-length="5" aria-pressed="false">5 日</button><button type="button" data-length="20" aria-pressed="true">20 日</button><button type="button" data-length="60" aria-pressed="false">60 日</button></div></div>
     <p>各图独立缩放，从同一基准日归零，虚线为 0%。蓝线是 DXY，彩线是资产。按 DXY 有效交易日对齐，BTC 用 UTC 完整日线，周末变化计入下一共同区间。黄金为期货，换月可能影响价格。</p>
     <div class="assetGrid"><article class="asset gold"><div class="line"><h3>黄金期货</h3><span>GC=F</span></div>
