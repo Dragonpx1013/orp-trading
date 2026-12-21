@@ -1,7 +1,30 @@
 {
- "updatedAt": "2026-12-21T15:38:39.551380+00:00",
+ "updatedAt": "2026-12-21T16:03:02.393866+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Frank",
+   "source": "华尔街聚合·Frank讨论精选",
+   "timeCST": "2026-12-21 23:51",
+   "stance": "观望",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "SPX Call已大赚并全部离场，今天赚够选择休息、不想做空；短线仓位可关，保留3月和6月较远期仓位。",
+   "id": "3f1d30be8fb0"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部·镜像",
+   "timeCST": "2026-12-21 23:47",
+   "stance": "偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "重申本周看多、年底前仍有修复；怕踏空者可考虑周四到期、SPY约728.54行权价的Call，低杠杆多单可做，重点是怎么吃满。",
+   "levelsSpy": "SPY约728.54（周四Call行权价换算）",
+   "id": "67e927cdc894"
+  },
   {
    "author": "Ashley",
    "source": "Ashley-期權",
@@ -568,29 +591,6 @@
    ],
    "summary": "认为MU跌到770附近差不多了；大盘这样走不好、占用下周空间，本想靠MU带爆大盘但带不动。",
    "id": "a73d3c8fcc60"
-  },
-  {
-   "author": "enrich",
-   "source": "华尔街聚合enrich期权",
-   "timeCST": "2026-12-18 23:12",
-   "stance": "偏多",
-   "tickers": [
-    "RKLB"
-   ],
-   "summary": "提示RKLB 12/24到期、62行权价看涨期权，参考价约0.75美元；未给止损与目标。",
-   "id": "91c30293b467"
-  },
-  {
-   "author": "Ashley（艾雪莉）-期权",
-   "source": "Ashley期权频道",
-   "timeCST": "2026-12-18 22:56",
-   "stance": "偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "认为SPY还要继续上攻，建议用移动止损守利润；守住当前位置上方看720/725。",
-   "levelsSpy": "SPY 720/725",
-   "id": "436bb7588cf3"
   }
  ]
 }
