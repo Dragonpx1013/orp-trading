@@ -1,7 +1,74 @@
 {
- "updatedAt": "2026-12-18T21:12:56.753760+00:00",
+ "updatedAt": "2026-12-21T14:39:25.151765+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Ashley",
+   "source": "Ashley-期權",
+   "timeCST": "2026-12-21 22:38",
+   "stance": "提示",
+   "tickers": [
+    "PLTR"
+   ],
+   "summary": "PLTR 217.5 Call下週到期已開始止盈減倉，未說全平。",
+   "id": "c4408e1ba2fa"
+  },
+  {
+   "author": "Ashley",
+   "source": "Ashley-期權",
+   "timeCST": "2026-12-21 22:36",
+   "stance": "偏多",
+   "tickers": [
+    "PLTR"
+   ],
+   "summary": "新開倉提示 PLTR 217.5 Call下週到期，權利金2.95、未給止損；單張成本超Peixin上限，不適合跟。",
+   "id": "02949a72ade3"
+  },
+  {
+   "author": "Ashley",
+   "source": "Ashley-期權",
+   "timeCST": "2026-12-21 22:33",
+   "stance": "偏多",
+   "tickers": [
+    "IONQ"
+   ],
+   "summary": "新開倉提示 IONQ 37 Call下週到期，權利金2.50、止損2.00；單張成本超Peixin上限，不適合跟。",
+   "id": "a2d64fcfe41f"
+  },
+  {
+   "author": "Ashley",
+   "source": "Ashley-期權",
+   "timeCST": "2026-12-21 22:32",
+   "stance": "提示",
+   "tickers": [
+    "FTNT"
+   ],
+   "summary": "FTNT 200 Call（2027/01/08到期）已部分止盈，未說全平。",
+   "id": "98d8bf37ecc8"
+  },
+  {
+   "author": "二代目",
+   "source": "Liver·每日SPX神奇點位",
+   "timeCST": "2026-12-21 22:24",
+   "stance": "中性",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "12/21日內計劃：先看開盤爭奪區，突破等回踩、跌破等反抽，不在區間中間追單；下方承接區失守則支撐邏輯失效。",
+   "levelsSpy": "中軸725.05；承接723.55；壓力730.04-731.04",
+   "id": "55fef696e708"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部·镜像",
+   "timeCST": "2026-12-21 22:14",
+   "stance": "观望偏空",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "认为今日直接融漲是最差劇本，會擠占後續上漲空間、拉低聖誕做多盈虧比；原本等回踩確認低點再做，未明示開平倉。",
+   "id": "3fb3f0850794"
+  },
   {
    "author": "Livernomore",
    "source": "Liver会员俱乐部镜像",
@@ -528,79 +595,6 @@
    ],
    "summary": "yekoi对ANT小幅加空，未给止损点位。",
    "id": "3ff300b78a68"
-  },
-  {
-   "author": "yekoi",
-   "source": "华尔街聚合·yekoi盘中状态更新",
-   "timeCST": "2026-12-18 09:39",
-   "stance": "偏空",
-   "tickers": [
-    "AMZN",
-    "META",
-    "TSLA",
-    "SPCX"
-   ],
-   "summary": "yekoi对AMZN、META、TSLA、SPCX各小幅加空，属分批试空仓位，未给止损点位。",
-   "id": "6e8f347ef251"
-  },
-  {
-   "author": "美股信息网 APP",
-   "source": "Ashley-期权",
-   "timeCST": "2026-12-18 04:24",
-   "stance": "提示",
-   "tickers": [
-    "ANET"
-   ],
-   "summary": "Ashley频道ANET本周215 Call参考4.00已全部卖出止盈，此前212.5 Call也大部止盈；已兑现单不追高接力。",
-   "id": "bc726c74c4c6"
-  },
-  {
-   "author": "美股信息网 APP",
-   "source": "Ashley-期权",
-   "timeCST": "2026-12-18 04:15",
-   "stance": "观望",
-   "tickers": [
-    "SNDK"
-   ],
-   "summary": "Ashley频道SNDK仍轻仓耐心持有等待，称退出时会更新，未给新价位；权利金偏高，不适合跟单放大。",
-   "id": "ef9e5dad75d0"
-  },
-  {
-   "author": "美股信息网 APP",
-   "source": "Ashley-期权",
-   "timeCST": "2026-12-18 03:45",
-   "stance": "提示",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "Ashley频道03:33小仓SPY 715 Call 0DTE参考1.46、止损1.20，03:45已全部卖出；该单已结束，不要事后追。",
-   "levelsSpy": "SPY 715C已平",
-   "id": "3e5a50606b83"
-  },
-  {
-   "author": "enrich",
-   "source": "华尔街聚合·enrich期权",
-   "timeCST": "2026-12-18 03:13",
-   "stance": "提示",
-   "tickers": [
-    "MRVL",
-    "MU"
-   ],
-   "summary": "enrich提醒留意收盘前获利了结，MU财报临近，隔夜持仓宜偏轻；尾盘先落袋、别加重仓过夜。",
-   "id": "ef1820b31816"
-  },
-  {
-   "author": "顺哥",
-   "source": "华尔街聚合·顺哥禁言区",
-   "timeCST": "2026-12-18 02:58",
-   "stance": "观望偏多",
-   "tickers": [
-    "QQQ",
-    "VOO",
-    "SOXX"
-   ],
-   "summary": "空单在12月18日后减少、修复信号出现，不宜再做空；QQQ上方压力区减个股，跌下来买宽基。",
-   "id": "0c08af3e532f"
   }
  ]
 }
