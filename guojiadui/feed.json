@@ -1,7 +1,41 @@
 {
- "updatedAt": "2026-12-21T17:03:07.402902+00:00",
+ "updatedAt": "2026-12-21T17:45:21.499851+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部·镜像",
+   "timeCST": "2026-12-22 01:44",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "在怀疑中做多：上周高点对应SPY约728.54，嫌空间少可博733.53，周均涨幅推算压力约737.03；今天若收涨后续变猜涨跌，未给明确开平仓。",
+   "levelsSpy": "728.54 / 733.53 / 压力737.03",
+   "id": "aa36d588927f"
+  },
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-22 01:38",
+   "stance": "偏多",
+   "tickers": [
+    "PLTR"
+   ],
+   "summary": "认为PLTR今天已触底，持有212.5 Call；VWAP突破才可再冲日内高点，便宜入场者可部分减仓。",
+   "id": "8c10b93221cc"
+  },
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-22 01:36",
+   "stance": "偏多",
+   "tickers": [
+    "FTNT"
+   ],
+   "summary": "新开FTNT 12/26 195 Call小仓第二轮，转绿后已分批出30%再出20%，目标看197美元以上。",
+   "id": "1c4d09c03327"
+  },
   {
    "author": "Ashley",
    "source": "Ashley-期權",
@@ -550,40 +584,6 @@
    "summary": "频道提示SPY已到725附近、718 Call报价约7.35，FTNT 192.5 Call已卖出60%、成交3.00；涨幅已大，不追高，只作落袋记录。",
    "levelsSpy": "SPY约725.20",
    "id": "af06a93544af"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver会员俱乐部·镜像",
-   "timeCST": "2026-12-19 00:03",
-   "stance": "提示",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "提示当前空头仓位和情绪过重，低位追空要防挤空；未给新点位，神奇点位仍为旧版。",
-   "id": "cb4fa661d034"
-  },
-  {
-   "author": "Frank",
-   "source": "华尔街聚合·frank-trading",
-   "timeCST": "2026-12-19 00:02",
-   "stance": "提示",
-   "tickers": [
-    "LLY",
-    "XLP"
-   ],
-   "summary": "自述指数拉过关键位后小追了几张并翻倍，VIX同步回落；LLY仍是其重点盯的反弹标的。",
-   "id": "3ae03a6e8c3a"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver会员俱乐部·镜像",
-   "timeCST": "2026-12-18 23:56",
-   "stance": "观望偏空",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "认为指数这样上涨会让下周操作难度变高、不是好剧本，并担心周一也不回调；区间中间不追单，等确认。",
-   "id": "da8568d43325"
   }
  ]
 }
