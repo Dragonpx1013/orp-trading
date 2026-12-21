@@ -1,7 +1,33 @@
 {
- "updatedAt": "2026-12-21T14:39:25.151765+00:00",
+ "updatedAt": "2026-12-21T15:02:17.338928+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-21 22:54",
+   "stance": "观望偏空",
+   "tickers": [
+    "DIA",
+    "ANT",
+    "SPY"
+   ],
+   "summary": "稱科技股走弱、靠道指托盤，ANT被指數納入後遭出貨；未改日內劇本，區間中間不追單。",
+   "id": "42f6de4a0a5a"
+  },
+  {
+   "author": "Frank",
+   "source": "華爾街聚合·Frank討論精選",
+   "timeCST": "2026-12-21 22:53",
+   "stance": "中性",
+   "tickers": [
+    "MELI",
+    "ANT",
+    "LEN"
+   ],
+   "summary": "稱尚未進場、想買MELI，看衰ANT，LEN表現順暢下跌；未給進場價與止損。",
+   "id": "9abd766ccb3e"
+  },
   {
    "author": "Ashley",
    "source": "Ashley-期權",
@@ -45,6 +71,19 @@
    ],
    "summary": "FTNT 200 Call（2027/01/08到期）已部分止盈，未說全平。",
    "id": "98d8bf37ecc8"
+  },
+  {
+   "author": "Frank",
+   "source": "華爾街聚合·Frank討論精選",
+   "timeCST": "2026-12-21 22:28",
+   "stance": "观望偏空",
+   "tickers": [
+    "SPY",
+    "MU"
+   ],
+   "summary": "今早偏空但認今日大跌機率低、多為小幅震盪；長線看空明年，MU財報後強勢但他仍看空MU。",
+   "levelsSpy": "明年SPY約528.94–568.86（長線）",
+   "id": "185b75ddeb15"
   },
   {
    "author": "二代目",
@@ -557,44 +596,6 @@
    "summary": "发SPY当日点位图，提示按图中水平位做计划；图上价约715.21，未给行权价、到期日或止损，不等于开仓指令。",
    "levelsSpy": "上压719.89/724.74/728.11，下守714.95/713.12/710.02/705.70",
    "id": "db7c0279f056"
-  },
-  {
-   "author": "yekoi",
-   "source": "华尔街聚合·yekoi盘中状态更新",
-   "timeCST": "2026-12-18 21:16",
-   "stance": "观望偏空",
-   "tickers": [
-    "ANT"
-   ],
-   "summary": "yekoi的ANT空单已在140.1止损离场小亏；提示反弹再空可把止损挂140.1，等4小时20周期线跌破后右侧反弹再试。",
-   "id": "645eea987917"
-  },
-  {
-   "author": "enrich",
-   "source": "华尔街聚合·enrich期权",
-   "timeCST": "2026-12-18 13:59",
-   "stance": "提示",
-   "tickers": [
-    "AVGO",
-    "PLTR",
-    "META",
-    "RKLB",
-    "SPCX",
-    "MRVL"
-   ],
-   "summary": "给出12月18日观察名单AVGO、PLTR、META、RKLB、SPCX，并回顾此前MRVL交易收益超400%，未给具体开仓点位。",
-   "id": "31aea13cf525"
-  },
-  {
-   "author": "yekoi",
-   "source": "华尔街聚合·yekoi盘中状态更新",
-   "timeCST": "2026-12-18 11:00",
-   "stance": "偏空",
-   "tickers": [
-    "ANT"
-   ],
-   "summary": "yekoi对ANT小幅加空，未给止损点位。",
-   "id": "3ff300b78a68"
   }
  ]
 }
