@@ -1,7 +1,19 @@
 {
- "updatedAt": "2026-12-21T15:02:17.338928+00:00",
+ "updatedAt": "2026-12-21T15:18:57.245818+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-21 23:05",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "稱「25」一帶按理不易跌破，理由是同時打到28000；「25」推測指SPX 7250，未改劇本，區間中間不追單。",
+   "levelsSpy": "支撐約723.55（SPX 7250推測換算）",
+   "id": "8591415a3169"
+  },
   {
    "author": "Livernomore",
    "source": "Liver會員俱樂部·鏡像",
@@ -51,6 +63,17 @@
    "id": "02949a72ade3"
   },
   {
+   "author": "enrich",
+   "source": "華爾街聚合·enrich期權",
+   "timeCST": "2026-12-21 22:35",
+   "stance": "提示",
+   "tickers": [
+    "RKLB"
+   ],
+   "summary": "展示RKLB 62 Call（12/24到期）持倉收益，未明示新開倉或加減倉；是收益展示不是新進場訊號，勿追。",
+   "id": "9b1cd49461fa"
+  },
+  {
    "author": "Ashley",
    "source": "Ashley-期權",
    "timeCST": "2026-12-21 22:33",
@@ -86,6 +109,18 @@
    "id": "185b75ddeb15"
   },
   {
+   "author": "enrich",
+   "source": "華爾街聚合·enrich期權",
+   "timeCST": "2026-12-21 22:26",
+   "stance": "中性",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "貼SPY圖上點位：現價附近約731.4，上方735.4/740.3/744.3，下方726–727/723.1/719.6一帶。",
+   "levelsSpy": "731.4附近；上735.4/740.3；下726–727/723.1",
+   "id": "7d7c84349356"
+  },
+  {
    "author": "二代目",
    "source": "Liver·每日SPX神奇點位",
    "timeCST": "2026-12-21 22:24",
@@ -107,6 +142,21 @@
    ],
    "summary": "认为今日直接融漲是最差劇本，會擠占後續上漲空間、拉低聖誕做多盈虧比；原本等回踩確認低點再做，未明示開平倉。",
    "id": "3fb3f0850794"
+  },
+  {
+   "author": "enrich",
+   "source": "華爾街聚合·enrich期權",
+   "timeCST": "2026-12-21 09:51",
+   "stance": "观望偏多",
+   "tickers": [
+    "RKLB",
+    "MRVL",
+    "GOOGL",
+    "MSFT",
+    "PLTR"
+   ],
+   "summary": "盤前觀察名單含RKLB、MRVL、BE、GOOGL、MSFT、SPCX、PLTR；稱Mag7偏強、QQQ結構轉建設性，RKLB仍為首選。",
+   "id": "d91586d4c78c"
   },
   {
    "author": "Livernomore",
@@ -542,60 +592,6 @@
    ],
    "summary": "开仓提示FTNT 190美元call、本周到期、约0.70，定位高风险彩票型交易，未给止损。",
    "id": "07c46977f801"
-  },
-  {
-   "author": "Frank",
-   "source": "华尔街聚合·Frank",
-   "timeCST": "2026-12-18 22:28",
-   "stance": "偏空",
-   "tickers": [
-    "CRWV",
-    "AAPL",
-    "ANT",
-    "QQQ",
-    "MU"
-   ],
-   "summary": "主线做空、多单只是打野；尾盘空CRWV确定性最高，也提空AAPL，ANT/QQQ末日多单只小仓，没信心不参与。未给点位与止损，尾盘单收盘前出。",
-   "id": "8a40eca458ae"
-  },
-  {
-   "author": "顺哥",
-   "source": "华尔街聚合·顺哥禁言区",
-   "timeCST": "2026-12-18 22:25",
-   "stance": "观望偏多",
-   "tickers": [
-    "SPY",
-    "VOO",
-    "QQQ",
-    "SOXX"
-   ],
-   "summary": "大盘内部修复更明显，未必已见最低、仍有震荡；逢跌买入布局宽基与半导体ETF，第一目标看SPY约738.52。",
-   "levelsSpy": "第一目标约738.52",
-   "id": "19c9a3538d3d"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver会员俱乐部·镜像",
-   "timeCST": "2026-12-18 22:23",
-   "stance": "观望偏多",
-   "tickers": [
-    "ANT",
-    "MU"
-   ],
-   "summary": "称走势仍在剧本内，倾向做多到尾盘并避开MU；尾盘15:49 ET只短打ANT call约5-9分钟，大盘方向不确定，大科技最后10分钟或被卖。神奇点位无更新。",
-   "id": "a5e5d84762a5"
-  },
-  {
-   "author": "enrich",
-   "source": "华尔街聚合·enrich期权",
-   "timeCST": "2026-12-18 22:12",
-   "stance": "提示",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "发SPY当日点位图，提示按图中水平位做计划；图上价约715.21，未给行权价、到期日或止损，不等于开仓指令。",
-   "levelsSpy": "上压719.89/724.74/728.11，下守714.95/713.12/710.02/705.70",
-   "id": "db7c0279f056"
   }
  ]
 }
