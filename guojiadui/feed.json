@@ -1,7 +1,19 @@
 {
- "updatedAt": "2026-12-21T16:51:46.012297+00:00",
+ "updatedAt": "2026-12-21T16:55:49.022471+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Ashley",
+   "source": "Ashley-期權",
+   "timeCST": "2026-12-22 00:46",
+   "stance": "提示",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "提醒SPY 729需守住，守不住可能轉跌；未見新開倉或平倉，也未提新標的、行權價或到期日。",
+   "levelsSpy": "SPY 729.00支撐",
+   "id": "c479706ff507"
+  },
   {
    "author": "Livernomore",
    "source": "Liver會員俱樂部·鏡像",
@@ -574,18 +586,6 @@
    "summary": "频道提示SPY 718 Call首轮涨幅已超200%、属小额彩票性质，PANW波段期权进入价内且723目标达成，FTNT末轮成交；已大涨不追。",
    "levelsSpy": "SPY约723.90",
    "id": "624cc3fc12e5"
-  },
-  {
-   "author": "tradeupk",
-   "source": "华尔街聚合 tradeupk期权",
-   "timeCST": "2026-12-18 23:49",
-   "stance": "偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "22:51提示买入SPY 722 Call（12/18到期），23:49称涨幅已达+150%；涨幅已大，0DTE追高风险高，只作记录不追。",
-   "levelsSpy": "722",
-   "id": "377c73b8cee3"
   }
  ]
 }
