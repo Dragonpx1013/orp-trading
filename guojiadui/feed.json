@@ -1,7 +1,19 @@
 {
- "updatedAt": "2026-12-21T16:14:30.416414+00:00",
+ "updatedAt": "2026-12-21T16:51:46.012297+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-22 00:20",
+   "stance": "提示",
+   "tickers": [
+    "DIA",
+    "SPY"
+   ],
+   "summary": "抱怨道瓊指數拖累盤面；未給新點位，未宣告劇本失效或方向改變，延續先前不追高的態度。",
+   "id": "f43faa2c7c71"
+  },
   {
    "author": "Livernomore",
    "source": "Liver會員俱樂部·鏡像",
@@ -574,19 +586,6 @@
    "summary": "22:51提示买入SPY 722 Call（12/18到期），23:49称涨幅已达+150%；涨幅已大，0DTE追高风险高，只作记录不追。",
    "levelsSpy": "722",
    "id": "377c73b8cee3"
-  },
-  {
-   "author": "Frank",
-   "source": "华尔街聚合·frank-trading",
-   "timeCST": "2026-12-18 23:47",
-   "stance": "观望偏多",
-   "tickers": [
-    "SPY",
-    "VIX",
-    "LLY"
-   ],
-   "summary": "认为大盘还能涨，VIX下跌带动vanna挤压是今日主线；不再追买call，转盯LLY反弹。",
-   "id": "2d4dd0ea1c34"
   }
  ]
 }
