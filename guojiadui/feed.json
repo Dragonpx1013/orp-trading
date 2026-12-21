@@ -1,7 +1,29 @@
 {
- "updatedAt": "2026-12-21T15:18:57.245818+00:00",
+ "updatedAt": "2026-12-21T15:38:39.551380+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Ashley",
+   "source": "Ashley-期權",
+   "timeCST": "2026-12-21 23:31",
+   "stance": "提示",
+   "tickers": [
+    "AMZN"
+   ],
+   "summary": "新開12/23 AMZN 272.5 Call並設止損，23:31止損已觸發離場；該單已結束，不要再追。",
+   "id": "69189709652d"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-21 23:22",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "稱若剛才低點不破、且一定要交易，傾向往上偏多操作，強調只做自己能控制的事；未明言開平倉，區間中間不追單。",
+   "id": "960158c67d64"
+  },
   {
    "author": "Livernomore",
    "source": "Liver會員俱樂部·鏡像",
@@ -13,6 +35,17 @@
    "summary": "稱「25」一帶按理不易跌破，理由是同時打到28000；「25」推測指SPX 7250，未改劇本，區間中間不追單。",
    "levelsSpy": "支撐約723.55（SPX 7250推測換算）",
    "id": "8591415a3169"
+  },
+  {
+   "author": "Ashley",
+   "source": "Ashley-期權",
+   "timeCST": "2026-12-21 23:01",
+   "stance": "偏多",
+   "tickers": [
+    "PLTR"
+   ],
+   "summary": "新開本週PLTR 212.5 Call後少量攤低成本，看213以上、目標再創歷史新高；並提醒本週交易日少、週選擇權時間損耗高不宜重倉。單張成本超跟單上限，不適合跟。",
+   "id": "f571adee860d"
   },
   {
    "author": "Livernomore",
@@ -558,40 +591,6 @@
    "summary": "认为SPY还要继续上攻，建议用移动止损守利润；守住当前位置上方看720/725。",
    "levelsSpy": "SPY 720/725",
    "id": "436bb7588cf3"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver会员俱乐部镜像",
-   "timeCST": "2026-12-18 22:47",
-   "stance": "提示",
-   "tickers": [
-    "ANT"
-   ],
-   "summary": "回应ANT尾盘拉太高call是否难做：可参考11月30日谷歌走势，拉得多不代表之后不再拉；做不做、拉升后走不走自行决定，无明确指令。",
-   "id": "cbfcc384974a"
-  },
-  {
-   "author": "Ashley（艾雪莉）-期权",
-   "source": "Ashley期权频道",
-   "timeCST": "2026-12-18 22:46",
-   "stance": "偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "开仓提示SPY 718美元call、0DTE、约1.75，小额参与，未给止损；22:50称已部分止盈，未指明哪一笔。",
-   "levelsSpy": "718",
-   "id": "c562e8c1a685"
-  },
-  {
-   "author": "Ashley（艾雪莉）-期权",
-   "source": "Ashley期权频道",
-   "timeCST": "2026-12-18 22:43",
-   "stance": "偏多",
-   "tickers": [
-    "FTNT"
-   ],
-   "summary": "开仓提示FTNT 190美元call、本周到期、约0.70，定位高风险彩票型交易，未给止损。",
-   "id": "07c46977f801"
   }
  ]
 }
