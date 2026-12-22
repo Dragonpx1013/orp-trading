@@ -1,7 +1,53 @@
 {
- "updatedAt": "2026-12-22T16:23:47.666237+00:00",
+ "updatedAt": "2026-12-22T16:38:29.989734+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-23 00:36",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "日內偏弱但本週偏多框架不變，當前下跌視為回踩；未給新開倉、合約或止損，區間中間不追單。",
+   "levelsSpy": "週四收盤分界約728.54",
+   "id": "f2ee0d4d6476"
+  },
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期權",
+   "timeCST": "2026-12-23 00:29",
+   "stance": "观望",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "假期成交量下本週市場難交易；未給新開倉、點位或止損。",
+   "id": "d7df0065c355"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-23 00:27",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "押本週收漲、傾向週四收在SPY約728.54上方，不必賭SPY約738.52；提醒勿追漲殺跌，未給合約與止損。",
+   "levelsSpy": "週四收盤分界約728.54，上方約738.52不追",
+   "id": "ce0514a752b0"
+  },
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期權",
+   "timeCST": "2026-12-23 00:24",
+   "stance": "观望偏空",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "SPY創日內新低、重回弱勢，若此處守不住可能繼續下探；未給新開倉、點位或止損。",
+   "id": "faa5ccf532ba"
+  },
   {
    "author": "Livernomore",
    "source": "Liver會員俱樂部·鏡像",
@@ -544,50 +590,6 @@
    ],
    "summary": "稱尚未進場、想買MELI，看衰ANT，LEN表現順暢下跌；未給進場價與止損。",
    "id": "9abd766ccb3e"
-  },
-  {
-   "author": "Ashley",
-   "source": "Ashley-期權",
-   "timeCST": "2026-12-21 22:38",
-   "stance": "提示",
-   "tickers": [
-    "PLTR"
-   ],
-   "summary": "PLTR 217.5 Call下週到期已開始止盈減倉，未說全平。",
-   "id": "c4408e1ba2fa"
-  },
-  {
-   "author": "Ashley",
-   "source": "Ashley-期權",
-   "timeCST": "2026-12-21 22:36",
-   "stance": "偏多",
-   "tickers": [
-    "PLTR"
-   ],
-   "summary": "新開倉提示 PLTR 217.5 Call下週到期，權利金2.95、未給止損；單張成本超Peixin上限，不適合跟。",
-   "id": "02949a72ade3"
-  },
-  {
-   "author": "enrich",
-   "source": "華爾街聚合·enrich期權",
-   "timeCST": "2026-12-21 22:35",
-   "stance": "提示",
-   "tickers": [
-    "RKLB"
-   ],
-   "summary": "展示RKLB 62 Call（12/24到期）持倉收益，未明示新開倉或加減倉；是收益展示不是新進場訊號，勿追。",
-   "id": "9b1cd49461fa"
-  },
-  {
-   "author": "Ashley",
-   "source": "Ashley-期權",
-   "timeCST": "2026-12-21 22:33",
-   "stance": "偏多",
-   "tickers": [
-    "IONQ"
-   ],
-   "summary": "新開倉提示 IONQ 37 Call下週到期，權利金2.50、止損2.00；單張成本超Peixin上限，不適合跟。",
-   "id": "a2d64fcfe41f"
   }
  ]
 }
