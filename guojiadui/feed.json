@@ -1,7 +1,101 @@
 {
- "updatedAt": "2026-12-22T15:15:53.194595+00:00",
+ "updatedAt": "2026-12-22T16:23:47.666237+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-23 00:20",
+   "stance": "观望偏空",
+   "tickers": [
+    "SPY",
+    "QQQ"
+   ],
+   "summary": "日內NQ再破新低、半導體偏弱且利空多，盤面轉磨盤；未給新開倉，日內不追單。",
+   "id": "74cf7082abdf"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-23 00:19",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "本週仍可能摸SPY約738.52，前提是PCE不出問題；想做可看週四收在SPY約728.54上方，未給合約與止損。",
+   "levelsSpy": "週四收盤分界約728.54，上看約738.52",
+   "id": "bd1d86ffd3f9"
+  },
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期權",
+   "timeCST": "2026-12-22 23:57",
+   "stance": "观望偏空",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "盤面又轉弱勢，若此處守不住可能再探低點；未給新開倉。",
+   "id": "e1caedc055df"
+  },
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期權",
+   "timeCST": "2026-12-22 23:56",
+   "stance": "观望",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "SPY 728的0DTE Call彩票倉已平倉滾動止盈，該單結束，不要再追。",
+   "levelsSpy": "SPY 728行權價",
+   "id": "ef70ee4d4a6a"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-22 23:48",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "預期本週可能觸及SPY約738.52一線；另稱開盤若漲約3%該倉位不應虧損，未給新開倉、合約或止損，區間中間不追單。",
+   "levelsSpy": "SPY約738.52（SPX 7400換算）",
+   "id": "450d9bab325d"
+  },
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期權",
+   "timeCST": "2026-12-22 23:47",
+   "stance": "偏多",
+   "tickers": [
+    "SHOP"
+   ],
+   "summary": "SHOP本週175 Call（提示3.65、止損3.10）已在4.15部分止盈；此前SHOP 180 Call小倉投機亦分批止盈。單張成本超跟單上限，不適合跟。",
+   "id": "6750336fb855"
+  },
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期權",
+   "timeCST": "2026-12-22 23:29",
+   "stance": "偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "用已實現利潤小倉再投入SPY 728 0DTE Call、提示1.55；此前727 Put已賣80%。未給止損，權利金超跟單上限，不適合跟。",
+   "levelsSpy": "SPY 728行權價",
+   "id": "6d9ff5043472"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-22 23:28",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "消費者信心數據後SPY約728.54一線被砸穿，他仍維持本週看多，但強調日內槓桿扛不住波動、關鍵位破了就不能硬扛；未給新開倉。",
+   "levelsSpy": "SPY約728.54被砸穿",
+   "id": "b62e67a20480"
+  },
   {
    "author": "Livernomore",
    "source": "Liver會員俱樂部·鏡像",
@@ -57,6 +151,18 @@
    "summary": "大盤仍震盪修正但趨勢慢慢向上；今天再加GOOGL看300，NVDA 133附近為支撐、長線可小買，SOXX準備買一點，現金多慢慢買。未給止損。",
    "levelsSpy": "SPY趨勢目標約738.52",
    "id": "e00c1f326e42"
+  },
+  {
+   "author": "Frank",
+   "source": "華爾街聚合·Frank-禁言群",
+   "timeCST": "2026-12-22 22:40",
+   "stance": "提示",
+   "tickers": [
+    "ANDD"
+   ],
+   "summary": "短線加了ANDD，拉回145止損；未給合約細節，屬他的短線倉位提示，不宜追。",
+   "levelsSpy": "ANDD 145止損",
+   "id": "86a8cf8b310b"
   },
   {
    "author": "Livernomore",
@@ -126,6 +232,29 @@
    "summary": "盤前把回落視為機會、不因FOMO追高，預期週四收盤高於當時位置，並認為當時是較好的週線級別回調布局點。",
    "levelsSpy": "集中支撐約728.04",
    "id": "a1f4955a4a73"
+  },
+  {
+   "author": "Frank",
+   "source": "華爾街聚合·Frank-禁言群",
+   "timeCST": "2026-12-22 21:25",
+   "stance": "观望",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "盤前劇本：SPY約724.55-733.53區間，反抽730.54-731.04不過偏空、假跌破拉回728.54偏多、跌破727.54小倉追空、衝過731.04小倉追多；10點數據前避末日期權。",
+   "levelsSpy": "區間724.55-733.53；731.04上方追多、727.54下方追空",
+   "id": "d7d68977ee83"
+  },
+  {
+   "author": "Frank",
+   "source": "華爾街聚合·Frank-禁言群",
+   "timeCST": "2026-12-22 04:35",
+   "stance": "偏多",
+   "tickers": [
+    "CNC"
+   ],
+   "summary": "小量買了CNC三月到期Call，未給行權價與止損；時間較早，僅作持倉背景。",
+   "id": "b4b2e6139ec5"
   },
   {
    "author": "Ashley（艾雪莉）",
@@ -459,135 +588,6 @@
    ],
    "summary": "新開倉提示 IONQ 37 Call下週到期，權利金2.50、止損2.00；單張成本超Peixin上限，不適合跟。",
    "id": "a2d64fcfe41f"
-  },
-  {
-   "author": "Ashley",
-   "source": "Ashley-期權",
-   "timeCST": "2026-12-21 22:32",
-   "stance": "提示",
-   "tickers": [
-    "FTNT"
-   ],
-   "summary": "FTNT 200 Call（2027/01/08到期）已部分止盈，未說全平。",
-   "id": "98d8bf37ecc8"
-  },
-  {
-   "author": "Frank",
-   "source": "華爾街聚合·Frank討論精選",
-   "timeCST": "2026-12-21 22:28",
-   "stance": "观望偏空",
-   "tickers": [
-    "SPY",
-    "MU"
-   ],
-   "summary": "今早偏空但認今日大跌機率低、多為小幅震盪；長線看空明年，MU財報後強勢但他仍看空MU。",
-   "levelsSpy": "明年SPY約528.94–568.86（長線）",
-   "id": "185b75ddeb15"
-  },
-  {
-   "author": "enrich",
-   "source": "華爾街聚合·enrich期權",
-   "timeCST": "2026-12-21 22:26",
-   "stance": "中性",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "貼SPY圖上點位：現價附近約731.4，上方735.4/740.3/744.3，下方726–727/723.1/719.6一帶。",
-   "levelsSpy": "731.4附近；上735.4/740.3；下726–727/723.1",
-   "id": "7d7c84349356"
-  },
-  {
-   "author": "二代目",
-   "source": "Liver·每日SPX神奇點位",
-   "timeCST": "2026-12-21 22:24",
-   "stance": "中性",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "12/21日內計劃：先看開盤爭奪區，突破等回踩、跌破等反抽，不在區間中間追單；下方承接區失守則支撐邏輯失效。",
-   "levelsSpy": "中軸725.05；承接723.55；壓力730.04-731.04",
-   "id": "55fef696e708"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver会员俱乐部·镜像",
-   "timeCST": "2026-12-21 22:14",
-   "stance": "观望偏空",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "认为今日直接融漲是最差劇本，會擠占後續上漲空間、拉低聖誕做多盈虧比；原本等回踩確認低點再做，未明示開平倉。",
-   "id": "3fb3f0850794"
-  },
-  {
-   "author": "順哥",
-   "source": "華爾街聚合·順哥禁言區",
-   "timeCST": "2026-12-21 13:35",
-   "stance": "偏多",
-   "tickers": [
-    "GOOGL"
-   ],
-   "summary": "GOOGL為其最大倉位，認為257附近買入者可留至300以上；此為波段持倉觀點，非盤中追單訊號，未給止損。",
-   "id": "86d43eb8e3ac"
-  },
-  {
-   "author": "順哥",
-   "source": "華爾街聚合·順哥禁言區",
-   "timeCST": "2026-12-21 13:30",
-   "stance": "观望偏多",
-   "tickers": [
-    "SPY",
-    "QQQ"
-   ],
-   "summary": "預期未來兩週震盪但趨勢反彈，12月下半月偏上行；QQQ站穩675後嘗試向700突破。",
-   "levelsSpy": "SPY壓力約738.52-748.50",
-   "id": "db9317b0b95c"
-  },
-  {
-   "author": "enrich",
-   "source": "華爾街聚合·enrich期權",
-   "timeCST": "2026-12-21 09:51",
-   "stance": "观望偏多",
-   "tickers": [
-    "RKLB",
-    "MRVL",
-    "GOOGL",
-    "MSFT",
-    "PLTR"
-   ],
-   "summary": "盤前觀察名單含RKLB、MRVL、BE、GOOGL、MSFT、SPCX、PLTR；稱Mag7偏強、QQQ結構轉建設性，RKLB仍為首選。",
-   "id": "d91586d4c78c"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver会员俱乐部镜像",
-   "timeCST": "2026-12-19 05:08",
-   "stance": "中性",
-   "tickers": [],
-   "summary": "盘尾感叹此前判断基本验证，称赞对方时点精准并致谢，提醒不要拉踩他人；未给新方向或点位。",
-   "id": "a14895bc845b"
-  },
-  {
-   "author": "Ashley（艾雪莉）-期权",
-   "source": "Ashley期权频道",
-   "timeCST": "2026-12-19 04:52",
-   "stance": "偏多",
-   "tickers": [
-    "FTNT"
-   ],
-   "summary": "提到FTNT 200美元行权价看涨期权，权利金5.10美元、小仓位波段，到期日最后表述为2027年1月8日。单张约510美元，超Peixin单笔150美元上限。",
-   "id": "ee3c9b544b20"
-  },
-  {
-   "author": "enrich",
-   "source": "华尔街聚合 enrich期权",
-   "timeCST": "2026-12-19 04:40",
-   "stance": "偏多",
-   "tickers": [
-    "RKLB"
-   ],
-   "summary": "enrich继续看好RKLB，持有12/24到期62美元Call且浮盈扩大；未给新开仓价或止损，不构成清晰的新入场机会。",
-   "id": "e0041697e3d5"
   }
  ]
 }
