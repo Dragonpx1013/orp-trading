@@ -1,7 +1,75 @@
 {
- "updatedAt": "2026-12-22T14:36:56.700542+00:00",
+ "updatedAt": "2026-12-22T15:15:53.194595+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-22 23:06",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "支撐反覆受測不能久守；若守不住，日內多單理論上要走，較遠期部位相對可留。真要槓桿選遠期、不要日內。未給合約與止損。",
+   "levelsSpy": "SPY防守728.04-728.54，轉強分界731.04",
+   "id": "83ae348c8311"
+  },
+  {
+   "author": "順哥",
+   "source": "華爾街聚合·順哥禁言區",
+   "timeCST": "2026-12-22 22:55",
+   "stance": "偏多",
+   "tickers": [
+    "QQQ",
+    "VOO",
+    "SOXX",
+    "MU",
+    "SNDK",
+    "MRVL"
+   ],
+   "summary": "利用回調繼續加QQQ，短線先看675再看700；MU、SNDK、MRVL有吸引力但已有倉位，現主要做VOO、SOXX、QQQ。未給止損。",
+   "id": "13f64c4b06c7"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-22 22:52",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY",
+    "QQQ"
+   ],
+   "summary": "NQ拖後腿需止跌；SPY若過不了731.04附近容易轉震盪，區間中間不追單，等突破或回踩確認。",
+   "levelsSpy": "SPY 731.04為震盪/轉強分界",
+   "id": "b42e59b95da5"
+  },
+  {
+   "author": "順哥",
+   "source": "華爾街聚合·順哥禁言區",
+   "timeCST": "2026-12-22 22:49",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY",
+    "GOOGL",
+    "NVDA",
+    "SOXX"
+   ],
+   "summary": "大盤仍震盪修正但趨勢慢慢向上；今天再加GOOGL看300，NVDA 133附近為支撐、長線可小買，SOXX準備買一點，現金多慢慢買。未給止損。",
+   "levelsSpy": "SPY趨勢目標約738.52",
+   "id": "e00c1f326e42"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-22 22:35",
+   "stance": "偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "明確看漲，前提是SPY 728.04-728.54支撐區不破；跌破則劇本轉防守，不在中間追單。",
+   "levelsSpy": "SPY支撐728.04-728.54",
+   "id": "4c8667c94017"
+  },
   {
    "author": "Livernomore",
    "source": "Liver會員俱樂部·鏡像",
@@ -196,6 +264,17 @@
    ],
    "summary": "耐心等下一筆交易，暫無新開倉；把 HOOD 列入觀察，理由是日線雙底接近頸線突破、當日相對強度不錯，未給行權價、到期日或止損。",
    "id": "cf2cb7703721"
+  },
+  {
+   "author": "順哥",
+   "source": "華爾街聚合·順哥禁言區",
+   "timeCST": "2026-12-22 00:11",
+   "stance": "提示",
+   "tickers": [
+    "ANT"
+   ],
+   "summary": "認為ANT上週155估值偏高、系統內在價值約85附近，但處上升趨勢，做空冒險；未給做空點位或止損。",
+   "id": "c178d27dbae1"
   },
   {
    "author": "Livernomore",
@@ -441,6 +520,30 @@
    "id": "3fb3f0850794"
   },
   {
+   "author": "順哥",
+   "source": "華爾街聚合·順哥禁言區",
+   "timeCST": "2026-12-21 13:35",
+   "stance": "偏多",
+   "tickers": [
+    "GOOGL"
+   ],
+   "summary": "GOOGL為其最大倉位，認為257附近買入者可留至300以上；此為波段持倉觀點，非盤中追單訊號，未給止損。",
+   "id": "86d43eb8e3ac"
+  },
+  {
+   "author": "順哥",
+   "source": "華爾街聚合·順哥禁言區",
+   "timeCST": "2026-12-21 13:30",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY",
+    "QQQ"
+   ],
+   "summary": "預期未來兩週震盪但趨勢反彈，12月下半月偏上行；QQQ站穩675後嘗試向700突破。",
+   "levelsSpy": "SPY壓力約738.52-748.50",
+   "id": "db9317b0b95c"
+  },
+  {
    "author": "enrich",
    "source": "華爾街聚合·enrich期權",
    "timeCST": "2026-12-21 09:51",
@@ -485,100 +588,6 @@
    ],
    "summary": "enrich继续看好RKLB，持有12/24到期62美元Call且浮盈扩大；未给新开仓价或止损，不构成清晰的新入场机会。",
    "id": "e0041697e3d5"
-  },
-  {
-   "author": "enrich",
-   "source": "华尔街聚合·enrich期权",
-   "timeCST": "2026-12-19 04:08",
-   "stance": "偏多",
-   "tickers": [
-    "RKLB"
-   ],
-   "summary": "enrich表示RKLB走势强劲、正在赚钱，并计划保留一半仓位到下周；未给出新的入场点位或止损。",
-   "id": "37319794cd18"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver会员俱乐部·镜像",
-   "timeCST": "2026-12-19 03:39",
-   "stance": "观望偏空",
-   "tickers": [
-    "NET"
-   ],
-   "summary": "提示NET出现组合大空单，但该股已经跌了不少；未给新点位或跟空指令，低位不追。",
-   "id": "c9bebbbb40c9"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver会员俱乐部·镜像",
-   "timeCST": "2026-12-19 03:09",
-   "stance": "观望",
-   "tickers": [
-    "SPY",
-    "MU"
-   ],
-   "summary": "续称下周行情更难做、此前已多次提醒；原以为MU走弱会拖大盘，实际未拖下去。无新点位，不预猜、等盘面确认。",
-   "id": "149920f1be78"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver会员俱乐部·镜像",
-   "timeCST": "2026-12-19 03:08",
-   "stance": "观望",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "提醒不要预先猜下周走势，先看盘面确认再定剧本，无新点位。",
-   "id": "e7dbf8753459"
-  },
-  {
-   "author": "Frank",
-   "source": "华尔街聚合 Frank",
-   "timeCST": "2026-12-19 03:02",
-   "stance": "观望",
-   "tickers": [
-    "MRNA"
-   ],
-   "summary": "Frank称已离场MRNA，并表示若价格上不了245就放弃该位置；未给新开仓点位。",
-   "id": "2f2b03ec842b"
-  },
-  {
-   "author": "Frank",
-   "source": "华尔街聚合 Frank",
-   "timeCST": "2026-12-19 02:50",
-   "stance": "观望偏空",
-   "tickers": [
-    "ANT",
-    "HD",
-    "LEN",
-    "QQQ"
-   ],
-   "summary": "Frank称ANT可能借指数纳入炒高出货、或成阶段大顶；他加了HD一月仓与QQQ put，并做空财报后反弹的LEN，未给可跟单点位。",
-   "id": "1ad0f7de88b0"
-  },
-  {
-   "author": "Ashley（艾雪莉）",
-   "source": "Ashley-期权",
-   "timeCST": "2026-12-19 02:28",
-   "stance": "观望偏空",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "盘中短暂试了SPY当日726看跌彩票仓后很快平掉，认为5分钟熊旗但风险过大不想冒险，尾盘以复盘为主。",
-   "levelsSpy": "SPY 726附近",
-   "id": "5505ca464208"
-  },
-  {
-   "author": "Ashley（艾雪莉）-期权频道",
-   "source": "Discord Ashley期权",
-   "timeCST": "2026-12-19 02:13",
-   "stance": "提示",
-   "tickers": [
-    "AMAT",
-    "QQQ"
-   ],
-   "summary": "频道更新AMAT本周到期322.5 Call小仓彩票单，入场参考约2.50美元、现报约2.40美元并提示风险；单张权利金约250美元超150上限，不跟。",
-   "id": "d13bdcf0b6da"
   }
  ]
 }
