@@ -1,7 +1,64 @@
 {
- "updatedAt": "2026-12-21T17:45:21.499851+00:00",
+ "updatedAt": "2026-12-21T20:29:48.481700+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期權",
+   "timeCST": "2026-12-22 03:06",
+   "stance": "观望",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "已平掉先前SPY 730的0DTE Call，理由是730關口可能被跌破；該單已結束，不要再追。",
+   "levelsSpy": "SPY 730.00關口",
+   "id": "919a0792388e"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-22 03:00",
+   "stance": "观望",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "估計今天盤面大概就這樣了；未給新點位，未提開平倉，也未宣告劇本失效，尾盤不追單。",
+   "id": "7e4caafe7fc7"
+  },
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期權",
+   "timeCST": "2026-12-22 02:48",
+   "stance": "提示",
+   "tickers": [
+    "PLTR"
+   ],
+   "summary": "認為PLTR五分鐘圖正在形成旗形整理；未提新的開平倉，也未給止損或目標。",
+   "id": "0326f9d531e4"
+  },
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期權",
+   "timeCST": "2026-12-22 01:58",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "認為盤面正在形成雙底；該條未明標的、承接前文，未給止損或目標。",
+   "id": "fb491bfc2cb8"
+  },
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期權",
+   "timeCST": "2026-12-22 01:57",
+   "stance": "偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "新開SPY 730行權價0DTE實值彩票Call，未給止損或目標；此單03:06已平，勿追，權利金須核對跟單上限。",
+   "levelsSpy": "SPY 730.00行權價",
+   "id": "fe4027b691c7"
+  },
   {
    "author": "Livernomore",
    "source": "Liver会员俱乐部·镜像",
@@ -13,6 +70,18 @@
    "summary": "在怀疑中做多：上周高点对应SPY约728.54，嫌空间少可博733.53，周均涨幅推算压力约737.03；今天若收涨后续变猜涨跌，未给明确开平仓。",
    "levelsSpy": "728.54 / 733.53 / 压力737.03",
    "id": "aa36d588927f"
+  },
+  {
+   "author": "Frank",
+   "source": "華爾街聚合·Frank-討論精選",
+   "timeCST": "2026-12-22 01:43",
+   "stance": "中性",
+   "tickers": [
+    "SPY",
+    "DBA"
+   ],
+   "summary": "偏空 put 操作後已平末日期權、只留遠期，認為聖誕前行情清淡、等節後再看；最新稱 DBA 已回本，未給明確止損。",
+   "id": "a751848fde53"
   },
   {
    "author": "Ashley（艾雪莉）",
@@ -59,6 +128,17 @@
    ],
    "summary": "抱怨道瓊指數拖累盤面；未給新點位，未宣告劇本失效或方向改變，延續先前不追高的態度。",
    "id": "f43faa2c7c71"
+  },
+  {
+   "author": "enrich",
+   "source": "華爾街聚合·enrich期權",
+   "timeCST": "2026-12-22 00:13",
+   "stance": "观望偏多",
+   "tickers": [
+    "HOOD"
+   ],
+   "summary": "耐心等下一筆交易，暫無新開倉；把 HOOD 列入觀察，理由是日線雙底接近頸線突破、當日相對強度不錯，未給行權價、到期日或止損。",
+   "id": "cf2cb7703721"
   },
   {
    "author": "Livernomore",
@@ -498,92 +578,6 @@
    ],
    "summary": "指出XLP历史极值连跌、统计上有反转胜率，并称前两天已提醒了结put；流动性薄，追空需谨慎。",
    "id": "9fe034bf899f"
-  },
-  {
-   "author": "Frank",
-   "source": "华尔街聚合 Frank",
-   "timeCST": "2026-12-19 01:13",
-   "stance": "观望偏空",
-   "tickers": [
-    "CMG",
-    "VIX"
-   ],
-   "summary": "Frank称只做SPX/NDX成分与医疗方向，CMG下周继续找机会空；低VIX下偏好单腿put凸性，但未给行权价与止损。",
-   "id": "bd38d295c357"
-  },
-  {
-   "author": "Frank",
-   "source": "华尔街聚合 Frank",
-   "timeCST": "2026-12-19 00:57",
-   "stance": "观望偏多",
-   "tickers": [
-    "SPX",
-    "QQQ",
-    "VIX"
-   ],
-   "summary": "Frank认为盘中是gamma与vanna挤压，VIX在18附近跌不动后已走掉SPX call；上方追call反而破坏环境，不建议高位追多。",
-   "id": "946c97dfd94e"
-  },
-  {
-   "author": "tradeupk",
-   "source": "华尔街聚合 tradeupk期权",
-   "timeCST": "2026-12-19 00:53",
-   "stance": "提示",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "此前SPY 722 Call（12/18到期）浮盈持续扩大，00:52称报价约6.00、较入场约+500%，未见平仓指令；涨幅已大，不追高。",
-   "levelsSpy": "722",
-   "id": "aedae81e0759"
-  },
-  {
-   "author": "Ashley（艾雪莉）",
-   "source": "Ashley-期权",
-   "timeCST": "2026-12-19 00:49",
-   "stance": "偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "频道再提示SPY 708 Call 1DTE约2.70（止损2.30）与718 Call 0DTE约1.75小仓彩票；入场已久，现价勿照抄跟单。",
-   "id": "7b72a3e7978c"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver会员俱乐部·镜像",
-   "timeCST": "2026-12-19 00:38",
-   "stance": "提示",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "盘中提到SPX 7315-25一带（SPY约730.04-731.04），另有简写数字未补全不解读；神奇点位仍无新版，区间中间不追单。",
-   "levelsSpy": "SPY约730.04-731.04",
-   "id": "5b91c979093f"
-  },
-  {
-   "author": "Ashley（艾雪莉）",
-   "source": "Ashley-期权",
-   "timeCST": "2026-12-19 00:12",
-   "stance": "偏多",
-   "tickers": [
-    "FTNT",
-    "SPY"
-   ],
-   "summary": "频道开仓提示：FTNT 190 Call本周到期约0.70彩票仓，SPY 718 Call 0DTE约2.35利润滚动；均为彩票性质，不追高。",
-   "levelsSpy": "SPY约725附近",
-   "id": "20b2ac7870e4"
-  },
-  {
-   "author": "Ashley（艾雪莉）",
-   "source": "Ashley-期权",
-   "timeCST": "2026-12-19 00:06",
-   "stance": "提示",
-   "tickers": [
-    "SPY",
-    "FTNT"
-   ],
-   "summary": "频道提示SPY已到725附近、718 Call报价约7.35，FTNT 192.5 Call已卖出60%、成交3.00；涨幅已大，不追高，只作落袋记录。",
-   "levelsSpy": "SPY约725.20",
-   "id": "af06a93544af"
   }
  ]
 }
