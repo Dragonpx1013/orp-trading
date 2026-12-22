@@ -975,25 +975,45 @@ cycle();
 function sgn(v){return (v>=0?'+':'')+Number(v).toFixed(1);}
 fetch('board.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(b){
   if(!b||!b.shareDate)return;
+  var codes=Object.keys(b.etfs||{});
+  var up=codes.filter(function(c){return b.etfs[c].flow1d>0;}).length;
+  var f300=(b.etfs&&b.etfs['510300'])?b.etfs['510300'].flow1d:0;
+  var rest=b.flow1d-f300;
   var cn=document.getElementById('cn');
   if(cn){
     var head=cn.querySelector('.line b'); if(head)head.textContent=b.shareDate+'\u3000沪市六只 · T+1 复核';
     var v=cn.querySelector('.verdict'); if(v)v.textContent=b.verdict;
     var sub=cn.querySelector('.subtag');
-    if(sub){
-      var f300=(b.etfs&&b.etfs['510300'])?b.etfs['510300'].flow1d:0;
-      var rest=b.flow1d-f300;
-      sub.innerHTML='核心6只近1日 <b>'+sgn(b.flow1d)+' 亿</b> · 近3日 <b>'+sgn(b.flow3d)+' 亿</b> · 近20日 <b>'+sgn(b.flow20d)+' 亿</b> · 510300 '+sgn(f300)+' 亿，其余五只合计 '+sgn(rest)+' 亿';
-    }
+    if(sub)sub.innerHTML='核心6只近1日 <b>'+sgn(b.flow1d)+' 亿</b> · 近3日 <b>'+sgn(b.flow3d)+' 亿</b> · 近20日 <b>'+sgn(b.flow20d)+' 亿</b> · 510300 '+sgn(f300)+' 亿，其余五只合计 '+sgn(rest)+' 亿 · '+up+'/6 只净申购';
+    var boxes=cn.querySelectorAll('.stats > div');
+    if(boxes[0]){var bb=boxes[0].querySelector('b'); if(bb)bb.textContent=up+'/6 只净申购';}
+    if(boxes[1]){var b2=boxes[1].querySelector('b'); if(b2)b2.textContent='近3日 '+sgn(b.flow3d)+' 亿';}
   }
-  var age=document.getElementById('age'); if(age)age.setAttribute('data-date',b.shareDate);
+  var age=document.getElementById('age');
+  if(age){age.setAttribute('data-date',b.shareDate);
+    if(age.parentNode&&age.parentNode.firstChild)age.parentNode.firstChild.textContent='盘中行情单独更新 · 份额判定截至 '+b.shareDate+'（T+1）· 美元四灯等收盘板块为快照，日期见各板块标题\u3000';}
+  var funds=document.getElementById('funds');
+  if(funds){
+    var fb=funds.querySelector('.line b'); if(fb)fb.textContent='截至 '+b.shareDate;
+    funds.querySelectorAll('tbody tr').forEach(function(tr){
+      var t=tr.querySelector('td,th'); if(!t)return;
+      var m=t.textContent.match(/\d{6}/); if(!m||!b.etfs[m[0]])return;
+      var e=b.etfs[m[0]], cells=tr.querySelectorAll('td');
+      if(cells[1])cells[1].textContent=e.sharesYi;
+      if(cells[5])cells[5].textContent=sgn(e.flow1d);
+      if(cells[7])cells[7].textContent=e.close;
+    });
+  }
+  var st=document.getElementById('structure');
+  if(st){var ss=st.querySelector('.subtag');
+    if(ss)ss.innerHTML='当日结构 · '+b.shareDate+'：六只合计 '+sgn(b.flow1d)+' 亿，510300 '+sgn(f300)+' 亿，其余五只合计 '+sgn(rest)+' 亿，'+up+'/6 只净申购。';}
 }).catch(function(){});
 fetch('feed.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(f){
   if(!f||!f.items||!f.items.length)return;
   var box=document.getElementById('entries'); if(!box)return;
+  var esc=function(x){return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');};
   var html='';
   f.items.slice(0,20).forEach(function(it){
-    var esc=function(x){return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');};
     html+='<article class="post"><div class="line"><b>'+esc(it.author)+'</b><time>'+esc(it.timeCST)+'</time></div><p>'+esc(it.summary)+'</p><div class="tags"><em>'+esc(it.stance)+'</em>'+(it.tickers||[]).map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</div></article>';
   });
   box.innerHTML=html+box.innerHTML;
