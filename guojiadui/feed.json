@@ -1,7 +1,89 @@
 {
- "updatedAt": "2026-12-22T16:38:29.989734+00:00",
+ "updatedAt": "2026-12-22T19:23:00.197037+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Frank",
+   "source": "華爾街聚合·Frank討論精選",
+   "timeCST": "2026-12-23 02:57",
+   "stance": "观望",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "回顧在SPY約727.54回踩做Call、約728.34-728.44已離場，稱被洗、不玩了；該單結束不要追，未給合約與止損。",
+   "levelsSpy": "進場約727.54，離場約728.34-728.44",
+   "id": "800c566ca763"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-23 02:49",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "仍盯聖誕週收漲，但日內回到開盤價附近要小心、勿追漲殺跌；簡稱點位未補全，未給新開倉、合約或止損。",
+   "levelsSpy": "空頭止損一線約728.54",
+   "id": "1e61f6080a24"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-23 02:29",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "稱空頭在SPY約728.54一線止損，最好不要回踩、回踩會變爭奪；本週收漲看法未反轉，未給合約與止損。",
+   "levelsSpy": "約728.54",
+   "id": "6df55dcafc4c"
+  },
+  {
+   "author": "Frank",
+   "source": "華爾街聚合·Frank討論精選",
+   "timeCST": "2026-12-23 01:23",
+   "stance": "观望偏空",
+   "tickers": [
+    "ANT"
+   ],
+   "summary": "小倉位參與後已出場；提醒ANT簡稱135若破位可能快速下探至120，未給合約、止損或止盈，不要追。",
+   "id": "ccb620cb8d63"
+  },
+  {
+   "author": "Frank",
+   "source": "華爾街聚合·Frank討論精選",
+   "timeCST": "2026-12-23 01:07",
+   "stance": "观望偏空",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "Frank設想先拉回SPY約727.54再往下會是較好偏空入場位；未明說已開倉，未給合約、止損或止盈。",
+   "levelsSpy": "拉回約727.54再跌才考慮偏空",
+   "id": "6855e289aa14"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-23 01:05",
+   "stance": "观望偏空",
+   "tickers": [
+    "NVDA"
+   ],
+   "summary": "轉述外媒稱評級機構下調NVDA信用評等至AA+，涉AI融資與資料中心債務；未給交易方向、點位、合約或止損。",
+   "id": "29aeaacb313a"
+  },
+  {
+   "author": "Frank",
+   "source": "華爾街聚合·Frank討論精選",
+   "timeCST": "2026-12-23 00:41",
+   "stance": "观望",
+   "tickers": [
+    "ANT",
+    "TQQQ"
+   ],
+   "summary": "Frank稱尚未離場並有減倉，今日獲利主要來自ANT、整體只賺一點；未給減倉標的、價格或合約。",
+   "id": "d6f198275367"
+  },
   {
    "author": "Livernomore",
    "source": "Liver會員俱樂部·鏡像",
@@ -96,6 +178,17 @@
    "id": "ef70ee4d4a6a"
   },
   {
+   "author": "Frank",
+   "source": "華爾街聚合·Frank討論精選",
+   "timeCST": "2026-12-22 23:55",
+   "stance": "观望偏空",
+   "tickers": [
+    "ANDD"
+   ],
+   "summary": "Frank以ANDD 145/140做T風控：140先平、跌破再開回，遠期put不動；未給合約細節。",
+   "id": "a8973423a8ad"
+  },
+  {
    "author": "Livernomore",
    "source": "Liver會員俱樂部·鏡像",
    "timeCST": "2026-12-22 23:48",
@@ -143,6 +236,15 @@
    "id": "b62e67a20480"
   },
   {
+   "author": "Frank",
+   "source": "華爾街聚合·Frank討論精選",
+   "timeCST": "2026-12-22 23:20",
+   "stance": "偏多",
+   "tickers": [],
+   "summary": "Frank稱剛做大盤call且短時間獲利接近翻倍；未給行權價、到期日、進場價或止損，不宜照抄跟單。",
+   "id": "1e10b4d7eb09"
+  },
+  {
    "author": "Livernomore",
    "source": "Liver會員俱樂部·鏡像",
    "timeCST": "2026-12-22 23:06",
@@ -182,6 +284,17 @@
    "summary": "NQ拖後腿需止跌；SPY若過不了731.04附近容易轉震盪，區間中間不追單，等突破或回踩確認。",
    "levelsSpy": "SPY 731.04為震盪/轉強分界",
    "id": "b42e59b95da5"
+  },
+  {
+   "author": "Frank",
+   "source": "華爾街聚合·Frank討論精選",
+   "timeCST": "2026-12-22 22:52",
+   "stance": "观望",
+   "tickers": [
+    "MRNA"
+   ],
+   "summary": "Frank表示MRNA已離場；未給價格、合約、止損或止盈。",
+   "id": "92c4e07a7bf0"
   },
   {
    "author": "順哥",
@@ -290,6 +403,22 @@
    "summary": "盤前劇本：SPY約724.55-733.53區間，反抽730.54-731.04不過偏空、假跌破拉回728.54偏多、跌破727.54小倉追空、衝過731.04小倉追多；10點數據前避末日期權。",
    "levelsSpy": "區間724.55-733.53；731.04上方追多、727.54下方追空",
    "id": "d7d68977ee83"
+  },
+  {
+   "author": "yekoi",
+   "source": "华尔街聚合·yekoi盘中状态更新",
+   "timeCST": "2026-12-22 20:56",
+   "stance": "观望偏空",
+   "tickers": [
+    "ANT",
+    "PLTR",
+    "QQQ",
+    "AMZN",
+    "META",
+    "TSLA"
+   ],
+   "summary": "12-22以加仓为主：ANT小幅做空，PLTR空单明显放大；QQQ、AMZN、META、TSLA加仓未注明多空，未见平仓或方向反转说明。",
+   "id": "7d7660550c47"
   },
   {
    "author": "Frank",
@@ -461,135 +590,6 @@
    ],
    "summary": "認為上行空間已大致漲完，沒有追價必要；未給新點位，也未宣告原看多劇本失效，重點是不追高。",
    "id": "a9b380fe73cb"
-  },
-  {
-   "author": "Ashley",
-   "source": "Ashley-期權",
-   "timeCST": "2026-12-22 00:02",
-   "stance": "提示",
-   "tickers": [
-    "META",
-    "PLTR"
-   ],
-   "summary": "重申 META 745 Call 耐心等待，PLTR 亦同；未顯示加倉、減倉或平倉動作。",
-   "id": "bffaead8fe6c"
-  },
-  {
-   "author": "Frank",
-   "source": "华尔街聚合·Frank讨论精选",
-   "timeCST": "2026-12-21 23:51",
-   "stance": "观望",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "SPX Call已大赚并全部离场，今天赚够选择休息、不想做空；短线仓位可关，保留3月和6月较远期仓位。",
-   "id": "3f1d30be8fb0"
-  },
-  {
-   "author": "TradeUp.K",
-   "source": "華爾街聚合·tradeupk期權",
-   "timeCST": "2026-12-21 23:50",
-   "stance": "偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "23:13開SPY 731 Call（到期日標示12/21，作者稱日期可能寫錯、主要看價格），其後多次更新漲幅，23:50約+114%；未明示平倉。",
-   "levelsSpy": "SPY 731.00行權價",
-   "id": "c7b4da34b566"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver会员俱乐部·镜像",
-   "timeCST": "2026-12-21 23:47",
-   "stance": "偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "重申本周看多、年底前仍有修复；怕踏空者可考虑周四到期、SPY约728.54行权价的Call，低杠杆多单可做，重点是怎么吃满。",
-   "levelsSpy": "SPY约728.54（周四Call行权价换算）",
-   "id": "67e927cdc894"
-  },
-  {
-   "author": "Ashley",
-   "source": "Ashley-期權",
-   "timeCST": "2026-12-21 23:39",
-   "stance": "偏多",
-   "tickers": [
-    "META"
-   ],
-   "summary": "提示 META 12/23 到期 745 Call，定位為彩票倉位；權利金偏高，跟單須先核對上限。",
-   "id": "dd95974384ed"
-  },
-  {
-   "author": "Ashley",
-   "source": "Ashley-期權",
-   "timeCST": "2026-12-21 23:31",
-   "stance": "提示",
-   "tickers": [
-    "AMZN"
-   ],
-   "summary": "新開12/23 AMZN 272.5 Call並設止損，23:31止損已觸發離場；該單已結束，不要再追。",
-   "id": "69189709652d"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver會員俱樂部·鏡像",
-   "timeCST": "2026-12-21 23:22",
-   "stance": "观望偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "稱若剛才低點不破、且一定要交易，傾向往上偏多操作，強調只做自己能控制的事；未明言開平倉，區間中間不追單。",
-   "id": "960158c67d64"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver會員俱樂部·鏡像",
-   "timeCST": "2026-12-21 23:05",
-   "stance": "观望偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "稱「25」一帶按理不易跌破，理由是同時打到28000；「25」推測指SPX 7250，未改劇本，區間中間不追單。",
-   "levelsSpy": "支撐約723.55（SPX 7250推測換算）",
-   "id": "8591415a3169"
-  },
-  {
-   "author": "Ashley",
-   "source": "Ashley-期權",
-   "timeCST": "2026-12-21 23:01",
-   "stance": "偏多",
-   "tickers": [
-    "PLTR"
-   ],
-   "summary": "新開本週PLTR 212.5 Call後少量攤低成本，看213以上、目標再創歷史新高；並提醒本週交易日少、週選擇權時間損耗高不宜重倉。單張成本超跟單上限，不適合跟。",
-   "id": "f571adee860d"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver會員俱樂部·鏡像",
-   "timeCST": "2026-12-21 22:54",
-   "stance": "观望偏空",
-   "tickers": [
-    "DIA",
-    "ANT",
-    "SPY"
-   ],
-   "summary": "稱科技股走弱、靠道指托盤，ANT被指數納入後遭出貨；未改日內劇本，區間中間不追單。",
-   "id": "42f6de4a0a5a"
-  },
-  {
-   "author": "Frank",
-   "source": "華爾街聚合·Frank討論精選",
-   "timeCST": "2026-12-21 22:53",
-   "stance": "中性",
-   "tickers": [
-    "MELI",
-    "ANT",
-    "LEN"
-   ],
-   "summary": "稱尚未進場、想買MELI，看衰ANT，LEN表現順暢下跌；未給進場價與止損。",
-   "id": "9abd766ccb3e"
   }
  ]
 }
