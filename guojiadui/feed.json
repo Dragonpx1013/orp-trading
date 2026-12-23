@@ -1,7 +1,19 @@
 {
- "updatedAt": "2026-12-23T18:03:14.499353+00:00",
+ "updatedAt": "2026-12-23T18:16:00.759800+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-24 02:09",
+   "stance": "提示",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "SPY看涨期权已减仓大半，剩余尾仓上行目标看733，提醒注意风险管理；未表示新开仓。",
+   "levelsSpy": "目标733",
+   "id": "d5e96c2d8fea"
+  },
   {
    "author": "Livernomore",
    "source": "Liver會員俱樂部·鏡像",
@@ -568,19 +580,6 @@
    ],
    "summary": "利用回調繼續加QQQ，短線先看675再看700；MU、SNDK、MRVL有吸引力但已有倉位，現主要做VOO、SOXX、QQQ。未給止損。",
    "id": "13f64c4b06c7"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver會員俱樂部·鏡像",
-   "timeCST": "2026-12-22 22:52",
-   "stance": "观望偏多",
-   "tickers": [
-    "SPY",
-    "QQQ"
-   ],
-   "summary": "NQ拖後腿需止跌；SPY若過不了731.04附近容易轉震盪，區間中間不追單，等突破或回踩確認。",
-   "levelsSpy": "SPY 731.04為震盪/轉強分界",
-   "id": "b42e59b95da5"
   }
  ]
 }
