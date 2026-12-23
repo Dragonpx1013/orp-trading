@@ -1,7 +1,97 @@
 {
- "updatedAt": "2026-12-23T15:12:30.057090+00:00",
+ "updatedAt": "2026-12-23T18:03:14.499353+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-24 01:53",
+   "stance": "提示",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "引用明日到期7350/50蝶式等待，稱站穩53自己會走、又有點低了；53口徑未明，無新點位/止損，不當新開倉訊號。",
+   "id": "4eaa0dcefc21"
+  },
+  {
+   "author": "Ashley頻道·美股信息网",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-24 01:49",
+   "stance": "提示",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "SPY 1DTE calls已出70%，剩餘倉位設移動止損；屬獲利了結更新，不追高跟單。",
+   "id": "86b42aef26d4"
+  },
+  {
+   "author": "Ashley頻道·美股信息网",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-24 00:49",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "SPY在VWAP附近掙扎仍看好1DTE calls等加倉，稱明日平安夜預期小幅高開僅小倉、大盤偏弱；00:44曾提示729C 1DTE@2.55，單張約255美元超上限。",
+   "id": "7b7d8434e79f"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部·镜像",
+   "timeCST": "2026-12-24 00:40",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "圣诞周剧本不变：先等一个下跌日，再押收盘走强，中途波动只是插曲；每单要想清逻辑，交易次数多不等于赚得多。无新点位。",
+   "id": "c7446cb26016"
+  },
+  {
+   "author": "Ashley頻道·美股信息网",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-24 00:35",
+   "stance": "偏多",
+   "tickers": [
+    "BRK.B"
+   ],
+   "summary": "提示BRK.B 600C 12/31@0.75便宜lotto，未給止損；單張約75美元。",
+   "id": "706e9b2b9ad4"
+  },
+  {
+   "author": "Ashley頻道·美股信息网",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-23 23:52",
+   "stance": "提示",
+   "tickers": [
+    "ANT",
+    "NFLX",
+    "FTNT"
+   ],
+   "summary": "ANT 160C@0.90與155C@2.00 lotto後已分批止盈（155C出40%@2.60）；NFLX 63C已出60%，FTNT波段出80%。",
+   "id": "3dd3dcfeb2b4"
+  },
+  {
+   "author": "Ashley頻道·美股信息网",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-23 23:50",
+   "stance": "偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "提示SPY 730C 1DTE@1.90、止損1.55；單張約190美元，超單筆150與跟單100上限。",
+   "id": "f388b41bd47b"
+  },
+  {
+   "author": "Ashley頻道·美股信息网",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-23 23:18",
+   "stance": "观望偏空",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "提醒SPY雙頂向下跌破、小心；其後又轉做1DTE calls，方向以最新減倉更新為準。",
+   "id": "61249acec334"
+  },
   {
    "author": "Livernomore",
    "source": "Liver会员俱乐部·镜像",
@@ -491,101 +581,6 @@
    "summary": "NQ拖後腿需止跌；SPY若過不了731.04附近容易轉震盪，區間中間不追單，等突破或回踩確認。",
    "levelsSpy": "SPY 731.04為震盪/轉強分界",
    "id": "b42e59b95da5"
-  },
-  {
-   "author": "Frank",
-   "source": "華爾街聚合·Frank討論精選",
-   "timeCST": "2026-12-22 22:52",
-   "stance": "观望",
-   "tickers": [
-    "MRNA"
-   ],
-   "summary": "Frank表示MRNA已離場；未給價格、合約、止損或止盈。",
-   "id": "92c4e07a7bf0"
-  },
-  {
-   "author": "順哥",
-   "source": "華爾街聚合·順哥禁言區",
-   "timeCST": "2026-12-22 22:49",
-   "stance": "观望偏多",
-   "tickers": [
-    "SPY",
-    "GOOGL",
-    "NVDA",
-    "SOXX"
-   ],
-   "summary": "大盤仍震盪修正但趨勢慢慢向上；今天再加GOOGL看300，NVDA 133附近為支撐、長線可小買，SOXX準備買一點，現金多慢慢買。未給止損。",
-   "levelsSpy": "SPY趨勢目標約738.52",
-   "id": "e00c1f326e42"
-  },
-  {
-   "author": "Frank",
-   "source": "華爾街聚合·Frank-禁言群",
-   "timeCST": "2026-12-22 22:40",
-   "stance": "提示",
-   "tickers": [
-    "ANDD"
-   ],
-   "summary": "短線加了ANDD，拉回145止損；未給合約細節，屬他的短線倉位提示，不宜追。",
-   "levelsSpy": "ANDD 145止損",
-   "id": "86a8cf8b310b"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver會員俱樂部·鏡像",
-   "timeCST": "2026-12-22 22:35",
-   "stance": "偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "明確看漲，前提是SPY 728.04-728.54支撐區不破；跌破則劇本轉防守，不在中間追單。",
-   "levelsSpy": "SPY支撐728.04-728.54",
-   "id": "4c8667c94017"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver會員俱樂部·鏡像",
-   "timeCST": "2026-12-22 22:31",
-   "stance": "提示",
-   "tickers": [
-    "MRNA"
-   ],
-   "summary": "關注MRNA可能突破，但盤前漲幅仍小於1%；未給具體合約、止損或目標，僅作觀察。",
-   "id": "9ea3629c2e16"
-  },
-  {
-   "author": "Ashley（艾雪莉）",
-   "source": "Ashley-期權",
-   "timeCST": "2026-12-22 22:30",
-   "stance": "偏多",
-   "tickers": [
-    "GM"
-   ],
-   "summary": "再次提示GM 94美元Call波段進行中（2027-01-08到期、提示價1.55美元、滾動止盈）；同一合約04:54已提示，不能確認是新成交，勿追高。",
-   "id": "8ad604ff0dcd"
-  },
-  {
-   "author": "Ashley（艾雪莉）",
-   "source": "Ashley-期權",
-   "timeCST": "2026-12-22 22:24",
-   "stance": "提示",
-   "tickers": [
-    "FTNT"
-   ],
-   "summary": "關注FTNT突破並挑戰歷史新高，僅為觀察提示，未見具體合約開倉、止損或目標。",
-   "id": "6717f440951a"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver會員俱樂部·每日SPX神奇點位",
-   "timeCST": "2026-12-22 22:06",
-   "stance": "观望偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "今日向上突破偏多、回踩做多；GDP與節前量能或放大波動。突破站穩看更高，衝高量不足不追；跌破失效線轉防守，區間中間不追單。",
-   "levelsSpy": "壓力735.03-735.53，站穩看736.53-737.03、738.52；支撐733.53-734.03，回踩區732.53-733.03，強支撐730.",
-   "id": "17c9d7b21f99"
   }
  ]
 }
