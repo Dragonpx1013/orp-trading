@@ -1,7 +1,49 @@
 {
- "updatedAt": "2026-12-22T20:34:02.456673+00:00",
+ "updatedAt": "2026-12-23T14:35:55.268288+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-23 22:34",
+   "stance": "偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "PCE略偏熱下仍看今日收漲，若漲幅不大、明日也看收漲；未給新開倉或止損，神奇點位仍是12-22版、尚無今日新點位。",
+   "id": "6856a659b326"
+  },
+  {
+   "author": "Ashley",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-23 22:32",
+   "stance": "偏多",
+   "tickers": [
+    "NFLX"
+   ],
+   "summary": "新提示NFLX 63 Call、12/31到期、權利金約1.58，未附止損止盈；單張約158美元，超Peixin單筆與跟單上限，不跟。",
+   "id": "dac9c098d9ed"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-23 21:51",
+   "stance": "中性",
+   "tickers": [],
+   "summary": "半導體只是停止繼續做空，不代表馬上轉強；未給標的、進場或止損。",
+   "id": "dca51a0bbb80"
+  },
+  {
+   "author": "Ashley",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-23 04:56",
+   "stance": "观望",
+   "tickers": [
+    "AVGO"
+   ],
+   "summary": "AVGO 400 Call（12/31）已平倉、變動不大，該提示結束不要追；runner過夜只是可選風險倉。",
+   "id": "19eb6799bc34"
+  },
   {
    "author": "Livernomore",
    "source": "Liver会员俱乐部·镜像",
@@ -546,52 +588,6 @@
    ],
    "summary": "偏空 put 操作後已平末日期權、只留遠期，認為聖誕前行情清淡、等節後再看；最新稱 DBA 已回本，未給明確止損。",
    "id": "a751848fde53"
-  },
-  {
-   "author": "Ashley（艾雪莉）",
-   "source": "Ashley-期权",
-   "timeCST": "2026-12-22 01:38",
-   "stance": "偏多",
-   "tickers": [
-    "PLTR"
-   ],
-   "summary": "认为PLTR今天已触底，持有212.5 Call；VWAP突破才可再冲日内高点，便宜入场者可部分减仓。",
-   "id": "8c10b93221cc"
-  },
-  {
-   "author": "Ashley（艾雪莉）",
-   "source": "Ashley-期权",
-   "timeCST": "2026-12-22 01:36",
-   "stance": "偏多",
-   "tickers": [
-    "FTNT"
-   ],
-   "summary": "新开FTNT 12/26 195 Call小仓第二轮，转绿后已分批出30%再出20%，目标看197美元以上。",
-   "id": "1c4d09c03327"
-  },
-  {
-   "author": "Ashley",
-   "source": "Ashley-期權",
-   "timeCST": "2026-12-22 00:46",
-   "stance": "提示",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "提醒SPY 729需守住，守不住可能轉跌；未見新開倉或平倉，也未提新標的、行權價或到期日。",
-   "levelsSpy": "SPY 729.00支撐",
-   "id": "c479706ff507"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver會員俱樂部·鏡像",
-   "timeCST": "2026-12-22 00:20",
-   "stance": "提示",
-   "tickers": [
-    "DIA",
-    "SPY"
-   ],
-   "summary": "抱怨道瓊指數拖累盤面；未給新點位，未宣告劇本失效或方向改變，延續先前不追高的態度。",
-   "id": "f43faa2c7c71"
   }
  ]
 }
