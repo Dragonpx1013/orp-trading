@@ -1,7 +1,42 @@
 {
- "updatedAt": "2026-12-23T18:16:00.759800+00:00",
+ "updatedAt": "2026-12-23T20:15:03.468863+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Ashley頻道·美股信息網",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-24 04:05",
+   "stance": "偏多",
+   "tickers": [
+    "AMD"
+   ],
+   "summary": "AMD 485 Call 1DTE報3.80，小倉彩票型、可用30%止損；單張約380美元超150上限，不跟。",
+   "id": "386860450c59"
+  },
+  {
+   "author": "Ashley頻道·美股信息網",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-24 02:49",
+   "stance": "提示",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "SPY 733目標已觸及，剩餘倉位提醒注意風險、該交易接近翻倍；屬了結提示，不追高跟單。",
+   "levelsSpy": "目標733已觸及",
+   "id": "d34ea9f7f09b"
+  },
+  {
+   "author": "Ashley頻道·美股信息網",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-24 02:29",
+   "stance": "提示",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "SPY創高至732.43附近，729 Call報4.30；屬持倉進度提示，未表示新開倉，不追高。",
+   "levelsSpy": "732.43附近",
+   "id": "3a67706a6dbc"
+  },
   {
    "author": "Ashley（艾雪莉）",
    "source": "Ashley-期权",
@@ -543,43 +578,6 @@
    "summary": "消費者信心數據後SPY約728.54一線被砸穿，他仍維持本週看多，但強調日內槓桿扛不住波動、關鍵位破了就不能硬扛；未給新開倉。",
    "levelsSpy": "SPY約728.54被砸穿",
    "id": "b62e67a20480"
-  },
-  {
-   "author": "Frank",
-   "source": "華爾街聚合·Frank討論精選",
-   "timeCST": "2026-12-22 23:20",
-   "stance": "偏多",
-   "tickers": [],
-   "summary": "Frank稱剛做大盤call且短時間獲利接近翻倍；未給行權價、到期日、進場價或止損，不宜照抄跟單。",
-   "id": "1e10b4d7eb09"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver會員俱樂部·鏡像",
-   "timeCST": "2026-12-22 23:06",
-   "stance": "观望偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "支撐反覆受測不能久守；若守不住，日內多單理論上要走，較遠期部位相對可留。真要槓桿選遠期、不要日內。未給合約與止損。",
-   "levelsSpy": "SPY防守728.04-728.54，轉強分界731.04",
-   "id": "83ae348c8311"
-  },
-  {
-   "author": "順哥",
-   "source": "華爾街聚合·順哥禁言區",
-   "timeCST": "2026-12-22 22:55",
-   "stance": "偏多",
-   "tickers": [
-    "QQQ",
-    "VOO",
-    "SOXX",
-    "MU",
-    "SNDK",
-    "MRVL"
-   ],
-   "summary": "利用回調繼續加QQQ，短線先看675再看700；MU、SNDK、MRVL有吸引力但已有倉位，現主要做VOO、SOXX、QQQ。未給止損。",
-   "id": "13f64c4b06c7"
   }
  ]
 }
