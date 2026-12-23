@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T15:01:21.078583+00:00",
+ "updatedAt": "2026-12-23T15:04:18.658137+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
   {
@@ -70,6 +70,18 @@
    "id": "dac9c098d9ed"
   },
   {
+   "author": "enrich",
+   "source": "华尔街聚合 enrich期权",
+   "timeCST": "2026-12-23 22:17",
+   "stance": "中性",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "enrich发SPY 12/23图表点位，上方约732.84、735.54、738.32，下方约730.73、729.93、728.86等，图小仅供核对。",
+   "levelsSpy": "上方732.84/735.54/738.32；下方730.73/729.93/728.86",
+   "id": "bf58da195e31"
+  },
+  {
    "author": "Livernomore",
    "source": "Liver會員俱樂部·鏡像",
    "timeCST": "2026-12-23 21:51",
@@ -77,6 +89,22 @@
    "tickers": [],
    "summary": "半導體只是停止繼續做空，不代表馬上轉強；未給標的、進場或止損。",
    "id": "dca51a0bbb80"
+  },
+  {
+   "author": "enrich",
+   "source": "华尔街聚合 enrich期权",
+   "timeCST": "2026-12-23 12:57",
+   "stance": "观望偏多",
+   "tickers": [
+    "HOOD",
+    "COIN",
+    "AMZN",
+    "TSLA",
+    "SPCX",
+    "IBM"
+   ],
+   "summary": "enrich 12/23观察名单含HOOD、COIN、AMZN、TSLA、SPCX、IBM，强调耐心并保护RKLB已有收益，只做HOOD 12/31看涨期权。",
+   "id": "5a4b02484996"
   },
   {
    "author": "Frank",
@@ -90,6 +118,17 @@
    ],
    "summary": "補看：Frank強力看空ANT，稱135為主力負gamma位、目標12月底120/1月80/6月60，可少量深價外佈局、警告抄底易套；未給合約與止損，不跟。另留意VST電力拍賣、FFIV偏空。",
    "id": "00a1d8273f6a"
+  },
+  {
+   "author": "enrich",
+   "source": "华尔街聚合 enrich期权",
+   "timeCST": "2026-12-23 05:02",
+   "stance": "偏多",
+   "tickers": [
+    "HOOD"
+   ],
+   "summary": "enrich分享HOOD 80美元Call、12/31到期，图示涨幅约20%；05:14称盘后若能干净成交可适度减持，自己续抱，未见权利金。",
+   "id": "6e0a7e06563c"
   },
   {
    "author": "Ashley",
@@ -554,40 +593,6 @@
    ],
    "summary": "12-22以加仓为主：ANT小幅做空，PLTR空单明显放大；QQQ、AMZN、META、TSLA加仓未注明多空，未见平仓或方向反转说明。",
    "id": "7d7660550c47"
-  },
-  {
-   "author": "Frank",
-   "source": "華爾街聚合·Frank-禁言群",
-   "timeCST": "2026-12-22 04:35",
-   "stance": "偏多",
-   "tickers": [
-    "CNC"
-   ],
-   "summary": "小量買了CNC三月到期Call，未給行權價與止損；時間較早，僅作持倉背景。",
-   "id": "b4b2e6139ec5"
-  },
-  {
-   "author": "Ashley（艾雪莉）",
-   "source": "Ashley-期權",
-   "timeCST": "2026-12-22 03:06",
-   "stance": "观望",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "已平掉先前SPY 730的0DTE Call，理由是730關口可能被跌破；該單已結束，不要再追。",
-   "levelsSpy": "SPY 730.00關口",
-   "id": "919a0792388e"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver會員俱樂部·鏡像",
-   "timeCST": "2026-12-22 03:00",
-   "stance": "观望",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "估計今天盤面大概就這樣了；未給新點位，未提開平倉，也未宣告劇本失效，尾盤不追單。",
-   "id": "7e4caafe7fc7"
   }
  ]
 }
