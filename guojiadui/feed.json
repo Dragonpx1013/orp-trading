@@ -1,7 +1,41 @@
 {
- "updatedAt": "2026-12-24T15:52:52.350912+00:00",
+ "updatedAt": "2026-12-24T16:25:41.934681+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Ashley頻道·美股信息網",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-25 00:21",
+   "stance": "观望",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "預期平安夜餘下時段動能不大、低量震盪，股票13:00 ET提前收盤；未給新開倉或止損。",
+   "id": "cfc6d8a778cb"
+  },
+  {
+   "author": "Ashley頻道·美股信息網",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-25 00:14",
+   "stance": "提示",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "SPY 738 Call 0DTE（開倉提示1.25）稱每張已漲逾100美元、已減倉大部分，下一阻力742；屬了結，已漲過不追。",
+   "levelsSpy": "阻力742；738行權價",
+   "id": "18d740f7cf2c"
+  },
+  {
+   "author": "Ashley頻道·美股信息網",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-25 00:13",
+   "stance": "提示",
+   "tickers": [
+    "ANT"
+   ],
+   "summary": "ANT 155 Call本週到期（開倉提示2.00）稱lotto倉仍在續漲，未提平倉或止損；與22:32稱已全賣口徑不一，不追，單張約200美元超上限。",
+   "id": "aea1c734124b"
+  },
   {
    "author": "Ashley頻道·美股信息網",
    "source": "Ashley（艾雪莉）-期權",
@@ -157,6 +191,21 @@
    "tickers": [],
    "summary": "風控提醒：全程設止損，盈利20–25%起分批止盈，部分出場後移動止損至成本附近或以上。",
    "id": "b438b1b7684f"
+  },
+  {
+   "author": "順哥",
+   "source": "華爾街聚合·順哥禁言區",
+   "timeCST": "2026-12-24 21:58",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY",
+    "QQQ",
+    "VOO",
+    "IBIT"
+   ],
+   "summary": "平安夜半日市：大盤緩步向上但已進壓力區，偏向先鎖部分利潤；下週或試上破但不易一次站穩，1月中旬或有明顯回調後再攻。未給止損。",
+   "levelsSpy": "壓力約738.52–748.50（SPX 7400–7500換算）",
+   "id": "16eea1541075"
   },
   {
    "author": "Livernomore",
@@ -524,51 +573,6 @@
    ],
    "summary": "補看：Frank強力看空ANT，稱135為主力負gamma位、目標12月底120/1月80/6月60，可少量深價外佈局、警告抄底易套；未給合約與止損，不跟。另留意VST電力拍賣、FFIV偏空。",
    "id": "00a1d8273f6a"
-  },
-  {
-   "author": "enrich",
-   "source": "华尔街聚合 enrich期权",
-   "timeCST": "2026-12-23 05:02",
-   "stance": "偏多",
-   "tickers": [
-    "HOOD"
-   ],
-   "summary": "enrich分享HOOD 80美元Call、12/31到期，图示涨幅约20%；05:14称盘后若能干净成交可适度减持，自己续抱，未见权利金。",
-   "id": "6e0a7e06563c"
-  },
-  {
-   "author": "Ashley",
-   "source": "Ashley（艾雪莉）-期權",
-   "timeCST": "2026-12-23 04:56",
-   "stance": "观望",
-   "tickers": [
-    "AVGO"
-   ],
-   "summary": "AVGO 400 Call（12/31）已平倉、變動不大，該提示結束不要追；runner過夜只是可選風險倉。",
-   "id": "19eb6799bc34"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver会员俱乐部·镜像",
-   "timeCST": "2026-12-23 04:22",
-   "stance": "观望偏空",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "尾盘倾向指数收在争夺区下沿附近，跌破下沿可能出现快速下杀；未给新开仓、止损或止盈，区间内不追单。",
-   "levelsSpy": "SPY 728.54–729.54，跌破728.54防快速下杀",
-   "id": "3ee4d47f29ba"
-  },
-  {
-   "author": "Ashley",
-   "source": "Ashley（艾雪莉）-期權",
-   "timeCST": "2026-12-23 03:50",
-   "stance": "偏多",
-   "tickers": [
-    "AVGO"
-   ],
-   "summary": "新提示AVGO 400 Call、12/31到期、權利金約5.00、止損4.30，標高風險；單張約500美元，遠超Peixin上限，不跟。",
-   "id": "32f94e9032e3"
   }
  ]
 }
