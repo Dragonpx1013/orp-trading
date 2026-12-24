@@ -1,7 +1,40 @@
 {
- "updatedAt": "2026-12-23T20:15:03.468863+00:00",
+ "updatedAt": "2026-12-24T14:35:14.860544+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-24 20:16",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "平安夜半日市仍看收漲，漲幅再小也算收漲；未給新點位、合約或止損，神奇點位尚未更新今日版。",
+   "id": "cde99fd6bfb8"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-24 05:26",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "昨夜收盤後稱漲幅偏多需注意風險，今日收漲機率仍高，但昨日漲幅已壓縮今日勝率與上行空間；未給點位或合約。",
+   "id": "bbc8689bba76"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-24 05:17",
+   "stance": "提示",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "表示下週起進一步降低操作頻率；未給新開倉、點位或止損。",
+   "id": "e04b33780dea"
+  },
   {
    "author": "Ashley頻道·美股信息網",
    "source": "Ashley（艾雪莉）-期權",
@@ -129,6 +162,18 @@
    "id": "f388b41bd47b"
   },
   {
+   "author": "tradeupk",
+   "source": "華爾街聚合·tradeupk期權",
+   "timeCST": "2026-12-23 23:34",
+   "stance": "提示",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "SPY 729 Put提示最高浮盈約+80%；0DTE尾盤衰減快，不要追價。",
+   "levelsSpy": "SPY 729行權價",
+   "id": "892bc69b588b"
+  },
+  {
    "author": "Ashley頻道·美股信息网",
    "source": "Ashley（艾雪莉）-期權",
    "timeCST": "2026-12-23 23:18",
@@ -138,6 +183,18 @@
    ],
    "summary": "提醒SPY雙頂向下跌破、小心；其後又轉做1DTE calls，方向以最新減倉更新為準。",
    "id": "61249acec334"
+  },
+  {
+   "author": "tradeupk",
+   "source": "華爾街聚合·tradeupk期權",
+   "timeCST": "2026-12-23 23:17",
+   "stance": "偏空",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "買入開倉 SPY 729 Put（12/23到期），權利金約1.00；未給倉位、止損或止盈。",
+   "levelsSpy": "SPY 729行權價",
+   "id": "b787f5745d0d"
   },
   {
    "author": "Livernomore",
@@ -372,6 +429,18 @@
    "id": "6df55dcafc4c"
   },
   {
+   "author": "tradeupk",
+   "source": "華爾街聚合·tradeupk期權",
+   "timeCST": "2026-12-23 01:31",
+   "stance": "提示",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "SPY 728 Put權利金由約1.10升至約3.50，提示浮盈約+218%；該合約已到期，僅作紀錄。",
+   "levelsSpy": "SPY 728行權價",
+   "id": "d8adfd6f7720"
+  },
+  {
    "author": "Frank",
    "source": "華爾街聚合·Frank討論精選",
    "timeCST": "2026-12-23 01:23",
@@ -509,75 +578,6 @@
    "summary": "SPY 728的0DTE Call彩票倉已平倉滾動止盈，該單結束，不要再追。",
    "levelsSpy": "SPY 728行權價",
    "id": "ef70ee4d4a6a"
-  },
-  {
-   "author": "Frank",
-   "source": "華爾街聚合·Frank討論精選",
-   "timeCST": "2026-12-22 23:55",
-   "stance": "观望偏空",
-   "tickers": [
-    "ANDD"
-   ],
-   "summary": "Frank以ANDD 145/140做T風控：140先平、跌破再開回，遠期put不動；未給合約細節。",
-   "id": "a8973423a8ad"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver會員俱樂部·鏡像",
-   "timeCST": "2026-12-22 23:48",
-   "stance": "观望偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "預期本週可能觸及SPY約738.52一線；另稱開盤若漲約3%該倉位不應虧損，未給新開倉、合約或止損，區間中間不追單。",
-   "levelsSpy": "SPY約738.52（SPX 7400換算）",
-   "id": "450d9bab325d"
-  },
-  {
-   "author": "Ashley（艾雪莉）",
-   "source": "Ashley-期權",
-   "timeCST": "2026-12-22 23:47",
-   "stance": "偏多",
-   "tickers": [
-    "SHOP"
-   ],
-   "summary": "SHOP本週175 Call（提示3.65、止損3.10）已在4.15部分止盈；此前SHOP 180 Call小倉投機亦分批止盈。單張成本超跟單上限，不適合跟。",
-   "id": "6750336fb855"
-  },
-  {
-   "author": "顺哥",
-   "source": "华尔街聚合·顺哥禁言区",
-   "timeCST": "2026-12-22 23:35",
-   "stance": "偏多",
-   "tickers": [
-    "GOOG"
-   ],
-   "summary": "283附近加仓GOOG，认为突破300后才打开更多空间。",
-   "id": "2eba9cfb8e57"
-  },
-  {
-   "author": "Ashley（艾雪莉）",
-   "source": "Ashley-期權",
-   "timeCST": "2026-12-22 23:29",
-   "stance": "偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "用已實現利潤小倉再投入SPY 728 0DTE Call、提示1.55；此前727 Put已賣80%。未給止損，權利金超跟單上限，不適合跟。",
-   "levelsSpy": "SPY 728行權價",
-   "id": "6d9ff5043472"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver會員俱樂部·鏡像",
-   "timeCST": "2026-12-22 23:28",
-   "stance": "观望偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "消費者信心數據後SPY約728.54一線被砸穿，他仍維持本週看多，但強調日內槓桿扛不住波動、關鍵位破了就不能硬扛；未給新開倉。",
-   "levelsSpy": "SPY約728.54被砸穿",
-   "id": "b62e67a20480"
   }
  ]
 }
