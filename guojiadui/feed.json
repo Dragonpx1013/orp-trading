@@ -1,7 +1,86 @@
 {
- "updatedAt": "2026-12-24T14:53:56.518590+00:00",
+ "updatedAt": "2026-12-24T15:52:52.350912+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Ashley頻道·美股信息網",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-24 23:43",
+   "stance": "提示",
+   "tickers": [
+    "SNDK"
+   ],
+   "summary": "關注SNDK 115 Call（2027-07-16到期），圖中約14.05、均價14.15，未明寫新開或平倉；單張約1405美元超上限，不跟。",
+   "id": "fe9fb57b672a"
+  },
+  {
+   "author": "Ashley頻道·美股信息網",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-24 23:37",
+   "stance": "提示",
+   "tickers": [
+    "DELL"
+   ],
+   "summary": "DELL 400 Call（2027-01-08到期，開倉5.40）創新高後多次部分賣出、23:37稱可再減一點；屬了結，不追高新進。",
+   "id": "d841557dccc3"
+  },
+  {
+   "author": "Ashley頻道·美股信息網",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-24 23:35",
+   "stance": "提示",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "22:59新開SPY 738 Call 0DTE@1.25彩票單，隨後滾動止盈、23:15已出80%，23:35稱漲勢強；已漲過不追，單張125美元超跟單100上限。",
+   "levelsSpy": "738行權價",
+   "id": "4ba7d43f1ddf"
+  },
+  {
+   "author": "Ashley頻道·美股信息網",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-24 23:33",
+   "stance": "提示",
+   "tickers": [
+    "FTNT"
+   ],
+   "summary": "FTNT 200 Call（2027-01-08到期，開倉提示5.10）全部賣出，圖中約9.20；該單結束，不追高。",
+   "id": "ba9e14ce4bd0"
+  },
+  {
+   "author": "Ashley頻道·美股信息網",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-24 23:32",
+   "stance": "偏多",
+   "tickers": [
+    "IBM"
+   ],
+   "summary": "23:10新開IBM 287.5 Call（12/31到期）@2.50，已部分賣出，剩餘設保本止損、看289附近；單張約250美元超上限，不跟。",
+   "id": "a7c0fa9474c8"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver會員俱樂部·鏡像",
+   "timeCST": "2026-12-24 23:17",
+   "stance": "观望偏多",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "平安夜半日市：年底至一月初仍略偏多，但強調該吃的吃完、降低槓桿，站不穩就止盈；「25-30/7450」簡寫口徑未明，不當SPY點位追。",
+   "id": "908741f4d9e6"
+  },
+  {
+   "author": "Ashley頻道·美股信息網",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-24 23:14",
+   "stance": "提示",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "SPY 735 Call（12/28到期，開倉2.55）稱已漲約100%，23:14波段倉全部賣出；屬了結，不追高重進。",
+   "levelsSpy": "735行權價",
+   "id": "16527e5076a9"
+  },
   {
    "author": "Ashley頻道·美股信息網",
    "source": "Ashley（艾雪莉）-期權",
@@ -490,89 +569,6 @@
    ],
    "summary": "新提示AVGO 400 Call、12/31到期、權利金約5.00、止損4.30，標高風險；單張約500美元，遠超Peixin上限，不跟。",
    "id": "32f94e9032e3"
-  },
-  {
-   "author": "Frank",
-   "source": "華爾街聚合·Frank討論精選",
-   "timeCST": "2026-12-23 02:57",
-   "stance": "观望",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "回顧在SPY約727.54回踩做Call、約728.34-728.44已離場，稱被洗、不玩了；該單結束不要追，未給合約與止損。",
-   "levelsSpy": "進場約727.54，離場約728.34-728.44",
-   "id": "800c566ca763"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver會員俱樂部·鏡像",
-   "timeCST": "2026-12-23 02:49",
-   "stance": "观望偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "仍盯聖誕週收漲，但日內回到開盤價附近要小心、勿追漲殺跌；簡稱點位未補全，未給新開倉、合約或止損。",
-   "levelsSpy": "空頭止損一線約728.54",
-   "id": "1e61f6080a24"
-  },
-  {
-   "author": "Ashley",
-   "source": "Ashley（艾雪莉）-期權",
-   "timeCST": "2026-12-23 02:45",
-   "stance": "观望",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "頻道內SPY 726 Call（0DTE）已分批止盈並全部出場，稱達約100%收益；該單已結束，不要追高重進。",
-   "levelsSpy": "SPY約727.95時已出場",
-   "id": "869e6934ca6f"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver會員俱樂部·鏡像",
-   "timeCST": "2026-12-23 02:29",
-   "stance": "观望偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "稱空頭在SPY約728.54一線止損，最好不要回踩、回踩會變爭奪；本週收漲看法未反轉，未給合約與止損。",
-   "levelsSpy": "約728.54",
-   "id": "6df55dcafc4c"
-  },
-  {
-   "author": "tradeupk",
-   "source": "華爾街聚合·tradeupk期權",
-   "timeCST": "2026-12-23 01:31",
-   "stance": "提示",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "SPY 728 Put權利金由約1.10升至約3.50，提示浮盈約+218%；該合約已到期，僅作紀錄。",
-   "levelsSpy": "SPY 728行權價",
-   "id": "d8adfd6f7720"
-  },
-  {
-   "author": "Frank",
-   "source": "華爾街聚合·Frank討論精選",
-   "timeCST": "2026-12-23 01:23",
-   "stance": "观望偏空",
-   "tickers": [
-    "ANT"
-   ],
-   "summary": "小倉位參與後已出場；提醒ANT簡稱135若破位可能快速下探至120，未給合約、止損或止盈，不要追。",
-   "id": "ccb620cb8d63"
-  },
-  {
-   "author": "Frank",
-   "source": "華爾街聚合·Frank討論精選",
-   "timeCST": "2026-12-23 01:07",
-   "stance": "观望偏空",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "Frank設想先拉回SPY約727.54再往下會是較好偏空入場位；未明說已開倉，未給合約、止損或止盈。",
-   "levelsSpy": "拉回約727.54再跌才考慮偏空",
-   "id": "6855e289aa14"
   }
  ]
 }
