@@ -1,7 +1,30 @@
 {
- "updatedAt": "2026-12-24T16:25:41.934681+00:00",
+ "updatedAt": "2026-12-24T16:54:38.986414+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Ashley頻道·美股信息網",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-25 00:33",
+   "stance": "提示",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "SPY 738 Call 0DTE（開倉提示1.25）稱已全部出場、約100%獲利，附圖SPY約740.40；屬了結，已漲過不追。",
+   "levelsSpy": "738行權價",
+   "id": "5dc2fd464bbc"
+  },
+  {
+   "author": "Ashley頻道·美股信息網",
+   "source": "Ashley（艾雪莉）-期權",
+   "timeCST": "2026-12-25 00:25",
+   "stance": "提示",
+   "tickers": [
+    "NFLX"
+   ],
+   "summary": "NFLX 63 Call（12/31到期，開倉提示1.58）稱幾乎翻倍，附圖約2.91；已漲過不追，單張約158美元超上限。",
+   "id": "4ca1fd35c744"
+  },
   {
    "author": "Ashley頻道·美股信息網",
    "source": "Ashley（艾雪莉）-期權",
@@ -544,35 +567,6 @@
    "tickers": [],
    "summary": "半導體只是停止繼續做空，不代表馬上轉強；未給標的、進場或止損。",
    "id": "dca51a0bbb80"
-  },
-  {
-   "author": "enrich",
-   "source": "华尔街聚合 enrich期权",
-   "timeCST": "2026-12-23 12:57",
-   "stance": "观望偏多",
-   "tickers": [
-    "HOOD",
-    "COIN",
-    "AMZN",
-    "TSLA",
-    "SPCX",
-    "IBM"
-   ],
-   "summary": "enrich 12/23观察名单含HOOD、COIN、AMZN、TSLA、SPCX、IBM，强调耐心并保护RKLB已有收益，只做HOOD 12/31看涨期权。",
-   "id": "5a4b02484996"
-  },
-  {
-   "author": "Frank",
-   "source": "華爾街聚合·Frank討論精選",
-   "timeCST": "2026-12-23 05:14",
-   "stance": "偏空",
-   "tickers": [
-    "ANT",
-    "VST",
-    "FFIV"
-   ],
-   "summary": "補看：Frank強力看空ANT，稱135為主力負gamma位、目標12月底120/1月80/6月60，可少量深價外佈局、警告抄底易套；未給合約與止損，不跟。另留意VST電力拍賣、FFIV偏空。",
-   "id": "00a1d8273f6a"
   }
  ]
 }
