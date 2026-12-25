@@ -1,62 +1,62 @@
 {
- "shareDate": "2026-12-23",
- "prevShareDate": "2026-12-22",
+ "shareDate": "2026-12-24",
+ "prevShareDate": "2026-12-23",
  "verdict": "国家队在买",
  "prevVerdict": "国家队在买",
- "flow1d": 113.5,
- "flow3d": 339.3,
- "flow20d": 966.5,
+ "flow1d": -1.3,
+ "flow3d": 221.1,
+ "flow20d": 888.9,
  "etfs": {
   "510300": {
-   "sharesYi": 670.69,
-   "scaleYi": 2684.8,
-   "close": 4.003,
-   "flow1d": -10.59,
-   "flow3d": 143.28,
-   "flow20d": 446.12
+   "sharesYi": 678.03,
+   "scaleYi": 2716.2,
+   "close": 4.006,
+   "flow1d": 29.38,
+   "flow3d": 140.86,
+   "flow20d": 468.7
   },
   "510310": {
-   "sharesYi": 374.01,
-   "scaleYi": 1455.6,
-   "close": 3.892,
-   "flow1d": 145.68,
-   "flow3d": 147.43,
-   "flow20d": 256.12
+   "sharesYi": 374.64,
+   "scaleYi": 1456.6,
+   "close": 3.888,
+   "flow1d": 2.45,
+   "flow3d": 146.48,
+   "flow20d": 238.72
   },
   "510050": {
-   "sharesYi": 268.76,
-   "scaleYi": 762.8,
-   "close": 2.838,
-   "flow1d": 4.78,
-   "flow3d": 47.81,
-   "flow20d": 41.4
+   "sharesYi": 268.32,
+   "scaleYi": 759.4,
+   "close": 2.83,
+   "flow1d": -1.25,
+   "flow3d": 33.9,
+   "flow20d": 39.17
   },
   "510500": {
-   "sharesYi": 145.01,
-   "scaleYi": 929.8,
-   "close": 6.412,
-   "flow1d": -6.05,
-   "flow3d": -4.39,
-   "flow20d": 53.27
+   "sharesYi": 143.9,
+   "scaleYi": 927.7,
+   "close": 6.447,
+   "flow1d": -7.12,
+   "flow3d": -46.21,
+   "flow20d": 45.39
   },
   "512100": {
-   "sharesYi": 317.61,
-   "scaleYi": 775.3,
-   "close": 2.441,
-   "flow1d": -14.35,
-   "flow3d": -19.72,
-   "flow20d": 136.06
+   "sharesYi": 312.27,
+   "scaleYi": 772.2,
+   "close": 2.473,
+   "flow1d": -13.21,
+   "flow3d": -46.64,
+   "flow20d": 76.91
   },
   "588000": {
-   "sharesYi": 1078.74,
-   "scaleYi": 1420.7,
-   "close": 1.317,
-   "flow1d": -5.93,
-   "flow3d": 24.89,
-   "flow20d": 33.5
+   "sharesYi": 1070.13,
+   "scaleYi": 1429.7,
+   "close": 1.336,
+   "flow1d": -11.5,
+   "flow3d": -7.25,
+   "flow20d": 20.0
   }
  },
  "source": "上交所官方ETF份额披露（T+1）+ 东方财富/腾讯日K收盘价换算",
  "rule": "近3日净申赎>=+20亿=在买，<=-20亿=净赎回，其余=没什么动静（简化规则，未回测）",
- "updatedAt": "2026-12-23T22:35:40.978941+00:00"
+ "updatedAt": "2026-12-24T22:35:42.150796+00:00"
 }
