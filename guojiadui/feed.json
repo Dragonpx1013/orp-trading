@@ -1,7 +1,55 @@
 {
- "updatedAt": "2026-12-24T17:09:33.502000+00:00",
+ "updatedAt": "2026-12-28T15:00:38.895253+00:00",
  "note": "Discord会员频道内容的AI摘要，非原文；有延迟，以原频道为准，不构成投资建议。",
  "items": [
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部 镜像",
+   "timeCST": "2026-12-28 22:58",
+   "stance": "提示",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "指出75-80为多头关键位，但只写简写、未写完整点位或标的，未给止损止盈；口径未明，不按完整点位追单。",
+   "levelsSpy": "75-80简写，完整口径未明",
+   "id": "bfe6c487a350"
+  },
+  {
+   "author": "Ashley（艾雪莉）",
+   "source": "Ashley-期权",
+   "timeCST": "2026-12-28 22:34",
+   "stance": "偏空",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "22:33小仓彩票单SPY 736 Put 0DTE权利金1.30，未给止损；22:34已开始分批止盈，不宜再追跟。",
+   "levelsSpy": "SPY736 Put 0DTE @1.30",
+   "id": "d364ea043d3a"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部 镜像",
+   "timeCST": "2026-12-28 22:31",
+   "stance": "观望偏空",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "晚间盯SPX7400一带承接，未见追空表述；低位不追，等反弹到阻力或企稳再评估。",
+   "levelsSpy": "SPX7400≈SPY738.52防守观察",
+   "id": "bb8ebbf73774"
+  },
+  {
+   "author": "Livernomore",
+   "source": "Liver会员俱乐部 #每日spx神奇点位",
+   "timeCST": "2026-12-28 20:34",
+   "stance": "观望",
+   "tickers": [
+    "SPY"
+   ],
+   "summary": "周一日内新点位：中轴争夺区内不追单，站稳上方确认位才偏多，跌破下方防守区转弱，等边界确认。",
+   "levelsSpy": "争夺740.02-741.02(核心740.52)；上742.02/743.51/745.01；下739.02/738.52/738.02/736.53",
+   "id": "4adc22b6d5a7"
+  },
   {
    "author": "Ashley頻道·美股信息網",
    "source": "Ashley（艾雪莉）-期權",
@@ -522,51 +570,6 @@
    ],
    "summary": "认为通胀数据不佳，QQQ前期低吸部位已在671-672附近先出，675站不稳偏震荡，靠近675考虑止盈，行情或等元旦后。",
    "id": "1242d218f0f2"
-  },
-  {
-   "author": "Ashley频道·美股信息网",
-   "source": "Ashley（艾雪莉）-期权",
-   "timeCST": "2026-12-23 22:45",
-   "stance": "偏多",
-   "tickers": [
-    "SHOP"
-   ],
-   "summary": "频道提示SHOP 175 Call本周到期，参考价2.70美元、后报成交2.60，止损2.25。单张权利金约260-270美元，超Peixin跟单上限。",
-   "id": "12f248d835f5"
-  },
-  {
-   "author": "Livernomore",
-   "source": "Liver會員俱樂部·鏡像",
-   "timeCST": "2026-12-23 22:34",
-   "stance": "偏多",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "PCE略偏熱下仍看今日收漲，若漲幅不大、明日也看收漲；未給新開倉或止損，神奇點位仍是12-22版、尚無今日新點位。",
-   "id": "6856a659b326"
-  },
-  {
-   "author": "Ashley",
-   "source": "Ashley（艾雪莉）-期權",
-   "timeCST": "2026-12-23 22:32",
-   "stance": "偏多",
-   "tickers": [
-    "NFLX"
-   ],
-   "summary": "新提示NFLX 63 Call、12/31到期、權利金約1.58，未附止損止盈；單張約158美元，超Peixin單筆與跟單上限，不跟。",
-   "id": "dac9c098d9ed"
-  },
-  {
-   "author": "enrich",
-   "source": "华尔街聚合 enrich期权",
-   "timeCST": "2026-12-23 22:17",
-   "stance": "中性",
-   "tickers": [
-    "SPY"
-   ],
-   "summary": "enrich发SPY 12/23图表点位，上方约732.84、735.54、738.32，下方约730.73、729.93、728.86等，图小仅供核对。",
-   "levelsSpy": "上方732.84/735.54/738.32；下方730.73/729.93/728.86",
-   "id": "bf58da195e31"
   }
  ]
 }
