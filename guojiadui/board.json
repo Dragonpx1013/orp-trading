@@ -1,70 +1,70 @@
 {
- "shareDate": "2026-12-29",
- "prevShareDate": "2026-12-28",
+ "shareDate": "2026-12-30",
+ "prevShareDate": "2026-12-29",
  "verdict": "国家队在买",
- "prevVerdict": "在场证据不足（一只独大）",
- "flow1d": -4.6,
- "flow3d": 43.6,
- "flow20d": 792.6,
+ "prevVerdict": "国家队在买",
+ "flow1d": 14.9,
+ "flow3d": 54.3,
+ "flow20d": 828.4,
  "concentration3d": {
-  "topCode": "510310",
-  "topFlow3d": 14.26,
-  "restFlow3d": 29.34,
+  "topCode": "588000",
+  "topFlow3d": 15.48,
+  "restFlow3d": 38.82,
   "bottomCode": "510500",
-  "bottomFlow3d": -2.21,
-  "restAfterBottomFlow3d": 45.81
+  "bottomFlow3d": 3.26,
+  "restAfterBottomFlow3d": 51.04
  },
  "etfs": {
   "510300": {
-   "sharesYi": 681.5,
-   "scaleYi": 2717.8,
-   "close": 3.988,
-   "flow1d": -9.4,
-   "flow3d": 13.85,
-   "flow20d": 480.45
+   "sharesYi": 682.41,
+   "scaleYi": 2751.5,
+   "close": 4.032,
+   "flow1d": 3.67,
+   "flow3d": 3.81,
+   "flow20d": 508.72
   },
   "510310": {
-   "sharesYi": 378.32,
-   "scaleYi": 1466.0,
-   "close": 3.875,
-   "flow1d": -0.56,
-   "flow3d": 14.26,
-   "flow20d": 247.4
+   "sharesYi": 378.5,
+   "scaleYi": 1482.6,
+   "close": 3.917,
+   "flow1d": 0.71,
+   "flow3d": 15.05,
+   "flow20d": 229.22
   },
   "510050": {
-   "sharesYi": 269.95,
-   "scaleYi": 764.8,
-   "close": 2.833,
-   "flow1d": 0.46,
-   "flow3d": 4.61,
-   "flow20d": 56.14
+   "sharesYi": 272.06,
+   "scaleYi": 782.4,
+   "close": 2.876,
+   "flow1d": 6.06,
+   "flow3d": 12.37,
+   "flow20d": 62.41
   },
   "510500": {
-   "sharesYi": 143.55,
-   "scaleYi": 913.0,
+   "sharesYi": 143.74,
+   "scaleYi": 914.2,
    "close": 6.36,
-   "flow1d": 0.56,
-   "flow3d": -2.21,
-   "flow20d": 6.44
+   "flow1d": 1.2,
+   "flow3d": 3.26,
+   "flow20d": 22.18
   },
   "512100": {
-   "sharesYi": 312.99,
-   "scaleYi": 757.8,
-   "close": 2.421,
-   "flow1d": 3.2,
-   "flow3d": 1.74,
-   "flow20d": -41.35
+   "sharesYi": 312.85,
+   "scaleYi": 751.2,
+   "close": 2.401,
+   "flow1d": -0.34,
+   "flow3d": 4.37,
+   "flow20d": -54.79
   },
   "588000": {
-   "sharesYi": 1078.95,
-   "scaleYi": 1390.8,
-   "close": 1.289,
-   "flow1d": 1.16,
-   "flow3d": 11.37,
-   "flow20d": 43.54
+   "sharesYi": 1081.77,
+   "scaleYi": 1395.5,
+   "close": 1.29,
+   "flow1d": 3.64,
+   "flow3d": 15.48,
+   "flow20d": 60.64
   }
  },
  "source": "上交所官方ETF份额披露（T+1）+ 东方财富/腾讯日K收盘价换算",
  "rule": "近3日净申赎>=+20亿且非一只独大=在买，<=-20亿且非一只独大=净赎回；最大单只外其余五只合计反向、或最大单只占同向流入七成以上，降为在场证据不足（一只独大）；其余=没什么动静（简化规则，未回测）",
- "updatedAt": "2026-12-29T22:35:33.210535+00:00"
+ "updatedAt": "2026-12-30T22:35:32.073487+00:00"
 }
